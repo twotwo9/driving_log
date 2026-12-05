@@ -1,0 +1,35 @@
+[ARCHITECTURE.md 에 붙여 넣을 내용 - 통합 출력]
+
+폴더별 파일 (추가분)
+  core/   logsheet_config.py   통합 출력 설정값 한 곳 (다른 모듈은 `import logsheet_config as C` 로 C.이름 사용), 로그 출력 연결(log / set_log_sink / muted), 기본 경로,
+                               열 구성(ALL_HEADERS -> apply_layout -> HEADERS)
+          logsheet_util.py     날짜·파일명·차량번호 해석, 결과 파일 열림 확인, 출력할 차량/기간 확정, 출력 파일 이름, 이름·폴더로 날짜/차량 알아내기(infer_path_info) + 범위 밖 파일 거르기(prefilter_files)
+          logsheet_read.py     일지 시트 읽기(SheetReader/extract_records), 같은 날 합치기, 읽을 파일 수집
+          logsheet_out.py      결과 엑셀 쓰기(서식, 구간 굵은 선, 구간거리·운행일수·목적지(개수) 열, 일지 부족 구간 색), 이어쓰기 열 구성 확인(check_layout / LayoutMismatch), 진행 표시
+          logsheet_run.py      실행 흐름 main/run_report, 설정 검증 apply_options, 저장값 변환 snapshot_to_options, 결과 경로 미리 계산
+          logsheet_console.py  python main.py --cli (콘솔 질문 실행)
+  ui/     ui_report.py         [통합 출력] 창 (ReportDialog, ask_report(win, valid_cars))
+          ui_report_settings.py [설정] 보조창(믹스인, 탭 3개: 열 너비 / 구역 제목 스타일·화면(연도 선택 목록 범위) / 엑셀 결과 항목(일지 부족 구간 색, 굵은 선, 열))
+  tests/  test_logsheet.py (원래 프로그램 기준값 비교 등) / test_logsheet_options.py (열·굵은 선·색 표시·연도 목록·설정 창) / _fake_tk_report.py 가짜 tkinter / golden/logsheet_golden.json
+
+의존 방향 (한 방향만): logsheet_config <- logsheet_util <- logsheet_read, logsheet_out <- logsheet_run <- logsheet_console / ui_report
+  - core/logsheet_*.py 는 tkinter 를 모른다. 화면 값은 dict(opts)로만 넘어온다 (apply_options).
+  - 백엔드는 print 를 쓰지 않고 C.log 를 쓴다. 창이 실행하면 C.set_log_sink(큐)로, 콘솔이면 print 로 간다.
+  - 상태는 logsheet_config 한 모듈에 둔다. 한 번에 한 통합 출력만 실행한다.
+
+[설정] 창에서 정하는 것 (창 ⑥ 옵션이 아니라 설정 창에서만 바꾼다)
+  - 탭 1 열 너비 -> col_widths
+  - 탭 2 구역 제목 스타일, 연도 선택 목록의 범위 -> title_style, year_range (기본 settings.REPORT_YEAR_FROM/TO). ReportDialog.year_values() / apply_year_range() / year_boxes
+  - 탭 3 일지 부족 구간 색 표시 사용 V + 색 -> mark_incomplete, color, custom_hex (ReportDialog.v_mark / v_color / custom_hex, mark_rgb() / set_mark_color())
+          구간마다 굵은 선 / 구간거리 / 운행일수 / 목적지(개수) 열 -> excel_opts (EXCEL_OPTIONS = USE_PERIOD_BORDER / USE_PERIOD_DIST / USE_PERIOD_DAYS / USE_DEST_COUNT)
+  - 열을 끄면 apply_layout() 이 HEADERS 에서 그 열을 뺀다 (숨기지 않고 없앰). 이어쓰기는 check_layout 으로 기존 파일 1행 머리글과 HEADERS 가 같을 때만 허용(다르면 LayoutMismatch -> 로그 안내, 파일은 그대로).
+  - 창 ⑥ 옵션에는 읽기·합치기·속도 V 들(BOOL_OPTIONS)만 남고, [옵션 비활성화 (잠금)]은 이 V 들만 잠근다.
+
+차량 목록·선택 / 날짜 판단 / 설정 저장
+  - 차량 목록은 운행거리 엑셀에서 자동(valid_cars), 선택은 [전체 차량] + 차량별 체크. 기록 날짜는 A7 우선(없으면 파일명), 파일을 열지 말지는 폴더/파일 이름으로 판단(PREFILTER_*).
+  - 설정 저장: 앱 설정 파일의 '_report' 구역 (storage._load_report / _save_report), 항목 표 specs.REPORT_SPECS, 기본값 settings.REPORT_*.
+
+작업 규칙 적용 메모
+  - 통합 출력의 읽기·합치기·쓰기 규칙을 바꿀 때는 tests/golden/logsheet_golden.json 이 달라지는 것이 정상인지 먼저 판단하고, 의도한 변경이면 기준 값을 다시 기록한다.
+    (골든 비교는 미리 거르기를 끄고, 열·굵은 선·색 옵션은 기본값(켜짐)으로 한다. 옵션별 동작은 test_logsheet_options.py 에서 따로 확인한다.)
+  - 일지 읽기 규칙이 일지 작성기(engine.collect_log_files)와 다른 곳(.xlsx-1, 같은 날 여러 장)은 아직 합치지 않았다 (미룬 일).

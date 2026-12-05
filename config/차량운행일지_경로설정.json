@@ -1,0 +1,6 @@
+{
+    "mileage_file": "D:\\00-차량운행일지\\운행거리(2026-10-14)-자동.xlsx",
+    "distance_table": "D:\\00-차량운행일지\\목적지_거리표.xlsx",
+    "log_file": "D:\\00-차량운행일지\\차량운행일지_log.json",
+    "TARGET_BASE_DIR": "D:\\00-차량운행일지\\운행일지"
+}

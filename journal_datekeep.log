@@ -1,0 +1,806 @@
+2026-11-28 21:11:44 처리 car='1799' date=2026-11-28 key=None shown=('', datetime.date(2026, 11, 28)) base=('', datetime.date(2026, 11, 28)) unsaved=True rows_empty=False
+2026-11-28 21:11:50 확인창 답=True
+2026-11-28 21:11:52 처리 car='1799' date=2026-11-29 key=('1799', datetime.date(2026, 11, 28)) shown=('1799', datetime.date(2026, 11, 28)) base=('1799', datetime.date(2026, 11, 28)) unsaved=True rows_empty=False
+2026-11-28 21:11:54 확인창 답=True
+2026-11-30 09:01:48 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 09:01:48 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:01:50 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:01:53 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 09:01:55 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:01:56 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:01:56 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:02:04 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 09:02:14 확인창 답=True
+2026-11-30 09:02:17 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 09:02:19 확인창 답=True
+2026-11-30 09:02:21 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 09:02:22 확인창 답=True
+2026-11-30 09:02:24 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 09:02:27 확인창 답=True
+2026-11-30 09:02:29 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 09:02:30 확인창 답=True
+2026-11-30 09:04:53 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 09:04:59 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:05:01 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:05:09 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 09:05:11 확인창 답=True
+2026-11-30 09:05:26 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 09:05:27 확인창 답=True
+2026-11-30 09:05:29 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 09:05:30 확인창 답=False
+2026-11-30 09:05:31 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:05:32 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:05:33 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:05:35 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:05:35 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 09:05:37 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:05:38 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:05:40 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:05:55 처리 car='4474' date=2026-11-27 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 09:05:57 처리 car='4474' date=2026-11-26 key=('4474', datetime.date(2026, 11, 27)) shown=('4474', datetime.date(2026, 11, 27)) base=('4474', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:06:00 처리 car='4474' date=2026-11-27 key=('4474', datetime.date(2026, 11, 26)) shown=('4474', datetime.date(2026, 11, 26)) base=('4474', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 09:06:07 처리 car='4474' date=2026-11-26 key=('4474', datetime.date(2026, 11, 27)) shown=('4474', datetime.date(2026, 11, 27)) base=('4474', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:06:08 처리 car='4474' date=2026-11-25 key=('4474', datetime.date(2026, 11, 26)) shown=('4474', datetime.date(2026, 11, 26)) base=('4474', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 09:06:10 처리 car='4474' date=2026-11-24 key=('4474', datetime.date(2026, 11, 25)) shown=('4474', datetime.date(2026, 11, 25)) base=('4474', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 09:06:10 처리 car='4474' date=2026-11-23 key=('4474', datetime.date(2026, 11, 24)) shown=('4474', datetime.date(2026, 11, 24)) base=('4474', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 09:06:11 처리 car='4474' date=2026-11-24 key=('4474', datetime.date(2026, 11, 23)) shown=('4474', datetime.date(2026, 11, 23)) base=('4474', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 09:06:11 처리 car='4474' date=2026-11-25 key=('4474', datetime.date(2026, 11, 24)) shown=('4474', datetime.date(2026, 11, 24)) base=('4474', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 09:11:03 처리 car='4485' date=2026-11-27 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 09:11:05 처리 car='4485' date=2026-11-26 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:05 처리 car='4485' date=2026-11-25 key=('4485', datetime.date(2026, 11, 26)) shown=('4485', datetime.date(2026, 11, 26)) base=('4485', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 09:11:06 처리 car='4485' date=2026-11-24 key=('4485', datetime.date(2026, 11, 25)) shown=('4485', datetime.date(2026, 11, 25)) base=('4485', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 09:11:06 처리 car='4485' date=2026-11-23 key=('4485', datetime.date(2026, 11, 24)) shown=('4485', datetime.date(2026, 11, 24)) base=('4485', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 09:11:07 처리 car='4485' date=2026-11-22 key=('4485', datetime.date(2026, 11, 23)) shown=('4485', datetime.date(2026, 11, 23)) base=('4485', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 09:11:07 처리 car='4485' date=2026-11-23 key=('4485', datetime.date(2026, 11, 22)) shown=('4485', datetime.date(2026, 11, 22)) base=('4485', datetime.date(2026, 11, 22)) unsaved=False rows_empty=True
+2026-11-30 09:11:07 처리 car='4485' date=2026-11-24 key=('4485', datetime.date(2026, 11, 23)) shown=('4485', datetime.date(2026, 11, 23)) base=('4485', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 09:11:07 처리 car='4485' date=2026-11-25 key=('4485', datetime.date(2026, 11, 24)) shown=('4485', datetime.date(2026, 11, 24)) base=('4485', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 09:11:08 처리 car='4485' date=2026-11-26 key=('4485', datetime.date(2026, 11, 25)) shown=('4485', datetime.date(2026, 11, 25)) base=('4485', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 09:11:08 처리 car='4485' date=2026-11-27 key=('4485', datetime.date(2026, 11, 26)) shown=('4485', datetime.date(2026, 11, 26)) base=('4485', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 09:11:08 처리 car='4485' date=2026-11-28 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:09 처리 car='4485' date=2026-11-29 key=('4485', datetime.date(2026, 11, 28)) shown=('4485', datetime.date(2026, 11, 28)) base=('4485', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-11-30 09:11:10 처리 car='4485' date=2026-11-28 key=('4485', datetime.date(2026, 11, 29)) shown=('4485', datetime.date(2026, 11, 29)) base=('4485', datetime.date(2026, 11, 29)) unsaved=False rows_empty=True
+2026-11-30 09:11:10 처리 car='4485' date=2026-11-27 key=('4485', datetime.date(2026, 11, 28)) shown=('4485', datetime.date(2026, 11, 28)) base=('4485', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-11-30 09:11:12 처리 car='4485' date=2026-11-28 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:13 처리 car='4485' date=2026-11-27 key=('4485', datetime.date(2026, 11, 28)) shown=('4485', datetime.date(2026, 11, 28)) base=('4485', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-11-30 09:11:14 처리 car='4485' date=2026-11-28 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:14 처리 car='4485' date=2026-11-27 key=('4485', datetime.date(2026, 11, 28)) shown=('4485', datetime.date(2026, 11, 28)) base=('4485', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-11-30 09:11:15 처리 car='4485' date=2026-11-28 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:16 처리 car='4485' date=2026-11-27 key=('4485', datetime.date(2026, 11, 28)) shown=('4485', datetime.date(2026, 11, 28)) base=('4485', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-11-30 09:11:17 처리 car='4485' date=2026-11-28 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:20 처리 car='4485' date=2026-11-27 key=('4485', datetime.date(2026, 11, 28)) shown=('4485', datetime.date(2026, 11, 28)) base=('4485', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-11-30 09:11:20 처리 car='4485' date=2026-11-26 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:20 처리 car='4485' date=2026-11-25 key=('4485', datetime.date(2026, 11, 26)) shown=('4485', datetime.date(2026, 11, 26)) base=('4485', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 09:11:21 처리 car='4485' date=2026-11-24 key=('4485', datetime.date(2026, 11, 25)) shown=('4485', datetime.date(2026, 11, 25)) base=('4485', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 09:11:21 처리 car='4485' date=2026-11-23 key=('4485', datetime.date(2026, 11, 24)) shown=('4485', datetime.date(2026, 11, 24)) base=('4485', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 09:11:21 처리 car='4485' date=2026-11-22 key=('4485', datetime.date(2026, 11, 23)) shown=('4485', datetime.date(2026, 11, 23)) base=('4485', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 09:11:21 처리 car='4485' date=2026-11-21 key=('4485', datetime.date(2026, 11, 22)) shown=('4485', datetime.date(2026, 11, 22)) base=('4485', datetime.date(2026, 11, 22)) unsaved=False rows_empty=True
+2026-11-30 09:11:22 처리 car='4485' date=2026-11-20 key=('4485', datetime.date(2026, 11, 21)) shown=('4485', datetime.date(2026, 11, 21)) base=('4485', datetime.date(2026, 11, 21)) unsaved=False rows_empty=True
+2026-11-30 09:11:23 처리 car='4474' date=2026-11-27 key=('4485', datetime.date(2026, 11, 20)) shown=('4485', datetime.date(2026, 11, 20)) base=('4485', datetime.date(2026, 11, 20)) unsaved=False rows_empty=True
+2026-11-30 09:11:25 처리 car='4474' date=2026-11-26 key=('4474', datetime.date(2026, 11, 27)) shown=('4474', datetime.date(2026, 11, 27)) base=('4474', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:26 처리 car='4474' date=2026-11-25 key=('4474', datetime.date(2026, 11, 26)) shown=('4474', datetime.date(2026, 11, 26)) base=('4474', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 09:11:26 처리 car='4474' date=2026-11-24 key=('4474', datetime.date(2026, 11, 25)) shown=('4474', datetime.date(2026, 11, 25)) base=('4474', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 09:11:27 처리 car='4474' date=2026-11-23 key=('4474', datetime.date(2026, 11, 24)) shown=('4474', datetime.date(2026, 11, 24)) base=('4474', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 09:11:27 처리 car='4474' date=2026-11-22 key=('4474', datetime.date(2026, 11, 23)) shown=('4474', datetime.date(2026, 11, 23)) base=('4474', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 09:11:27 처리 car='4474' date=2026-11-21 key=('4474', datetime.date(2026, 11, 22)) shown=('4474', datetime.date(2026, 11, 22)) base=('4474', datetime.date(2026, 11, 22)) unsaved=False rows_empty=True
+2026-11-30 09:11:28 처리 car='4474' date=2026-11-20 key=('4474', datetime.date(2026, 11, 21)) shown=('4474', datetime.date(2026, 11, 21)) base=('4474', datetime.date(2026, 11, 21)) unsaved=False rows_empty=True
+2026-11-30 09:11:28 처리 car='4474' date=2026-11-19 key=('4474', datetime.date(2026, 11, 20)) shown=('4474', datetime.date(2026, 11, 20)) base=('4474', datetime.date(2026, 11, 20)) unsaved=False rows_empty=False
+2026-11-30 09:11:28 처리 car='4474' date=2026-11-18 key=('4474', datetime.date(2026, 11, 19)) shown=('4474', datetime.date(2026, 11, 19)) base=('4474', datetime.date(2026, 11, 19)) unsaved=False rows_empty=False
+2026-11-30 09:11:29 처리 car='4474' date=2026-11-17 key=('4474', datetime.date(2026, 11, 18)) shown=('4474', datetime.date(2026, 11, 18)) base=('4474', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-11-30 09:11:29 처리 car='4474' date=2026-11-16 key=('4474', datetime.date(2026, 11, 17)) shown=('4474', datetime.date(2026, 11, 17)) base=('4474', datetime.date(2026, 11, 17)) unsaved=False rows_empty=False
+2026-11-30 09:11:31 처리 car='4485' date=2026-11-27 key=('4474', datetime.date(2026, 11, 16)) shown=('4474', datetime.date(2026, 11, 16)) base=('4474', datetime.date(2026, 11, 16)) unsaved=False rows_empty=False
+2026-11-30 09:11:32 처리 car='4485' date=2026-11-26 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 09:11:33 처리 car='4485' date=2026-11-25 key=('4485', datetime.date(2026, 11, 26)) shown=('4485', datetime.date(2026, 11, 26)) base=('4485', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 09:11:33 처리 car='4485' date=2026-11-24 key=('4485', datetime.date(2026, 11, 25)) shown=('4485', datetime.date(2026, 11, 25)) base=('4485', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 09:11:33 처리 car='4485' date=2026-11-23 key=('4485', datetime.date(2026, 11, 24)) shown=('4485', datetime.date(2026, 11, 24)) base=('4485', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 09:11:33 처리 car='4485' date=2026-11-22 key=('4485', datetime.date(2026, 11, 23)) shown=('4485', datetime.date(2026, 11, 23)) base=('4485', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 09:11:34 처리 car='4485' date=2026-11-21 key=('4485', datetime.date(2026, 11, 22)) shown=('4485', datetime.date(2026, 11, 22)) base=('4485', datetime.date(2026, 11, 22)) unsaved=False rows_empty=True
+2026-11-30 09:11:34 처리 car='4485' date=2026-11-20 key=('4485', datetime.date(2026, 11, 21)) shown=('4485', datetime.date(2026, 11, 21)) base=('4485', datetime.date(2026, 11, 21)) unsaved=False rows_empty=True
+2026-11-30 09:11:34 처리 car='4485' date=2026-11-19 key=('4485', datetime.date(2026, 11, 20)) shown=('4485', datetime.date(2026, 11, 20)) base=('4485', datetime.date(2026, 11, 20)) unsaved=False rows_empty=True
+2026-11-30 09:11:34 처리 car='4485' date=2026-11-18 key=('4485', datetime.date(2026, 11, 19)) shown=('4485', datetime.date(2026, 11, 19)) base=('4485', datetime.date(2026, 11, 19)) unsaved=False rows_empty=False
+2026-11-30 09:11:35 처리 car='4485' date=2026-11-17 key=('4485', datetime.date(2026, 11, 18)) shown=('4485', datetime.date(2026, 11, 18)) base=('4485', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-11-30 09:11:35 처리 car='4485' date=2026-11-16 key=('4485', datetime.date(2026, 11, 17)) shown=('4485', datetime.date(2026, 11, 17)) base=('4485', datetime.date(2026, 11, 17)) unsaved=False rows_empty=False
+2026-11-30 09:11:37 처리 car='4485' date=2026-11-15 key=('4485', datetime.date(2026, 11, 16)) shown=('4485', datetime.date(2026, 11, 16)) base=('4485', datetime.date(2026, 11, 16)) unsaved=False rows_empty=False
+2026-11-30 09:11:37 처리 car='4485' date=2026-11-14 key=('4485', datetime.date(2026, 11, 15)) shown=('4485', datetime.date(2026, 11, 15)) base=('4485', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 09:11:37 처리 car='4485' date=2026-11-13 key=('4485', datetime.date(2026, 11, 14)) shown=('4485', datetime.date(2026, 11, 14)) base=('4485', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:11:38 처리 car='4485' date=2026-11-12 key=('4485', datetime.date(2026, 11, 13)) shown=('4485', datetime.date(2026, 11, 13)) base=('4485', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:11:38 처리 car='4485' date=2026-11-11 key=('4485', datetime.date(2026, 11, 12)) shown=('4485', datetime.date(2026, 11, 12)) base=('4485', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 09:11:39 처리 car='4485' date=2026-11-10 key=('4485', datetime.date(2026, 11, 11)) shown=('4485', datetime.date(2026, 11, 11)) base=('4485', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 09:11:39 처리 car='4485' date=2026-11-09 key=('4485', datetime.date(2026, 11, 10)) shown=('4485', datetime.date(2026, 11, 10)) base=('4485', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 09:11:39 처리 car='4485' date=2026-11-08 key=('4485', datetime.date(2026, 11, 9)) shown=('4485', datetime.date(2026, 11, 9)) base=('4485', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 09:11:39 처리 car='4485' date=2026-11-07 key=('4485', datetime.date(2026, 11, 8)) shown=('4485', datetime.date(2026, 11, 8)) base=('4485', datetime.date(2026, 11, 8)) unsaved=False rows_empty=True
+2026-11-30 09:11:39 처리 car='4485' date=2026-11-06 key=('4485', datetime.date(2026, 11, 7)) shown=('4485', datetime.date(2026, 11, 7)) base=('4485', datetime.date(2026, 11, 7)) unsaved=False rows_empty=False
+2026-11-30 09:11:40 처리 car='4485' date=2026-11-05 key=('4485', datetime.date(2026, 11, 6)) shown=('4485', datetime.date(2026, 11, 6)) base=('4485', datetime.date(2026, 11, 6)) unsaved=False rows_empty=False
+2026-11-30 09:11:40 처리 car='4485' date=2026-11-04 key=('4485', datetime.date(2026, 11, 5)) shown=('4485', datetime.date(2026, 11, 5)) base=('4485', datetime.date(2026, 11, 5)) unsaved=False rows_empty=False
+2026-11-30 09:11:40 처리 car='4485' date=2026-11-03 key=('4485', datetime.date(2026, 11, 4)) shown=('4485', datetime.date(2026, 11, 4)) base=('4485', datetime.date(2026, 11, 4)) unsaved=False rows_empty=False
+2026-11-30 09:11:40 처리 car='4485' date=2026-11-02 key=('4485', datetime.date(2026, 11, 3)) shown=('4485', datetime.date(2026, 11, 3)) base=('4485', datetime.date(2026, 11, 3)) unsaved=False rows_empty=False
+2026-11-30 09:11:40 처리 car='4485' date=2026-11-01 key=('4485', datetime.date(2026, 11, 2)) shown=('4485', datetime.date(2026, 11, 2)) base=('4485', datetime.date(2026, 11, 2)) unsaved=False rows_empty=False
+2026-11-30 09:11:41 처리 car='4485' date=2026-10-31 key=('4485', datetime.date(2026, 11, 1)) shown=('4485', datetime.date(2026, 11, 1)) base=('4485', datetime.date(2026, 11, 1)) unsaved=False rows_empty=True
+2026-11-30 09:11:41 처리 car='4485' date=2026-10-30 key=('4485', datetime.date(2026, 10, 31)) shown=('4485', datetime.date(2026, 10, 31)) base=('4485', datetime.date(2026, 10, 31)) unsaved=False rows_empty=False
+2026-11-30 09:11:41 처리 car='4485' date=2026-10-29 key=('4485', datetime.date(2026, 10, 30)) shown=('4485', datetime.date(2026, 10, 30)) base=('4485', datetime.date(2026, 10, 30)) unsaved=False rows_empty=False
+2026-11-30 09:11:41 처리 car='4485' date=2026-10-28 key=('4485', datetime.date(2026, 10, 29)) shown=('4485', datetime.date(2026, 10, 29)) base=('4485', datetime.date(2026, 10, 29)) unsaved=False rows_empty=False
+2026-11-30 09:11:41 처리 car='4485' date=2026-10-27 key=('4485', datetime.date(2026, 10, 28)) shown=('4485', datetime.date(2026, 10, 28)) base=('4485', datetime.date(2026, 10, 28)) unsaved=False rows_empty=False
+2026-11-30 09:11:43 처리 car='4485' date=2026-10-26 key=('4485', datetime.date(2026, 10, 27)) shown=('4485', datetime.date(2026, 10, 27)) base=('4485', datetime.date(2026, 10, 27)) unsaved=False rows_empty=False
+2026-11-30 09:11:43 처리 car='4485' date=2026-10-24 key=('4485', datetime.date(2026, 10, 26)) shown=('4485', datetime.date(2026, 10, 26)) base=('4485', datetime.date(2026, 10, 26)) unsaved=False rows_empty=False
+2026-11-30 09:11:44 처리 car='4485' date=2026-10-22 key=('4485', datetime.date(2026, 10, 24)) shown=('4485', datetime.date(2026, 10, 24)) base=('4485', datetime.date(2026, 10, 24)) unsaved=False rows_empty=False
+2026-11-30 09:11:44 처리 car='4485' date=2026-10-21 key=('4485', datetime.date(2026, 10, 22)) shown=('4485', datetime.date(2026, 10, 22)) base=('4485', datetime.date(2026, 10, 22)) unsaved=False rows_empty=False
+2026-11-30 09:11:44 처리 car='4485' date=2026-10-20 key=('4485', datetime.date(2026, 10, 21)) shown=('4485', datetime.date(2026, 10, 21)) base=('4485', datetime.date(2026, 10, 21)) unsaved=False rows_empty=False
+2026-11-30 09:11:44 처리 car='4485' date=2026-10-19 key=('4485', datetime.date(2026, 10, 20)) shown=('4485', datetime.date(2026, 10, 20)) base=('4485', datetime.date(2026, 10, 20)) unsaved=False rows_empty=False
+2026-11-30 09:11:44 처리 car='4485' date=2026-10-18 key=('4485', datetime.date(2026, 10, 19)) shown=('4485', datetime.date(2026, 10, 19)) base=('4485', datetime.date(2026, 10, 19)) unsaved=False rows_empty=False
+2026-11-30 09:11:45 처리 car='4485' date=2026-10-16 key=('4485', datetime.date(2026, 10, 18)) shown=('4485', datetime.date(2026, 10, 18)) base=('4485', datetime.date(2026, 10, 18)) unsaved=False rows_empty=False
+2026-11-30 09:11:45 처리 car='4485' date=2026-10-15 key=('4485', datetime.date(2026, 10, 16)) shown=('4485', datetime.date(2026, 10, 16)) base=('4485', datetime.date(2026, 10, 16)) unsaved=False rows_empty=False
+2026-11-30 09:11:45 처리 car='4485' date=2026-10-14 key=('4485', datetime.date(2026, 10, 15)) shown=('4485', datetime.date(2026, 10, 15)) base=('4485', datetime.date(2026, 10, 15)) unsaved=False rows_empty=False
+2026-11-30 09:11:45 처리 car='4485' date=2026-10-13 key=('4485', datetime.date(2026, 10, 14)) shown=('4485', datetime.date(2026, 10, 14)) base=('4485', datetime.date(2026, 10, 14)) unsaved=False rows_empty=False
+2026-11-30 09:11:45 처리 car='4485' date=2026-10-12 key=('4485', datetime.date(2026, 10, 13)) shown=('4485', datetime.date(2026, 10, 13)) base=('4485', datetime.date(2026, 10, 13)) unsaved=False rows_empty=False
+2026-11-30 09:11:45 처리 car='4485' date=2026-10-08 key=('4485', datetime.date(2026, 10, 12)) shown=('4485', datetime.date(2026, 10, 12)) base=('4485', datetime.date(2026, 10, 12)) unsaved=False rows_empty=False
+2026-11-30 09:11:46 처리 car='4485' date=2026-10-07 key=('4485', datetime.date(2026, 10, 8)) shown=('4485', datetime.date(2026, 10, 8)) base=('4485', datetime.date(2026, 10, 8)) unsaved=False rows_empty=False
+2026-11-30 09:11:46 처리 car='4485' date=2026-10-06 key=('4485', datetime.date(2026, 10, 7)) shown=('4485', datetime.date(2026, 10, 7)) base=('4485', datetime.date(2026, 10, 7)) unsaved=False rows_empty=False
+2026-11-30 09:11:46 처리 car='4485' date=2026-10-03 key=('4485', datetime.date(2026, 10, 6)) shown=('4485', datetime.date(2026, 10, 6)) base=('4485', datetime.date(2026, 10, 6)) unsaved=False rows_empty=False
+2026-11-30 09:11:46 처리 car='4485' date=2026-10-02 key=('4485', datetime.date(2026, 10, 3)) shown=('4485', datetime.date(2026, 10, 3)) base=('4485', datetime.date(2026, 10, 3)) unsaved=False rows_empty=False
+2026-11-30 09:11:46 처리 car='4485' date=2026-10-01 key=('4485', datetime.date(2026, 10, 2)) shown=('4485', datetime.date(2026, 10, 2)) base=('4485', datetime.date(2026, 10, 2)) unsaved=False rows_empty=False
+2026-11-30 09:13:09 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 09:23:29 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 09:23:35 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:23:37 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:23:52 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 09:23:57 확인창 답=True
+2026-11-30 09:25:54 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 09:25:56 확인창 답=False
+2026-11-30 09:25:57 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:25:59 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:25:59 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 09:26:00 처리 car='1799' date=2026-11-10 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 09:26:00 처리 car='1799' date=2026-11-09 key=('1799', datetime.date(2026, 11, 10)) shown=('1799', datetime.date(2026, 11, 10)) base=('1799', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 09:26:01 처리 car='1799' date=2026-11-08 key=('1799', datetime.date(2026, 11, 9)) shown=('1799', datetime.date(2026, 11, 9)) base=('1799', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 09:26:03 처리 car='1799' date=2026-11-09 key=('1799', datetime.date(2026, 11, 8)) shown=('1799', datetime.date(2026, 11, 8)) base=('1799', datetime.date(2026, 11, 8)) unsaved=False rows_empty=True
+2026-11-30 09:26:05 처리 car='1799' date=2026-11-08 key=('1799', datetime.date(2026, 11, 9)) shown=('1799', datetime.date(2026, 11, 9)) base=('1799', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 09:26:06 처리 car='1799' date=2026-11-09 key=('1799', datetime.date(2026, 11, 8)) shown=('1799', datetime.date(2026, 11, 8)) base=('1799', datetime.date(2026, 11, 8)) unsaved=False rows_empty=True
+2026-11-30 09:26:09 처리 car='1799' date=2026-11-08 key=('1799', datetime.date(2026, 11, 9)) shown=('1799', datetime.date(2026, 11, 9)) base=('1799', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 09:26:12 처리 car='1799' date=2026-11-09 key=('1799', datetime.date(2026, 11, 8)) shown=('1799', datetime.date(2026, 11, 8)) base=('1799', datetime.date(2026, 11, 8)) unsaved=False rows_empty=True
+2026-11-30 09:26:12 처리 car='1799' date=2026-11-10 key=('1799', datetime.date(2026, 11, 9)) shown=('1799', datetime.date(2026, 11, 9)) base=('1799', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 09:31:57 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 10)) shown=('1799', datetime.date(2026, 11, 10)) base=('1799', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 09:31:58 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 09:31:58 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 09:31:58 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:31:58 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:31:59 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 09:31:59 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 09:32:00 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 09:32:00 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:32:00 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:32:01 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 09:32:03 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:33:04 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=False
+2026-11-30 09:33:05 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 09:33:06 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:33:07 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:33:13 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:33:13 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:50:09 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 09:50:10 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 09:50:11 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 09:50:36 처리 car='1799' date=2026-03-05 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 09:51:20 처리 car='1799' date=2026-03-06 key=('1799', datetime.date(2026, 3, 5)) shown=('1799', datetime.date(2026, 3, 5)) base=('1799', datetime.date(2026, 3, 5)) unsaved=False rows_empty=False
+2026-11-30 09:51:21 처리 car='1799' date=2026-03-07 key=('1799', datetime.date(2026, 3, 6)) shown=('1799', datetime.date(2026, 3, 6)) base=('1799', datetime.date(2026, 3, 6)) unsaved=False rows_empty=True
+2026-11-30 09:51:21 처리 car='1799' date=2026-03-08 key=('1799', datetime.date(2026, 3, 7)) shown=('1799', datetime.date(2026, 3, 7)) base=('1799', datetime.date(2026, 3, 7)) unsaved=False rows_empty=True
+2026-11-30 09:51:21 처리 car='1799' date=2026-03-09 key=('1799', datetime.date(2026, 3, 8)) shown=('1799', datetime.date(2026, 3, 8)) base=('1799', datetime.date(2026, 3, 8)) unsaved=False rows_empty=True
+2026-11-30 09:51:21 처리 car='1799' date=2026-03-10 key=('1799', datetime.date(2026, 3, 9)) shown=('1799', datetime.date(2026, 3, 9)) base=('1799', datetime.date(2026, 3, 9)) unsaved=False rows_empty=False
+2026-11-30 09:51:22 처리 car='1799' date=2026-03-11 key=('1799', datetime.date(2026, 3, 10)) shown=('1799', datetime.date(2026, 3, 10)) base=('1799', datetime.date(2026, 3, 10)) unsaved=False rows_empty=False
+2026-11-30 09:51:22 처리 car='1799' date=2026-03-12 key=('1799', datetime.date(2026, 3, 11)) shown=('1799', datetime.date(2026, 3, 11)) base=('1799', datetime.date(2026, 3, 11)) unsaved=False rows_empty=False
+2026-11-30 09:51:22 처리 car='1799' date=2026-03-13 key=('1799', datetime.date(2026, 3, 12)) shown=('1799', datetime.date(2026, 3, 12)) base=('1799', datetime.date(2026, 3, 12)) unsaved=False rows_empty=False
+2026-11-30 09:51:23 처리 car='1799' date=2026-03-14 key=('1799', datetime.date(2026, 3, 13)) shown=('1799', datetime.date(2026, 3, 13)) base=('1799', datetime.date(2026, 3, 13)) unsaved=False rows_empty=False
+2026-11-30 09:51:23 처리 car='1799' date=2026-03-15 key=('1799', datetime.date(2026, 3, 14)) shown=('1799', datetime.date(2026, 3, 14)) base=('1799', datetime.date(2026, 3, 14)) unsaved=False rows_empty=True
+2026-11-30 09:51:32 처리 car='1799' date=2026-03-14 key=('1799', datetime.date(2026, 3, 15)) shown=('1799', datetime.date(2026, 3, 15)) base=('1799', datetime.date(2026, 3, 15)) unsaved=False rows_empty=True
+2026-11-30 09:51:34 처리 car='1799' date=2026-03-15 key=('1799', datetime.date(2026, 3, 14)) shown=('1799', datetime.date(2026, 3, 14)) base=('1799', datetime.date(2026, 3, 14)) unsaved=False rows_empty=True
+2026-11-30 09:51:35 처리 car='1799' date=2026-03-14 key=('1799', datetime.date(2026, 3, 15)) shown=('1799', datetime.date(2026, 3, 15)) base=('1799', datetime.date(2026, 3, 15)) unsaved=False rows_empty=True
+2026-11-30 09:51:36 처리 car='1799' date=2026-03-15 key=('1799', datetime.date(2026, 3, 14)) shown=('1799', datetime.date(2026, 3, 14)) base=('1799', datetime.date(2026, 3, 14)) unsaved=False rows_empty=True
+2026-11-30 09:51:37 처리 car='1799' date=2026-03-16 key=('1799', datetime.date(2026, 3, 15)) shown=('1799', datetime.date(2026, 3, 15)) base=('1799', datetime.date(2026, 3, 15)) unsaved=False rows_empty=True
+2026-11-30 09:51:37 처리 car='1799' date=2026-03-17 key=('1799', datetime.date(2026, 3, 16)) shown=('1799', datetime.date(2026, 3, 16)) base=('1799', datetime.date(2026, 3, 16)) unsaved=False rows_empty=False
+2026-11-30 09:51:37 처리 car='1799' date=2026-03-18 key=('1799', datetime.date(2026, 3, 17)) shown=('1799', datetime.date(2026, 3, 17)) base=('1799', datetime.date(2026, 3, 17)) unsaved=False rows_empty=False
+2026-11-30 09:51:38 처리 car='1799' date=2026-03-17 key=('1799', datetime.date(2026, 3, 18)) shown=('1799', datetime.date(2026, 3, 18)) base=('1799', datetime.date(2026, 3, 18)) unsaved=False rows_empty=False
+2026-11-30 09:51:38 처리 car='1799' date=2026-03-16 key=('1799', datetime.date(2026, 3, 17)) shown=('1799', datetime.date(2026, 3, 17)) base=('1799', datetime.date(2026, 3, 17)) unsaved=False rows_empty=False
+2026-11-30 09:51:39 처리 car='1799' date=2026-03-15 key=('1799', datetime.date(2026, 3, 16)) shown=('1799', datetime.date(2026, 3, 16)) base=('1799', datetime.date(2026, 3, 16)) unsaved=False rows_empty=False
+2026-11-30 09:51:50 처리 car='1799' date=2026-03-16 key=('1799', datetime.date(2026, 3, 15)) shown=('1799', datetime.date(2026, 3, 15)) base=('1799', datetime.date(2026, 3, 15)) unsaved=False rows_empty=True
+2026-11-30 10:47:24 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 10:47:25 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 10:47:27 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 10:47:28 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 10:47:28 처리 car='1799' date=2026-11-10 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 10:47:29 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 10)) shown=('1799', datetime.date(2026, 11, 10)) base=('1799', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 10:47:29 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 10:47:29 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 10:47:29 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 10:47:30 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:04:14 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:04:15 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:04:19 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:04:21 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:04:24 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:04:25 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:04:26 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:04:28 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:04:41 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:04:47 확인창 답=True
+2026-11-30 13:04:57 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=False
+2026-11-30 13:04:58 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:04:59 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:05:01 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:05:02 확인창 답=True
+2026-11-30 13:05:03 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:05:04 확인창 답=True
+2026-11-30 13:05:06 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:05:07 확인창 답=True
+2026-11-30 13:05:14 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:08:52 확인창 답=True
+2026-11-30 13:09:03 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:09:04 확인창 답=True
+2026-11-30 13:09:05 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:09:07 확인창 답=True
+2026-11-30 13:09:08 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:09:09 확인창 답=True
+2026-11-30 13:09:13 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=False rows_empty=True
+2026-11-30 13:09:13 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=False rows_empty=True
+2026-11-30 13:09:13 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:09:14 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:09:14 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:09:14 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:09:15 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:09:15 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:09:17 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:10:24 처리 car='5555' date=2026-11-26 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:10:25 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-11-30 13:10:26 처리 car='5555' date=2026-11-24 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 13:10:27 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 24)) shown=('5555', datetime.date(2026, 11, 24)) base=('5555', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 13:10:33 처리 car='5555' date=2026-11-24 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 13:10:34 처리 car='5555' date=2026-11-23 key=('5555', datetime.date(2026, 11, 24)) shown=('5555', datetime.date(2026, 11, 24)) base=('5555', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 13:10:34 처리 car='5555' date=2026-11-22 key=('5555', datetime.date(2026, 11, 23)) shown=('5555', datetime.date(2026, 11, 23)) base=('5555', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 13:10:35 처리 car='5555' date=2026-11-23 key=('5555', datetime.date(2026, 11, 22)) shown=('5555', datetime.date(2026, 11, 22)) base=('5555', datetime.date(2026, 11, 22)) unsaved=False rows_empty=True
+2026-11-30 13:10:36 처리 car='5555' date=2026-11-24 key=('5555', datetime.date(2026, 11, 23)) shown=('5555', datetime.date(2026, 11, 23)) base=('5555', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 13:10:38 처리 car='5555' date=2026-11-23 key=('5555', datetime.date(2026, 11, 24)) shown=('5555', datetime.date(2026, 11, 24)) base=('5555', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 13:10:38 처리 car='5555' date=2026-11-19 key=('5555', datetime.date(2026, 11, 23)) shown=('5555', datetime.date(2026, 11, 23)) base=('5555', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 13:10:38 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 19)) shown=('5555', datetime.date(2026, 11, 19)) base=('5555', datetime.date(2026, 11, 19)) unsaved=False rows_empty=False
+2026-11-30 13:10:39 처리 car='5555' date=2026-11-17 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-11-30 13:10:40 처리 car='5555' date=2026-11-16 key=('5555', datetime.date(2026, 11, 17)) shown=('5555', datetime.date(2026, 11, 17)) base=('5555', datetime.date(2026, 11, 17)) unsaved=False rows_empty=False
+2026-11-30 13:10:40 처리 car='5555' date=2026-11-12 key=('5555', datetime.date(2026, 11, 16)) shown=('5555', datetime.date(2026, 11, 16)) base=('5555', datetime.date(2026, 11, 16)) unsaved=False rows_empty=False
+2026-11-30 13:10:41 처리 car='5555' date=2026-11-11 key=('5555', datetime.date(2026, 11, 12)) shown=('5555', datetime.date(2026, 11, 12)) base=('5555', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:10:41 처리 car='5555' date=2026-11-10 key=('5555', datetime.date(2026, 11, 11)) shown=('5555', datetime.date(2026, 11, 11)) base=('5555', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 13:10:42 처리 car='5555' date=2026-11-09 key=('5555', datetime.date(2026, 11, 10)) shown=('5555', datetime.date(2026, 11, 10)) base=('5555', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 13:10:43 처리 car='5555' date=2026-11-04 key=('5555', datetime.date(2026, 11, 9)) shown=('5555', datetime.date(2026, 11, 9)) base=('5555', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 13:10:43 처리 car='5555' date=2026-11-03 key=('5555', datetime.date(2026, 11, 4)) shown=('5555', datetime.date(2026, 11, 4)) base=('5555', datetime.date(2026, 11, 4)) unsaved=False rows_empty=False
+2026-11-30 13:10:43 처리 car='5555' date=2026-11-04 key=('5555', datetime.date(2026, 11, 3)) shown=('5555', datetime.date(2026, 11, 3)) base=('5555', datetime.date(2026, 11, 3)) unsaved=False rows_empty=False
+2026-11-30 13:10:44 처리 car='5555' date=2026-11-09 key=('5555', datetime.date(2026, 11, 4)) shown=('5555', datetime.date(2026, 11, 4)) base=('5555', datetime.date(2026, 11, 4)) unsaved=False rows_empty=False
+2026-11-30 13:10:47 처리 car='5555' date=2026-11-04 key=('5555', datetime.date(2026, 11, 9)) shown=('5555', datetime.date(2026, 11, 9)) base=('5555', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 13:10:47 처리 car='5555' date=2026-11-03 key=('5555', datetime.date(2026, 11, 4)) shown=('5555', datetime.date(2026, 11, 4)) base=('5555', datetime.date(2026, 11, 4)) unsaved=False rows_empty=False
+2026-11-30 13:10:48 처리 car='5555' date=2026-11-02 key=('5555', datetime.date(2026, 11, 3)) shown=('5555', datetime.date(2026, 11, 3)) base=('5555', datetime.date(2026, 11, 3)) unsaved=False rows_empty=False
+2026-11-30 13:10:48 처리 car='5555' date=2026-10-30 key=('5555', datetime.date(2026, 11, 2)) shown=('5555', datetime.date(2026, 11, 2)) base=('5555', datetime.date(2026, 11, 2)) unsaved=False rows_empty=False
+2026-11-30 13:10:49 처리 car='5555' date=2026-11-02 key=('5555', datetime.date(2026, 10, 30)) shown=('5555', datetime.date(2026, 10, 30)) base=('5555', datetime.date(2026, 10, 30)) unsaved=False rows_empty=False
+2026-11-30 13:10:50 처리 car='5555' date=2026-11-03 key=('5555', datetime.date(2026, 11, 2)) shown=('5555', datetime.date(2026, 11, 2)) base=('5555', datetime.date(2026, 11, 2)) unsaved=False rows_empty=False
+2026-11-30 13:10:50 처리 car='5555' date=2026-11-04 key=('5555', datetime.date(2026, 11, 3)) shown=('5555', datetime.date(2026, 11, 3)) base=('5555', datetime.date(2026, 11, 3)) unsaved=False rows_empty=False
+2026-11-30 13:10:51 처리 car='5555' date=2026-11-09 key=('5555', datetime.date(2026, 11, 4)) shown=('5555', datetime.date(2026, 11, 4)) base=('5555', datetime.date(2026, 11, 4)) unsaved=False rows_empty=False
+2026-11-30 13:10:52 처리 car='5555' date=2026-11-10 key=('5555', datetime.date(2026, 11, 9)) shown=('5555', datetime.date(2026, 11, 9)) base=('5555', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 13:10:53 처리 car='5555' date=2026-11-09 key=('5555', datetime.date(2026, 11, 10)) shown=('5555', datetime.date(2026, 11, 10)) base=('5555', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 13:10:54 처리 car='5555' date=2026-11-04 key=('5555', datetime.date(2026, 11, 9)) shown=('5555', datetime.date(2026, 11, 9)) base=('5555', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 13:10:55 처리 car='5555' date=2026-11-09 key=('5555', datetime.date(2026, 11, 4)) shown=('5555', datetime.date(2026, 11, 4)) base=('5555', datetime.date(2026, 11, 4)) unsaved=False rows_empty=False
+2026-11-30 13:10:57 처리 car='5555' date=2026-11-10 key=('5555', datetime.date(2026, 11, 9)) shown=('5555', datetime.date(2026, 11, 9)) base=('5555', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 13:10:58 처리 car='5555' date=2026-11-11 key=('5555', datetime.date(2026, 11, 10)) shown=('5555', datetime.date(2026, 11, 10)) base=('5555', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 13:10:58 처리 car='5555' date=2026-11-12 key=('5555', datetime.date(2026, 11, 11)) shown=('5555', datetime.date(2026, 11, 11)) base=('5555', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 13:10:58 처리 car='5555' date=2026-11-16 key=('5555', datetime.date(2026, 11, 12)) shown=('5555', datetime.date(2026, 11, 12)) base=('5555', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:10:58 처리 car='5555' date=2026-11-17 key=('5555', datetime.date(2026, 11, 16)) shown=('5555', datetime.date(2026, 11, 16)) base=('5555', datetime.date(2026, 11, 16)) unsaved=False rows_empty=False
+2026-11-30 13:10:59 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 17)) shown=('5555', datetime.date(2026, 11, 17)) base=('5555', datetime.date(2026, 11, 17)) unsaved=False rows_empty=False
+2026-11-30 13:11:01 처리 car='5555' date=2026-11-19 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-11-30 13:11:01 처리 car='5555' date=2026-11-20 key=('5555', datetime.date(2026, 11, 19)) shown=('5555', datetime.date(2026, 11, 19)) base=('5555', datetime.date(2026, 11, 19)) unsaved=False rows_empty=False
+2026-11-30 13:11:02 처리 car='5555' date=2026-11-21 key=('5555', datetime.date(2026, 11, 20)) shown=('5555', datetime.date(2026, 11, 20)) base=('5555', datetime.date(2026, 11, 20)) unsaved=False rows_empty=True
+2026-11-30 13:11:02 처리 car='5555' date=2026-11-22 key=('5555', datetime.date(2026, 11, 21)) shown=('5555', datetime.date(2026, 11, 21)) base=('5555', datetime.date(2026, 11, 21)) unsaved=False rows_empty=True
+2026-11-30 13:11:03 처리 car='5555' date=2026-11-23 key=('5555', datetime.date(2026, 11, 22)) shown=('5555', datetime.date(2026, 11, 22)) base=('5555', datetime.date(2026, 11, 22)) unsaved=False rows_empty=True
+2026-11-30 13:11:04 처리 car='5555' date=2026-11-24 key=('5555', datetime.date(2026, 11, 23)) shown=('5555', datetime.date(2026, 11, 23)) base=('5555', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 13:11:05 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 24)) shown=('5555', datetime.date(2026, 11, 24)) base=('5555', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 13:11:05 처리 car='5555' date=2026-11-26 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 13:11:06 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-11-30 13:11:33 처리 car='5555' date=2026-11-26 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 13:15:01 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:15:02 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:15:06 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:15:08 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:15:16 확인창 답=True
+2026-11-30 13:15:18 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:15:18 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:18 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:15:18 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:18 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:15:18 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:19 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:15:19 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:19 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:15:19 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:20 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:15:20 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:20 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:15:20 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:21 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:15:21 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:21 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:15:21 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:22 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=True rows_empty=False
+2026-11-30 13:15:22 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:22 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:15:22 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:24 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:15:24 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:26 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:15:26 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:27 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:15:27 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:28 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:15:28 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:15:39 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:15:43 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:16:05 확인창 답=None
+2026-11-30 13:16:07 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:16:08 확인창 답=False
+2026-11-30 13:16:10 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:16:10 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:16:11 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:16:12 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:16:18 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:16:22 확인창 답=True
+2026-11-30 13:16:24 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:16:24 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:24 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:16:24 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:25 처리 car='1799' date=2026-11-19 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:16:25 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:25 처리 car='1799' date=2026-11-20 key=('1799', datetime.date(2026, 11, 19)) shown=('1799', datetime.date(2026, 11, 19)) base=('1799', datetime.date(2026, 11, 19)) unsaved=True rows_empty=False
+2026-11-30 13:16:25 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:25 처리 car='1799' date=2026-11-21 key=('1799', datetime.date(2026, 11, 20)) shown=('1799', datetime.date(2026, 11, 20)) base=('1799', datetime.date(2026, 11, 20)) unsaved=True rows_empty=False
+2026-11-30 13:16:25 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:26 처리 car='1799' date=2026-11-20 key=('1799', datetime.date(2026, 11, 21)) shown=('1799', datetime.date(2026, 11, 21)) base=('1799', datetime.date(2026, 11, 21)) unsaved=True rows_empty=False
+2026-11-30 13:16:26 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:26 처리 car='1799' date=2026-11-19 key=('1799', datetime.date(2026, 11, 20)) shown=('1799', datetime.date(2026, 11, 20)) base=('1799', datetime.date(2026, 11, 20)) unsaved=True rows_empty=False
+2026-11-30 13:16:26 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:26 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 19)) shown=('1799', datetime.date(2026, 11, 19)) base=('1799', datetime.date(2026, 11, 19)) unsaved=True rows_empty=False
+2026-11-30 13:16:26 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:26 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:16:26 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:27 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:16:27 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:27 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:16:27 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:28 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:16:28 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:28 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:16:28 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:30 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:16:30 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:31 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:16:31 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:32 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:16:32 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:35 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:16:36 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:16:39 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:16:41 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:16:41 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:43 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:16:43 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:43 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:16:43 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:44 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:16:44 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:44 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:16:44 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:44 처리 car='1799' date=2026-11-19 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:16:44 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:44 처리 car='1799' date=2026-11-20 key=('1799', datetime.date(2026, 11, 19)) shown=('1799', datetime.date(2026, 11, 19)) base=('1799', datetime.date(2026, 11, 19)) unsaved=True rows_empty=False
+2026-11-30 13:16:44 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:44 처리 car='1799' date=2026-11-21 key=('1799', datetime.date(2026, 11, 20)) shown=('1799', datetime.date(2026, 11, 20)) base=('1799', datetime.date(2026, 11, 20)) unsaved=True rows_empty=False
+2026-11-30 13:16:44 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:45 처리 car='1799' date=2026-11-22 key=('1799', datetime.date(2026, 11, 21)) shown=('1799', datetime.date(2026, 11, 21)) base=('1799', datetime.date(2026, 11, 21)) unsaved=True rows_empty=False
+2026-11-30 13:16:45 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:45 처리 car='1799' date=2026-11-23 key=('1799', datetime.date(2026, 11, 22)) shown=('1799', datetime.date(2026, 11, 22)) base=('1799', datetime.date(2026, 11, 22)) unsaved=True rows_empty=False
+2026-11-30 13:16:45 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:46 처리 car='1799' date=2026-11-22 key=('1799', datetime.date(2026, 11, 23)) shown=('1799', datetime.date(2026, 11, 23)) base=('1799', datetime.date(2026, 11, 23)) unsaved=True rows_empty=False
+2026-11-30 13:16:46 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:46 처리 car='1799' date=2026-11-21 key=('1799', datetime.date(2026, 11, 22)) shown=('1799', datetime.date(2026, 11, 22)) base=('1799', datetime.date(2026, 11, 22)) unsaved=True rows_empty=False
+2026-11-30 13:16:46 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:46 처리 car='1799' date=2026-11-20 key=('1799', datetime.date(2026, 11, 21)) shown=('1799', datetime.date(2026, 11, 21)) base=('1799', datetime.date(2026, 11, 21)) unsaved=True rows_empty=False
+2026-11-30 13:16:46 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:46 처리 car='1799' date=2026-11-19 key=('1799', datetime.date(2026, 11, 20)) shown=('1799', datetime.date(2026, 11, 20)) base=('1799', datetime.date(2026, 11, 20)) unsaved=True rows_empty=False
+2026-11-30 13:16:46 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:46 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 19)) shown=('1799', datetime.date(2026, 11, 19)) base=('1799', datetime.date(2026, 11, 19)) unsaved=True rows_empty=False
+2026-11-30 13:16:46 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:47 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:16:47 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:47 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:16:47 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:47 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:16:47 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:48 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:16:48 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:48 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:16:48 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:49 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:16:49 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:16:55 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=False
+2026-11-30 13:16:57 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:17:01 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:17:04 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:17:04 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:07 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:17:07 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:08 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:17:08 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:08 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=True rows_empty=False
+2026-11-30 13:17:08 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:27 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:17:27 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:27 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=True rows_empty=False
+2026-11-30 13:17:27 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:28 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=True rows_empty=False
+2026-11-30 13:17:28 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:28 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=True rows_empty=False
+2026-11-30 13:17:28 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:28 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:17:28 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:30 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:17:30 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:31 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:17:31 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:32 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:17:32 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:17:37 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:17:37 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:17:39 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:17:40 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:17:50 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:17:51 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:17:51 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:17:51 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:17:52 처리 car='1799' date=2026-11-10 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 13:17:52 처리 car='1799' date=2026-11-09 key=('1799', datetime.date(2026, 11, 10)) shown=('1799', datetime.date(2026, 11, 10)) base=('1799', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 13:17:53 처리 car='1799' date=2026-11-10 key=('1799', datetime.date(2026, 11, 9)) shown=('1799', datetime.date(2026, 11, 9)) base=('1799', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 13:17:53 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 10)) shown=('1799', datetime.date(2026, 11, 10)) base=('1799', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 13:17:53 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 13:17:53 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:17:54 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:17:56 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:17:57 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:17:57 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:18:01 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:18:01 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:02 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:18:02 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:03 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:18:03 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:03 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:18:03 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:04 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:18:04 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:06 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:18:06 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:07 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:18:07 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:07 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:18:07 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:11 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:18:13 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:18:13 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:14 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:18:14 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:14 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:18:15 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:18:15 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:18:15 앞서 [예]를 골라 두어 다시 묻지 않음
+2026-11-30 13:21:19 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:21:20 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:21:22 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:21:24 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:21:26 확인창 답=True
+2026-11-30 13:21:27 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:21:27 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:21:28 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:21:28 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:21:29 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:21:29 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:21:29 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:21:29 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:21:31 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=False rows_empty=True
+2026-11-30 13:21:31 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:21:32 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:21:32 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:21:32 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:21:32 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:21:34 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 13:21:34 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:21:36 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:21:38 확인창 답=True
+2026-11-30 13:21:39 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:21:39 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:21:40 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:21:40 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:21:42 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:21:48 확인창 답=False
+2026-11-30 13:21:50 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=False rows_empty=True
+2026-11-30 13:21:51 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:21:51 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:21:51 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:21:51 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:21:52 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:22:04 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:22:06 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:22:45 확인창 답=None
+2026-11-30 13:23:30 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:23:33 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:24:56 확인창 답=False
+2026-11-30 13:25:23 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:25:25 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:25:25 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:25:27 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:25:30 확인창 답=None
+2026-11-30 13:25:40 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:25:42 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:26:04 확인창 답=True
+2026-11-30 13:26:05 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:26:05 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:06 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:26:06 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:06 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:26:06 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:07 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:26:07 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:07 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:26:07 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:07 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:26:07 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:07 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:26:07 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:08 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:26:08 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:26:09 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:26:09 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:27:00 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:27:03 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:27:31 확인창 답=None
+2026-11-30 13:27:39 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:27:40 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:29:34 확인창 답=None
+2026-11-30 13:29:48 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:29:51 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:29:59 확인창 답=False
+2026-11-30 13:30:23 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:30:24 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:30:25 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:30:26 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:30:26 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:30:27 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:30:28 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:32:36 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:32:38 확인창 답=None
+2026-11-30 13:32:42 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:32:44 확인창 답=None
+2026-11-30 13:32:50 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:32:51 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:32:51 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:32:53 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:32:55 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:32:57 확인창 답=None
+2026-11-30 13:33:01 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:33:03 확인창 답=None
+2026-11-30 13:33:06 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:33:08 확인창 답=None
+2026-11-30 13:33:09 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:33:16 확인창 답=None
+2026-11-30 13:34:26 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:34:29 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:34:33 확인창 답=False
+2026-11-30 13:34:39 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:34:42 확인창 답=False
+2026-11-30 13:34:46 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:34:47 확인창 답=True
+2026-11-30 13:34:52 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:34:53 확인창 답=True
+2026-11-30 13:34:54 처리 car='1799' date=2026-11-19 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:34:54 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:55 처리 car='1799' date=2026-11-20 key=('1799', datetime.date(2026, 11, 19)) shown=('1799', datetime.date(2026, 11, 19)) base=('1799', datetime.date(2026, 11, 19)) unsaved=True rows_empty=False
+2026-11-30 13:34:55 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:55 처리 car='1799' date=2026-11-21 key=('1799', datetime.date(2026, 11, 20)) shown=('1799', datetime.date(2026, 11, 20)) base=('1799', datetime.date(2026, 11, 20)) unsaved=True rows_empty=False
+2026-11-30 13:34:55 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:55 처리 car='1799' date=2026-11-22 key=('1799', datetime.date(2026, 11, 21)) shown=('1799', datetime.date(2026, 11, 21)) base=('1799', datetime.date(2026, 11, 21)) unsaved=True rows_empty=False
+2026-11-30 13:34:55 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:56 처리 car='1799' date=2026-11-21 key=('1799', datetime.date(2026, 11, 22)) shown=('1799', datetime.date(2026, 11, 22)) base=('1799', datetime.date(2026, 11, 22)) unsaved=True rows_empty=False
+2026-11-30 13:34:56 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:56 처리 car='1799' date=2026-11-20 key=('1799', datetime.date(2026, 11, 21)) shown=('1799', datetime.date(2026, 11, 21)) base=('1799', datetime.date(2026, 11, 21)) unsaved=True rows_empty=False
+2026-11-30 13:34:56 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:56 처리 car='1799' date=2026-11-19 key=('1799', datetime.date(2026, 11, 20)) shown=('1799', datetime.date(2026, 11, 20)) base=('1799', datetime.date(2026, 11, 20)) unsaved=True rows_empty=False
+2026-11-30 13:34:56 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:56 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 19)) shown=('1799', datetime.date(2026, 11, 19)) base=('1799', datetime.date(2026, 11, 19)) unsaved=True rows_empty=False
+2026-11-30 13:34:56 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:57 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:34:57 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:57 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:34:57 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:34:57 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:34:57 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:35:26 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:35:30 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:35:37 확인창 답=False
+2026-11-30 13:35:40 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:35:41 확인창 답=None
+2026-11-30 13:35:45 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:35:47 확인창 답=False
+2026-11-30 13:35:52 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:35:55 확인창 답=None
+2026-11-30 13:36:03 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:36:28 확인창 답=False
+2026-11-30 13:36:29 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=False rows_empty=True
+2026-11-30 13:36:29 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=False rows_empty=True
+2026-11-30 13:36:29 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:36:29 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:36:30 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:36:31 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:36:31 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:36:32 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:36:34 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:36:38 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=True rows_empty=False
+2026-11-30 13:36:40 확인창 답=False
+2026-11-30 13:36:47 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:36:48 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:36:50 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:36:51 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:36:52 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:36:52 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:36:52 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:38:22 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:38:24 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:39:56 확인창 답=None
+2026-11-30 13:42:21 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:42:23 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:42:56 확인창 답=True
+2026-11-30 13:42:59 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=False rows_empty=True
+2026-11-30 13:42:59 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:43:35 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:43:35 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-11-30 13:43:36 처리 car='1799' date=2026-11-12 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-11-30 13:43:37 처리 car='1799' date=2026-11-11 key=('1799', datetime.date(2026, 11, 12)) shown=('1799', datetime.date(2026, 11, 12)) base=('1799', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:43:37 처리 car='1799' date=2026-11-10 key=('1799', datetime.date(2026, 11, 11)) shown=('1799', datetime.date(2026, 11, 11)) base=('1799', datetime.date(2026, 11, 11)) unsaved=False rows_empty=False
+2026-11-30 13:43:38 처리 car='1799' date=2026-11-09 key=('1799', datetime.date(2026, 11, 10)) shown=('1799', datetime.date(2026, 11, 10)) base=('1799', datetime.date(2026, 11, 10)) unsaved=False rows_empty=False
+2026-11-30 13:43:38 처리 car='1799' date=2026-11-08 key=('1799', datetime.date(2026, 11, 9)) shown=('1799', datetime.date(2026, 11, 9)) base=('1799', datetime.date(2026, 11, 9)) unsaved=False rows_empty=False
+2026-11-30 13:43:38 처리 car='1799' date=2026-11-07 key=('1799', datetime.date(2026, 11, 8)) shown=('1799', datetime.date(2026, 11, 8)) base=('1799', datetime.date(2026, 11, 8)) unsaved=False rows_empty=True
+2026-11-30 13:43:39 처리 car='1799' date=2026-11-06 key=('1799', datetime.date(2026, 11, 7)) shown=('1799', datetime.date(2026, 11, 7)) base=('1799', datetime.date(2026, 11, 7)) unsaved=False rows_empty=True
+2026-11-30 13:43:39 처리 car='1799' date=2026-11-05 key=('1799', datetime.date(2026, 11, 6)) shown=('1799', datetime.date(2026, 11, 6)) base=('1799', datetime.date(2026, 11, 6)) unsaved=False rows_empty=False
+2026-11-30 13:43:40 처리 car='1799' date=2026-11-04 key=('1799', datetime.date(2026, 11, 5)) shown=('1799', datetime.date(2026, 11, 5)) base=('1799', datetime.date(2026, 11, 5)) unsaved=False rows_empty=False
+2026-11-30 13:43:40 처리 car='1799' date=2026-11-03 key=('1799', datetime.date(2026, 11, 4)) shown=('1799', datetime.date(2026, 11, 4)) base=('1799', datetime.date(2026, 11, 4)) unsaved=False rows_empty=False
+2026-11-30 13:43:41 처리 car='1799' date=2026-11-02 key=('1799', datetime.date(2026, 11, 3)) shown=('1799', datetime.date(2026, 11, 3)) base=('1799', datetime.date(2026, 11, 3)) unsaved=False rows_empty=False
+2026-11-30 13:43:41 처리 car='1799' date=2026-11-01 key=('1799', datetime.date(2026, 11, 2)) shown=('1799', datetime.date(2026, 11, 2)) base=('1799', datetime.date(2026, 11, 2)) unsaved=False rows_empty=False
+2026-11-30 13:43:42 처리 car='1799' date=2026-10-31 key=('1799', datetime.date(2026, 11, 1)) shown=('1799', datetime.date(2026, 11, 1)) base=('1799', datetime.date(2026, 11, 1)) unsaved=False rows_empty=True
+2026-11-30 13:43:42 처리 car='1799' date=2026-10-30 key=('1799', datetime.date(2026, 10, 31)) shown=('1799', datetime.date(2026, 10, 31)) base=('1799', datetime.date(2026, 10, 31)) unsaved=False rows_empty=True
+2026-11-30 13:43:43 처리 car='1799' date=2026-10-29 key=('1799', datetime.date(2026, 10, 30)) shown=('1799', datetime.date(2026, 10, 30)) base=('1799', datetime.date(2026, 10, 30)) unsaved=False rows_empty=False
+2026-11-30 13:43:46 처리 car='4474' date=2026-11-27 key=('1799', datetime.date(2026, 10, 29)) shown=('1799', datetime.date(2026, 10, 29)) base=('1799', datetime.date(2026, 10, 29)) unsaved=False rows_empty=False
+2026-11-30 13:43:47 처리 car='4474' date=2026-11-26 key=('4474', datetime.date(2026, 11, 27)) shown=('4474', datetime.date(2026, 11, 27)) base=('4474', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-11-30 13:43:49 처리 car='4474' date=2026-11-25 key=('4474', datetime.date(2026, 11, 26)) shown=('4474', datetime.date(2026, 11, 26)) base=('4474', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-11-30 13:43:49 처리 car='4474' date=2026-11-24 key=('4474', datetime.date(2026, 11, 25)) shown=('4474', datetime.date(2026, 11, 25)) base=('4474', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 13:43:50 처리 car='4474' date=2026-11-23 key=('4474', datetime.date(2026, 11, 24)) shown=('4474', datetime.date(2026, 11, 24)) base=('4474', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 13:43:52 처리 car='4474' date=2026-11-24 key=('4474', datetime.date(2026, 11, 23)) shown=('4474', datetime.date(2026, 11, 23)) base=('4474', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-11-30 13:43:52 처리 car='4474' date=2026-11-25 key=('4474', datetime.date(2026, 11, 24)) shown=('4474', datetime.date(2026, 11, 24)) base=('4474', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-11-30 13:43:53 처리 car='4474' date=2026-11-26 key=('4474', datetime.date(2026, 11, 25)) shown=('4474', datetime.date(2026, 11, 25)) base=('4474', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-11-30 13:50:41 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:50:45 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:50:53 확인창 답=None
+2026-11-30 13:51:35 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:51:37 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:51:44 확인창 답=True
+2026-11-30 13:51:45 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:51:45 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:51:45 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 16)) shown=('1799', datetime.date(2026, 11, 16)) base=('1799', datetime.date(2026, 11, 16)) unsaved=True rows_empty=False
+2026-11-30 13:51:45 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:51:46 처리 car='1799' date=2026-11-18 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:51:46 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:51:46 처리 car='1799' date=2026-11-17 key=('1799', datetime.date(2026, 11, 18)) shown=('1799', datetime.date(2026, 11, 18)) base=('1799', datetime.date(2026, 11, 18)) unsaved=True rows_empty=False
+2026-11-30 13:51:46 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:51:46 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 17)) shown=('1799', datetime.date(2026, 11, 17)) base=('1799', datetime.date(2026, 11, 17)) unsaved=True rows_empty=False
+2026-11-30 13:51:46 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:53:38 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:53:40 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:53:45 확인창 답=True
+2026-11-30 13:53:46 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:53:46 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:53:47 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-11-30 13:53:47 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:53:47 처리 car='1799' date=2026-11-16 key=('1799', datetime.date(2026, 11, 15)) shown=('1799', datetime.date(2026, 11, 15)) base=('1799', datetime.date(2026, 11, 15)) unsaved=True rows_empty=False
+2026-11-30 13:53:47 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-11-30 13:53:55 처리 car='4614' date=2026-11-13 key=None shown=('', datetime.date(2026, 11, 30)) base=('', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-11-30 13:53:55 처리 car='4614' date=2026-11-12 key=('4614', datetime.date(2026, 11, 13)) shown=('4614', datetime.date(2026, 11, 13)) base=('4614', datetime.date(2026, 11, 13)) unsaved=False rows_empty=True
+2026-11-30 13:53:57 처리 car='4614' date=2026-11-13 key=('4614', datetime.date(2026, 11, 12)) shown=('4614', datetime.date(2026, 11, 12)) base=('4614', datetime.date(2026, 11, 12)) unsaved=False rows_empty=False
+2026-11-30 13:53:59 처리 car='4614' date=2026-11-14 key=('4614', datetime.date(2026, 11, 13)) shown=('4614', datetime.date(2026, 11, 13)) base=('4614', datetime.date(2026, 11, 13)) unsaved=True rows_empty=False
+2026-11-30 13:54:01 확인창 답=None
+2026-12-01 10:28:45 처리 car='5555' date=2026-11-28 key=None shown=('', datetime.date(2026, 12, 1)) base=('', datetime.date(2026, 12, 1)) unsaved=False rows_empty=True
+2026-12-01 10:28:46 처리 car='5555' date=2026-11-27 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-12-01 10:28:56 처리 car='5555' date=2026-11-28 key=('5555', datetime.date(2026, 11, 27)) shown=('5555', datetime.date(2026, 11, 27)) base=('5555', datetime.date(2026, 11, 27)) unsaved=True rows_empty=False
+2026-12-01 10:28:57 확인창 답=True
+2026-12-01 10:28:58 처리 car='5555' date=2026-11-29 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=True rows_empty=False
+2026-12-01 10:28:58 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-12-01 10:28:58 처리 car='5555' date=2026-11-30 key=('5555', datetime.date(2026, 11, 29)) shown=('5555', datetime.date(2026, 11, 29)) base=('5555', datetime.date(2026, 11, 29)) unsaved=True rows_empty=False
+2026-12-01 10:28:58 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-12-01 10:28:59 처리 car='5555' date=2026-12-01 key=('5555', datetime.date(2026, 11, 30)) shown=('5555', datetime.date(2026, 11, 30)) base=('5555', datetime.date(2026, 11, 30)) unsaved=True rows_empty=False
+2026-12-01 10:28:59 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-12-01 10:38:52 처리 car='5555' date=2026-11-28 key=None shown=('', datetime.date(2026, 12, 1)) base=('', datetime.date(2026, 12, 1)) unsaved=False rows_empty=True
+2026-12-01 10:38:54 처리 car='5555' date=2026-11-27 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-12-01 10:39:01 처리 car='5555' date=2026-11-28 key=('5555', datetime.date(2026, 11, 27)) shown=('5555', datetime.date(2026, 11, 27)) base=('5555', datetime.date(2026, 11, 27)) unsaved=True rows_empty=False
+2026-12-01 10:39:02 확인창 답=True
+2026-12-01 10:39:03 처리 car='5555' date=2026-11-29 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=True rows_empty=False
+2026-12-01 10:39:03 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-12-01 10:39:04 처리 car='5555' date=2026-11-30 key=('5555', datetime.date(2026, 11, 29)) shown=('5555', datetime.date(2026, 11, 29)) base=('5555', datetime.date(2026, 11, 29)) unsaved=True rows_empty=False
+2026-12-01 10:39:04 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-12-01 10:39:04 처리 car='5555' date=2026-12-01 key=('5555', datetime.date(2026, 11, 30)) shown=('5555', datetime.date(2026, 11, 30)) base=('5555', datetime.date(2026, 11, 30)) unsaved=True rows_empty=False
+2026-12-01 10:39:04 앞서 [예]를 고른 뒤 내용이 그대로여서 다시 묻지 않음
+2026-12-01 10:41:16 처리 car='5555' date=2026-11-28 key=None shown=('', datetime.date(2026, 12, 1)) base=('', datetime.date(2026, 12, 1)) unsaved=False rows_empty=True
+2026-12-01 10:41:20 처리 car='5555' date=2026-11-29 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-12-01 10:41:21 처리 car='5555' date=2026-11-30 key=('5555', datetime.date(2026, 11, 29)) shown=('5555', datetime.date(2026, 11, 29)) base=('5555', datetime.date(2026, 11, 29)) unsaved=False rows_empty=True
+2026-12-01 10:41:21 처리 car='5555' date=2026-12-01 key=('5555', datetime.date(2026, 11, 30)) shown=('5555', datetime.date(2026, 11, 30)) base=('5555', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-12-01 10:42:18 처리 car='5555' date=2026-11-28 key=None shown=('', datetime.date(2026, 12, 1)) base=('', datetime.date(2026, 12, 1)) unsaved=False rows_empty=True
+2026-12-01 10:42:19 처리 car='5555' date=2026-11-29 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-12-01 10:42:19 처리 car='5555' date=2026-11-30 key=('5555', datetime.date(2026, 11, 29)) shown=('5555', datetime.date(2026, 11, 29)) base=('5555', datetime.date(2026, 11, 29)) unsaved=False rows_empty=True
+2026-12-01 10:42:20 처리 car='5555' date=2026-12-01 key=('5555', datetime.date(2026, 11, 30)) shown=('5555', datetime.date(2026, 11, 30)) base=('5555', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-12-01 10:45:09 처리 car='5555' date=2026-11-28 key=None shown=('', datetime.date(2026, 12, 1)) base=('', datetime.date(2026, 12, 1)) unsaved=False rows_empty=True
+2026-12-01 10:45:10 처리 car='5555' date=2026-11-29 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-12-01 10:45:10 처리 car='5555' date=2026-11-30 key=('5555', datetime.date(2026, 11, 29)) shown=('5555', datetime.date(2026, 11, 29)) base=('5555', datetime.date(2026, 11, 29)) unsaved=False rows_empty=True
+2026-12-01 10:45:10 처리 car='5555' date=2026-12-01 key=('5555', datetime.date(2026, 11, 30)) shown=('5555', datetime.date(2026, 11, 30)) base=('5555', datetime.date(2026, 11, 30)) unsaved=False rows_empty=True
+2026-12-01 14:17:02 처리 car='5555' date=2026-11-26 key=None shown=('', datetime.date(2026, 12, 1)) base=('', datetime.date(2026, 12, 1)) unsaved=False rows_empty=True
+2026-12-02 14:11:08 처리 car='1799' date=2026-11-14 key=None shown=('', datetime.date(2026, 12, 2)) base=('', datetime.date(2026, 12, 2)) unsaved=False rows_empty=True
+2026-12-02 14:11:09 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-12-02 14:11:11 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-12-02 14:11:12 처리 car='1799' date=2026-11-13 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=False rows_empty=True
+2026-12-02 14:11:13 처리 car='1799' date=2026-11-14 key=('1799', datetime.date(2026, 11, 13)) shown=('1799', datetime.date(2026, 11, 13)) base=('1799', datetime.date(2026, 11, 13)) unsaved=False rows_empty=False
+2026-12-02 14:11:15 처리 car='1799' date=2026-11-15 key=('1799', datetime.date(2026, 11, 14)) shown=('1799', datetime.date(2026, 11, 14)) base=('1799', datetime.date(2026, 11, 14)) unsaved=True rows_empty=False
+2026-12-02 14:11:16 확인창 답=None
+2026-12-02 14:28:44 처리 car='4474' date=2026-11-27 key=None shown=('', datetime.date(2026, 12, 2)) base=('', datetime.date(2026, 12, 2)) unsaved=False rows_empty=True
+2026-12-02 14:28:45 처리 car='4474' date=2026-11-26 key=('4474', datetime.date(2026, 11, 27)) shown=('4474', datetime.date(2026, 11, 27)) base=('4474', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-12-02 14:28:46 처리 car='4474' date=2026-11-25 key=('4474', datetime.date(2026, 11, 26)) shown=('4474', datetime.date(2026, 11, 26)) base=('4474', datetime.date(2026, 11, 26)) unsaved=False rows_empty=False
+2026-12-02 14:28:46 처리 car='4474' date=2026-11-24 key=('4474', datetime.date(2026, 11, 25)) shown=('4474', datetime.date(2026, 11, 25)) base=('4474', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-02 14:28:47 처리 car='4474' date=2026-11-23 key=('4474', datetime.date(2026, 11, 24)) shown=('4474', datetime.date(2026, 11, 24)) base=('4474', datetime.date(2026, 11, 24)) unsaved=False rows_empty=False
+2026-12-02 14:28:47 처리 car='4474' date=2026-11-22 key=('4474', datetime.date(2026, 11, 23)) shown=('4474', datetime.date(2026, 11, 23)) base=('4474', datetime.date(2026, 11, 23)) unsaved=False rows_empty=False
+2026-12-02 14:28:47 처리 car='4474' date=2026-11-21 key=('4474', datetime.date(2026, 11, 22)) shown=('4474', datetime.date(2026, 11, 22)) base=('4474', datetime.date(2026, 11, 22)) unsaved=False rows_empty=True
+2026-12-02 14:28:48 처리 car='4474' date=2026-11-20 key=('4474', datetime.date(2026, 11, 21)) shown=('4474', datetime.date(2026, 11, 21)) base=('4474', datetime.date(2026, 11, 21)) unsaved=False rows_empty=True
+2026-12-02 15:19:09 처리 car='4474' date=2026-11-27 key=None shown=('', datetime.date(2026, 12, 2)) base=('', datetime.date(2026, 12, 2)) unsaved=False rows_empty=True
+2026-12-02 15:19:10 처리 car='4474' date=2026-11-26 key=('4474', datetime.date(2026, 11, 27)) shown=('4474', datetime.date(2026, 11, 27)) base=('4474', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-12-02 16:22:25 처리 car='5555' date=2026-11-28 key=None shown=('', datetime.date(2026, 12, 2)) base=('', datetime.date(2026, 12, 2)) unsaved=False rows_empty=True
+2026-12-02 16:22:26 처리 car='5555' date=2026-11-27 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-12-02 16:22:27 처리 car='5555' date=2026-11-26 key=('5555', datetime.date(2026, 11, 27)) shown=('5555', datetime.date(2026, 11, 27)) base=('5555', datetime.date(2026, 11, 27)) unsaved=False rows_empty=False
+2026-12-02 16:22:28 처리 car='5555' date=2026-11-27 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-04 21:47:35 처리 car='5555' date=2026-11-26 key=None shown=('', datetime.date(2026, 12, 4)) base=('', datetime.date(2026, 12, 4)) unsaved=False rows_empty=True
+2026-12-04 21:47:36 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-04 21:47:37 처리 car='5555' date=2026-11-24 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-04 21:47:39 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 24)) shown=('5555', datetime.date(2026, 11, 24)) base=('5555', datetime.date(2026, 11, 24)) unsaved=False rows_empty=True
+2026-12-04 21:47:40 처리 car='5555' date=2026-11-26 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-04 21:47:40 처리 car='5555' date=2026-11-27 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-04 21:47:41 처리 car='5555' date=2026-11-28 key=('5555', datetime.date(2026, 11, 27)) shown=('5555', datetime.date(2026, 11, 27)) base=('5555', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-12-04 21:47:41 처리 car='5555' date=2026-11-27 key=('5555', datetime.date(2026, 11, 28)) shown=('5555', datetime.date(2026, 11, 28)) base=('5555', datetime.date(2026, 11, 28)) unsaved=False rows_empty=True
+2026-12-04 21:47:42 처리 car='5555' date=2026-11-26 key=('5555', datetime.date(2026, 11, 27)) shown=('5555', datetime.date(2026, 11, 27)) base=('5555', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
+2026-12-04 21:47:42 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-04 21:47:44 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-04 21:47:49 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-12-04 21:47:50 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-04 22:00:24 처리 car='5555' date=2026-11-26 key=None shown=('', datetime.date(2026, 12, 4)) base=('', datetime.date(2026, 12, 4)) unsaved=False rows_empty=True
+2026-12-04 22:00:25 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-04 22:00:26 처리 car='5555' date=2026-11-24 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-04 22:00:27 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 24)) shown=('5555', datetime.date(2026, 11, 24)) base=('5555', datetime.date(2026, 11, 24)) unsaved=False rows_empty=True
+2026-12-04 22:00:29 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-12-04 22:00:30 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-04 22:00:31 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-12-04 22:00:33 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-04 22:00:45 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-12-05 07:35:52 건너뜀 car='' date=2026-12-06 key=None shown=('', datetime.date(2026, 12, 5))
+2026-12-05 07:35:52 건너뜀 car='' date=2026-12-07 key=None shown=('', datetime.date(2026, 12, 5))
+2026-12-05 07:35:54 건너뜀 car='' date=2026-12-06 key=None shown=('', datetime.date(2026, 12, 5))
+2026-12-05 07:35:54 건너뜀 car='' date=2026-12-05 key=None shown=('', datetime.date(2026, 12, 5))
+2026-12-05 07:35:56 처리 car='5555' date=2026-11-26 key=None shown=('', datetime.date(2026, 12, 5)) base=('', datetime.date(2026, 12, 5)) unsaved=False rows_empty=True
+2026-12-05 07:35:57 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-05 07:35:58 처리 car='5555' date=2026-11-24 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-05 07:35:59 처리 car='5555' date=2026-11-23 key=('5555', datetime.date(2026, 11, 24)) shown=('5555', datetime.date(2026, 11, 24)) base=('5555', datetime.date(2026, 11, 24)) unsaved=False rows_empty=True
+2026-12-05 07:36:01 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 23)) shown=('5555', datetime.date(2026, 11, 23)) base=('5555', datetime.date(2026, 11, 23)) unsaved=False rows_empty=True
+2026-12-05 07:36:34 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False
+2026-12-05 13:25:57 처리 car='5555' date=2026-11-26 key=None shown=('', datetime.date(2026, 12, 5)) base=('', datetime.date(2026, 12, 5)) unsaved=False rows_empty=True
+2026-12-05 13:25:59 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-05 13:26:02 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-05 20:17:19 처리 car='5555' date=2026-11-26 key=None shown=('', datetime.date(2026, 12, 5)) base=('', datetime.date(2026, 12, 5)) unsaved=False rows_empty=True
+2026-12-05 20:17:21 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 26)) shown=('5555', datetime.date(2026, 11, 26)) base=('5555', datetime.date(2026, 11, 26)) unsaved=False rows_empty=True
+2026-12-05 20:19:04 처리 car='5555' date=2026-11-18 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=False rows_empty=False
+2026-12-05 20:19:08 처리 car='5555' date=2026-11-25 key=('5555', datetime.date(2026, 11, 18)) shown=('5555', datetime.date(2026, 11, 18)) base=('5555', datetime.date(2026, 11, 18)) unsaved=False rows_empty=False

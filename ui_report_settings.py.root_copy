@@ -1,0 +1,615 @@
+# -*- coding: utf-8 -*-
+"""설정 탭 순서: 열 너비 · 엑셀 결과 / 엑셀 결과 항목 / 구역 제목 스타일 · 화면.
+탭 내용과 저장값은 유지하고 배치만 변경.
+
+[확인] 단추: 입력을 검사하고 -> 화면 값에 적용하고 -> 설정 파일에 저장하고 -> 실제로 저장됐는지 다시 읽어 확인한 뒤 창을 닫는다.
+  · 적용/저장 중에 오류가 나도 조용히 지나가지 않고 오류창으로 알린다. (적용 중 오류면 창을 닫지 않는다)
+  · 저장이 설정 파일에 반영되지 않았으면 경고창으로 알린다. (창은 닫고, 화면에는 이미 적용된 상태)
+  · 끝나면 무엇이 지금 적용되고 무엇이 다음 실행부터인지 안내창으로 알린다.
+
+[창 열기] 다른 창과 같은 방식: 투명하게 만들어 두고 -> 내용을 다 만들고 -> 크기를 맞춰 부모 창 가운데에 한 번에 놓은 뒤 -> 서서히 보인다. (창이 깜박이거나 점프하지 않음)
+  · [확인]/[취소]/[기본값 복원] 단추 줄은 창 맨 아래에 먼저 고정하므로 화면이 작아도 가려지지 않는다.
+  · 탭 내용이 화면(작업 영역)보다 길면 그 탭만 위아래로 스크롤된다. (잘려서 보이지 않는 항목이 없게)
+
+[구역 제목 스타일 · 화면 탭의 항목 순서] 연도 선택 목록 -> 통합 출력 창 크기 -> 글꼴 -> 색상 -> (미리보기)
+  · 통합 출력 창 크기: 이 창(통합 출력 창)의 가로·세로(px). 기본 1140 x 920. [확인]하면 열려 있는 창에 바로 적용하고 저장한다.
+  · 창 크기의 저장·불러오기·열기는 이 파일이 스스로 처리한다. (ReportSettingsMixin 을 상속한 창이 만들어질 때 __init_subclass__ 가
+    그 창의 __init__, on_save, _snapshot, load_settings 를 감싼다. ui_report.py 를 고칠 필요 없음.)
+  · 저장 위치: 설정 파일의 별도 항목 "_report_win_size" (설정 저장 함수 _save_report 가 모르는 항목을 버려도 영향 없음).
+    예전 판이 '_report' 안에 저장한 "win_size" 가 있으면 별도 항목이 없을 때만 그 값을 쓴다.
+  · 저장하지 못했을 때는 그 이유(설정 파일에 쓰지 못한 오류 등)를 경고창과 [설정 오류] 기록에 함께 남긴다.
+  · 이 파일의 판 표시: 아래 FILE_VERSION. (경고창 맨 아래에도 나오므로, 예전 판이 덮어써졌는지 알 수 있다)"""
+import json
+import sys
+import traceback
+import settings
+
+FILE_VERSION = "ui_report_settings v5 (창 크기: 별도 항목 _report_win_size, 오류 이유 표시)"
+from winutil import _center_on_parent, _hide_until_ready, _monitor_work_area, _outer_box, _schedule_fade_in
+import logsheet_config as C
+try:
+    import tkinter as tk
+    from tkinter import ttk, filedialog, messagebox, colorchooser
+    from tkinter import font as tkfont
+    from tkinter.scrolledtext import ScrolledText
+    HAS_TK = True
+except ImportError:
+    HAS_TK = False
+
+WIN_SIZE_KEY = "_report_win_size"          # 설정 파일의 최상위 항목 이름 (통합 출력 창 크기 [가로, 세로])
+_WIN_SAVE_ERR = {"msg": ""}                # 마지막으로 창 크기를 저장하려다 난 오류 (경고창에 이유로 보여 준다)
+
+
+def _valid_win_size(ws):
+    m = ReportSettingsMixin
+    if (isinstance(ws, (list, tuple)) and len(ws) == 2 and all(isinstance(x, int) and not isinstance(x, bool) for x in ws)
+            and m.WIN_MIN[0] <= ws[0] <= m.WIN_MAX and m.WIN_MIN[1] <= ws[1] <= m.WIN_MAX):
+        return [ws[0], ws[1]]
+    return None
+
+
+def _saved_win_size():
+    """설정 파일에 저장된 통합 출력 창 크기 [가로, 세로]. 없거나 값이 이상하면 None.
+    별도 항목(_report_win_size)을 먼저 보고, 없으면 예전 판이 '_report' 안에 저장한 win_size 를 본다."""
+    try:
+        from storage import _read_config
+        ws = _valid_win_size(_read_config().get(WIN_SIZE_KEY))
+        if ws:
+            return ws
+    except Exception:
+        pass
+    try:
+        from storage import _load_report
+        saved = _load_report()
+        return _valid_win_size(saved.get("win_size")) if isinstance(saved, dict) else None
+    except Exception:
+        return None
+
+
+def _store_win_size(ws):
+    """통합 출력 창 크기를 설정 파일의 별도 항목에 저장한다. 실패하면 사용자에게 보일 문구를, 성공하면 ''을 돌려준다. (마지막 결과는 _WIN_SAVE_ERR 에도 남긴다)"""
+    ws = _valid_win_size(ws)
+    msg = ""
+    if not ws:
+        msg = "창 크기 값이 올바르지 않아 저장하지 않았습니다."
+    else:
+        try:
+            from storage import _read_config, _write_config
+            cfg = dict(_read_config())
+            if cfg.get(WIN_SIZE_KEY) != ws:
+                cfg[WIN_SIZE_KEY] = ws
+                _write_config(cfg)
+        except Exception as e:
+            msg = f"창 크기를 설정 파일에 쓰지 못했습니다: {type(e).__name__}: {e}"
+    _WIN_SAVE_ERR["msg"] = msg
+    return msg
+
+
+def _install_win_size_persistence(cls):
+    """통합 출력 창 클래스(cls)가 창 크기(win_size)를 저장하고 불러오고 그 크기로 열도록 __init__, on_save, _snapshot, load_settings 를 감싼다.
+    (이미 그렇게 고쳐진 ui_report.py 여도 같은 값을 쓰므로 안전하다. 두 번 감싸지 않는다.)"""
+    own = cls.__dict__
+    default = tuple(ReportSettingsMixin.WIN_SIZE_DEFAULT)
+    if "__init__" in own and not getattr(own["__init__"], "_ws", False):
+        orig_init = own["__init__"]
+
+        def __init__(self, *a, **k):
+            self.win_size = list(default)                     # load_settings 가 저장된 값으로 바꾼다
+            orig_init(self, *a, **k)
+            w, h = self.win_size
+            if (w, h) != default:                             # 저장된 크기가 기본과 다르면 그 크기로 다시 놓는다 (창이 아직 투명한 상태)
+                place = getattr(sys.modules.get(cls.__module__), "_place_dialog", None)
+                try:
+                    place(self.root, self.parent, w, h)
+                except Exception:
+                    pass
+        __init__._ws = True
+        __init__.__doc__ = orig_init.__doc__
+        cls.__init__ = __init__
+    if "_snapshot" in own and not getattr(own["_snapshot"], "_ws", False):
+        orig_snap = own["_snapshot"]
+
+        def _snapshot(self):
+            d = orig_snap(self)
+            d["win_size"] = list(getattr(self, "win_size", None) or default)
+            return d
+        _snapshot._ws = True
+        cls._snapshot = _snapshot
+    if "on_save" in own and not getattr(own["on_save"], "_ws", False):
+        orig_save = own["on_save"]
+
+        def on_save(self, silent=False):
+            out = orig_save(self, silent=silent)
+            _store_win_size(getattr(self, "win_size", None) or default)       # 설정 저장 함수와 별개로 창 크기를 저장
+            return out
+        on_save._ws = True
+        cls.on_save = on_save
+    if "load_settings" in own and not getattr(own["load_settings"], "_ws", False):
+        orig_load = own["load_settings"]
+
+        def load_settings(self):
+            orig_load(self)
+            ws = _saved_win_size()
+            if ws:
+                self.win_size = ws
+        load_settings._ws = True
+        cls.load_settings = load_settings
+
+
+class ReportSettingsMixin:
+    """통합 출력 창의 [설정] 보조창(열 너비·엑셀 결과 / 엑셀 결과 항목 / 구역 제목 스타일·화면: 연도 선택 목록·통합 출력 창 크기·글꼴·색상)"""
+
+    WIN_SIZE_DEFAULT = (1140, 920)            # 통합 출력 창 크기 기본값 (가로, 세로 px)
+    WIN_MIN = (900, 600)                      # 창의 최소 크기 (ui_report.py 의 minsize 와 같음)
+    WIN_MAX = 4000                            # 입력할 수 있는 가장 큰 값 (화면보다 크면 열 때 화면에 맞춰 줄어듦)
+    WIN_W_CHOICES = (900, 1000, 1100, 1140, 1200, 1300, 1400, 1600, 1800, 2000)
+    WIN_H_CHOICES = (600, 700, 800, 850, 900, 920, 1000, 1080, 1200)
+
+    def __init_subclass__(cls, **kw):
+        super().__init_subclass__(**kw)
+        _install_win_size_persistence(cls)
+
+    def _tab_header(self, tab, banner_color, title, desc):
+        """탭 맨 위에 색 배너(제목) + 적용 대상/시점 설명을 넣어 탭을 구분한다."""
+        tk.Label(tab, text=f"  {title}", bg=banner_color, fg="white", anchor="w",
+                 font=self._title_font(size=None, bold=True, use_style=False),
+                 pady=5).pack(fill="x")
+        tk.Label(tab, text=desc, anchor="w", justify="left", fg="#444444",
+                 wraplength=420).pack(fill="x", padx=6, pady=(6, 2))
+
+    def apply_win_size(self, w, h):
+        """통합 출력 창 크기를 바꾸고 지금 열려 있는 창에도 바로 적용한다. (모니터 작업 영역을 넘으면 줄이고, 창의 가운데는 그대로 둔다)"""
+        self.win_size = [int(w), int(h)]
+        try:
+            r = self.root
+            r.update_idletasks()
+            px, py, pw, ph = _outer_box(r)
+            area = _monitor_work_area(px + pw // 2, py + ph // 2) or (0, 0, r.winfo_screenwidth(), r.winfo_screenheight())
+            ww, hh = min(int(w), area[2] - area[0] - 20), min(int(h), area[3] - area[1] - 60)
+            cx, cy = px + pw // 2, py + ph // 2
+            x = max(area[0], min(cx - ww // 2, area[2] - ww))
+            y = max(area[1], min(cy - hh // 2, area[3] - hh))
+            r.geometry(f"{ww}x{hh}+{x}+{y}")
+        except Exception:
+            pass
+
+    def _report_saved_problem(self):
+        """[확인]으로 저장한 설정이 설정 파일에서 실제로 읽히는지 확인한다. 문제가 없으면 '', 있으면 사용자에게 보일 문구."""
+        try:
+            from storage import _load_report
+            saved = _load_report()
+        except Exception as e:
+            return f"저장된 설정을 다시 읽어 확인하지 못했습니다: {e}"
+        if not isinstance(saved, dict) or not saved:
+            return "설정 파일에서 저장된 설정을 찾지 못했습니다."
+        snap = json.loads(json.dumps(self._snapshot()))
+        keys = ["col_widths", "excel_opts", "title_style", "year_range", "mark_incomplete", "color", "custom_hex"]
+        diff = [k for k in keys if saved.get(k) != snap.get(k)]
+        why = ""
+        if _saved_win_size() != _valid_win_size(getattr(self, "win_size", None)):      # 창 크기는 별도 항목에 저장하므로 그것을 다시 읽어 확인
+            diff.append("win_size(통합 출력 창 크기)")
+            why = _WIN_SAVE_ERR["msg"] or "저장 함수는 오류 없이 끝났지만, 설정 파일을 다시 읽으니 값이 없습니다. (다른 설정 파일을 읽고 있거나 저장 직후 다른 프로그램이 파일을 덮어썼을 수 있습니다)"
+        if diff:
+            return ("설정 파일에 다음 항목이 방금 입력한 값으로 저장되지 않았습니다: " + ", ".join(diff)
+                    + (f"\n이유: {why}" if why else "") + f"\n(이 프로그램 파일 판: {FILE_VERSION})")
+        return ""
+
+    def _scroll_tab(self, nb, title, pages):
+        """nb 에 탭 하나를 더하고, 그 안에 내용을 넣을 틀(inner)을 돌려준다. 내용이 화면보다 길면 위아래로 스크롤된다.
+        inner._outer = 탭으로 등록된 바깥 틀 (nb.select 에 쓴다)"""
+        outer = ttk.Frame(nb)
+        try:
+            bg = ttk.Style(outer).lookup("TFrame", "background") or None
+        except Exception:
+            bg = None
+        canvas = tk.Canvas(outer, highlightthickness=0, borderwidth=0, **({"bg": bg} if bg else {}))
+        sb = ttk.Scrollbar(outer, orient="vertical", command=canvas.yview)
+        canvas.configure(yscrollcommand=sb.set)
+        canvas.pack(side="left", fill="both", expand=True)
+        inner = ttk.Frame(canvas)
+        win_id = canvas.create_window((0, 0), window=inner, anchor="nw")
+        inner.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+        canvas.bind("<Configure>", lambda e: canvas.itemconfigure(win_id, width=e.width))
+        nb.add(outer, text=title)
+        inner._outer = outer
+        pages.append({"canvas": canvas, "inner": inner, "sb": sb, "scroll": False})
+        return inner
+
+    def _settings_avail_height(self, win, bar):
+        """설정 창의 탭 내용에 쓸 수 있는 높이(px). 창이 있는 모니터의 작업 영역에서 제목줄·탭 줄·단추 줄·여백을 뺀 값."""
+        try:
+            px, py, pw, ph = _outer_box(self.root)
+            area = _monitor_work_area(px + pw // 2, py + ph // 2)
+        except Exception:
+            area = None
+        total = (area[3] - area[1]) if area else (win.winfo_screenheight() - 60)
+        return max(220, total - 100 - bar.winfo_reqheight() - 50)
+
+    def _fit_settings_pages(self, win, bar, pages):
+        """각 탭의 높이를 내용 높이로 맞추되, 쓸 수 있는 높이보다 길면 그 높이로 줄이고 스크롤 막대를 보인다."""
+        win.update_idletasks()
+        avail = self._settings_avail_height(win, bar)
+        for p in pages:
+            need = p["inner"].winfo_reqheight()
+            p["canvas"].configure(height=min(need, avail), width=p["inner"].winfo_reqwidth())
+            p["scroll"] = need > avail
+            p["avail"], p["need"] = avail, need
+            if p["scroll"]:
+                p["sb"].pack(side="right", fill="y")
+            else:
+                p["sb"].pack_forget()
+
+    def _settings_error_log(self, text):
+        """설정 [확인] 중 난 오류를 통합 출력 창의 로그 칸에도 남긴다. (로그 칸이 없으면 콘솔에만)"""
+        print("[설정 오류]\n" + text)
+        try:
+            self.log.insert(tk.END, "\n[설정 오류]\n" + text)
+        except Exception:
+            pass
+
+    def open_settings(self):
+        if getattr(self, "_set_win", None) is not None:
+            try:
+                if self._set_win.winfo_exists():
+                    self._set_win.lift()
+                    return
+            except Exception:
+                pass
+        win = tk.Toplevel(self.root)
+        self._set_win = win
+        _hide_until_ready(win)             # 만드는 동안 투명하게 (깜박임·점프 방지). 아래 _center_on_parent 가 제목줄 스타일·위치를 한 번에 정한다
+        win.title("설정")
+        win.transient(self.root)
+        win.resizable(False, False)
+        pad = {"padx": 8, "pady": 4}
+
+        style = ttk.Style(win)
+        style.configure("Settings.TNotebook.Tab", padding=(14, 6), font=self._title_font(use_style=False))
+        try:
+            style.map("Settings.TNotebook.Tab",
+                      foreground=[("selected", "#000000"), ("!selected", "#777777")],
+                      background=[("selected", "#FFFFFF"), ("!selected", "#D0D0D0")])
+        except Exception:
+            pass
+        bf = ttk.Frame(win)                # 단추 줄: 맨 아래에 먼저 고정해, 창이 작아도 [확인]/[취소]가 가려지지 않게 한다
+        bf.pack(side="bottom", fill="x", padx=8, pady=8)
+        nb = ttk.Notebook(win, style="Settings.TNotebook")
+        nb.pack(side="top", fill="both", expand=True, padx=8, pady=(8, 2))
+        pages = []
+        self._set_pages = pages
+
+        # ===== 탭 1: 열 너비 (결과 엑셀) =====
+        tab1 = self._scroll_tab(nb, " 📊 열 너비 · 엑셀 결과 ", pages)
+        self._tab_header(tab1, C.TAB_EXCEL_BANNER, "열 너비  ―  결과 엑셀 파일",
+                         "저장되는 결과 엑셀의 고정 너비 열 크기를 정합니다. "
+                         "다음 실행부터 적용됩니다. (프로그램 화면에는 영향 없음)")
+        box1 = ttk.LabelFrame(tab1, text=f"고정 너비 열  ({C.COL_WIDTH_MIN}~{C.COL_WIDTH_MAX})")
+        box1.pack(fill="x", padx=6, pady=6)
+        width_vars = {}
+        wvalues = [str(n) for n in range(C.COL_WIDTH_MIN, C.COL_WIDTH_MAX + 1)]
+        for i, h in enumerate(C.DEFAULT_FIXED_WIDTH_COLS):
+            var = tk.StringVar(value=str(self.col_widths.get(h, C.DEFAULT_FIXED_WIDTH_COLS[h])))
+            width_vars[h] = var
+            ttk.Label(box1, text=h).grid(row=i, column=0, sticky="w", **pad)
+            ttk.Combobox(box1, textvariable=var, values=wvalues, state="normal",
+                         width=8).grid(row=i, column=1, sticky="w", **pad)
+
+        # ===== 탭 2: 엑셀 결과 항목 (일지 부족 구간 색 / 구간마다 굵은 선 / 구간거리·운행일수·목적지(개수) 열 사용 여부) =====
+        tab3 = self._scroll_tab(nb, " 📑 엑셀 결과 항목 ", pages)
+        self._tab_header(tab3, C.TAB_EXCEL_BANNER, "엑셀 결과 항목  ―  결과 엑셀 파일",
+                         "결과 엑셀에서 일지 부족 구간에 색을 칠할지(색 선택), 구간마다 굵은 바깥 선을 그릴지, "
+                         "구간거리(km)·운행일수·목적지(개수) 열을 넣을지 V로 정합니다. 다음 실행부터 적용됩니다. (프로그램 화면에는 영향 없음)")
+        box_mark = ttk.LabelFrame(tab3, text="일지 부족 구간 색")
+        box_mark.pack(fill="x", padx=6, pady=(6, 2))
+        mark_var = tk.BooleanVar(value=bool(self.v_mark.get()))
+        mark_state = {"hex": self.mark_rgb()}
+        preset_hex = {h for _l, h in C.COLOR_PRESETS}
+
+        def mark_label_for(h):
+            for l, hh in C.COLOR_PRESETS:
+                if hh == h:
+                    return l
+            return f"사용자 지정 (#{h})"
+
+        def mark_values():
+            vals = [l for l, _h in C.COLOR_PRESETS]
+            if mark_state["hex"] not in preset_hex:
+                vals.append(mark_label_for(mark_state["hex"]))
+            vals.append(C.CUSTOM_PICK_LABEL)
+            return vals
+
+        mark_color_var = tk.StringVar(value=mark_label_for(mark_state["hex"]))
+        chk_mark = ttk.Checkbutton(box_mark, text="일지 부족 구간 색 표시 사용", variable=mark_var, command=lambda: sync_mark())
+        chk_mark.grid(row=0, column=0, columnspan=3, sticky="w", **pad)
+        ttk.Label(box_mark, text="색상 선택").grid(row=1, column=0, sticky="w", **pad)
+        cb_mark = ttk.Combobox(box_mark, textvariable=mark_color_var, values=mark_values(), state="readonly", width=24)
+        cb_mark.grid(row=1, column=1, sticky="w", **pad)
+        sw_mark = tk.Label(box_mark, width=4, relief="solid", borderwidth=1)
+        sw_mark.grid(row=1, column=2, **pad)
+
+        def sync_mark():
+            on = bool(mark_var.get())
+            cb_mark.config(state="readonly" if on else "disabled")
+            sw_mark.config(bg=("#" + mark_state["hex"]) if on else "#f0f0f0")
+
+        def mark_set_hex(h):
+            mark_state["hex"] = h
+            mark_color_var.set(mark_label_for(h))
+            cb_mark.config(values=mark_values())
+            sync_mark()
+
+        def on_mark_sel(event=None):
+            sel = mark_color_var.get()
+            if sel == C.CUSTOM_PICK_LABEL:
+                res = colorchooser.askcolor(color="#" + mark_state["hex"], title="일지 부족 구간 색상 선택", parent=win)
+                h = str(res[1]).lstrip("#").upper() if res and res[1] else None
+                if h and h == C.YELLOW_RGB:
+                    messagebox.showwarning("색상 선택", "노란색은 이어쓰기의 '이번 회차 표시'와 겹쳐 사용할 수 없습니다.\n다른 색을 선택하세요.", parent=win)
+                    h = None
+                if h:
+                    mark_set_hex(h)
+                else:
+                    mark_color_var.set(mark_label_for(mark_state["hex"]))
+            else:
+                for l, hh in C.COLOR_PRESETS:
+                    if l == sel:
+                        mark_set_hex(hh)
+                        break
+                else:
+                    mark_color_var.set(mark_label_for(mark_state["hex"]))
+        cb_mark.bind("<<ComboboxSelected>>", on_mark_sel)
+        sync_mark()
+
+        box3 = ttk.LabelFrame(tab3, text="사용할 항목  (V = 사용)")
+        box3.pack(fill="x", padx=6, pady=(2, 6))
+        excel_vars = {}
+        for i, (name, text) in enumerate(self.EXCEL_OPTIONS):
+            var = tk.BooleanVar(value=bool(self.excel_opts.get(name, True)))
+            excel_vars[name] = var
+            ttk.Checkbutton(box3, text=text, variable=var).grid(row=i, column=0, sticky="w", **pad)
+        ttk.Label(tab3, text="※ 열을 끄면 결과 엑셀에서 그 열이 빠집니다. '이어쓰기'는 기존 결과 파일과 열 구성이 같아야 하므로, "
+                             "항목을 바꾼 뒤에는 [출력 방식]을 '새로 쓰기'로 하세요.",
+                  wraplength=430, justify="left", foreground="#444444").pack(fill="x", padx=10, pady=(0, 8))
+
+        # ===== 탭 3: 구역 제목 스타일 (프로그램 화면) =====
+        tab2 = self._scroll_tab(nb, " 🎨 구역 제목 스타일 · 화면 ", pages)
+        self._tab_header(tab2, C.TAB_SCREEN_BANNER, "구역 제목 스타일  ―  프로그램 화면",
+                         "이 프로그램 창의 ① 경로 ~ ⑥ 옵션 구역 제목 모양을 정합니다. "
+                         "확인을 누르면 바로 적용됩니다. (결과 엑셀에는 영향 없음)")
+        st = self.title_style
+        # 항목 순서(위 -> 아래): 연도 선택 목록, 통합 출력 창 크기, 글꼴, 색상, (미리보기). 칸은 순서대로 먼저 만들고 내용은 아래에서 채운다.
+        box_years = ttk.LabelFrame(tab2, text="연도 선택 목록  (③ 날짜 구간 · ④ 읽기 시작)")
+        box_years.pack(fill="x", padx=6, pady=(6, 2))
+        box_size = ttk.LabelFrame(tab2, text="통합 출력 창 크기  (px)")
+        box_size.pack(fill="x", padx=6, pady=2)
+        box_font = ttk.LabelFrame(tab2, text="글꼴")
+        box_font.pack(fill="x", padx=6, pady=2)
+        box_color = ttk.LabelFrame(tab2, text="색상")
+        box_color.pack(fill="x", padx=6, pady=2)
+        box_prev = ttk.LabelFrame(tab2, text="미리보기")
+        box_prev.pack(fill="x", padx=6, pady=(2, 6))
+        preview = tk.Label(box_prev, text=" ③ 출력할 날짜 구간 ", padx=6, pady=2, anchor="w")
+        preview.pack(fill="x", padx=8, pady=8)
+
+        def font_from_ui():
+            t = size_var.get().strip()
+            size = int(t) if t.isdigit() and C.TITLE_SIZE_MIN <= int(t) <= C.TITLE_SIZE_MAX else None
+            return self._title_font(size=size, bold=bold_var.get(), use_style=False)
+
+        def update_preview(*_):
+            try:
+                preview.config(bg="#" + bg_state["hex"], fg="#" + fg_state["hex"], font=font_from_ui())
+            except Exception:
+                pass
+
+        def make_color_row(row, title, hex0):
+            state = {"hex": hex0}
+            names = dict(C.TITLE_COLOR_PRESETS)
+
+            def label_for(h):
+                for l, hh in C.TITLE_COLOR_PRESETS:
+                    if hh == h:
+                        return l
+                return f"사용자 지정 (#{h})"
+
+            def values():
+                vals = [l for l, _ in C.TITLE_COLOR_PRESETS]
+                if state["hex"] not in names.values():
+                    vals.append(label_for(state["hex"]))
+                vals.append(C.CUSTOM_PICK_LABEL)
+                return vals
+
+            var = tk.StringVar(value=label_for(hex0))
+            ttk.Label(box_color, text=title).grid(row=row, column=0, sticky="w", **pad)
+            cb = ttk.Combobox(box_color, textvariable=var, values=values(), state="readonly", width=24)
+            cb.grid(row=row, column=1, sticky="w", **pad)
+            sw = tk.Label(box_color, width=4, relief="solid", borderwidth=1, bg="#" + hex0)
+            sw.grid(row=row, column=2, **pad)
+
+            def set_hex(h):
+                state["hex"] = h
+                var.set(label_for(h))
+                cb.config(values=values())
+                sw.config(bg="#" + h)
+                update_preview()
+
+            def on_sel(event=None):
+                sel = var.get()
+                if sel == C.CUSTOM_PICK_LABEL:
+                    res = colorchooser.askcolor(color="#" + state["hex"], title=title, parent=win)
+                    if res and res[1]:
+                        set_hex(str(res[1]).lstrip("#").upper())
+                    else:
+                        var.set(label_for(state["hex"]))
+                elif sel in names:
+                    set_hex(names[sel])
+                else:
+                    var.set(label_for(state["hex"]))
+
+            cb.bind("<<ComboboxSelected>>", on_sel)
+            state["set"] = set_hex
+            return state
+
+        bg_state = make_color_row(0, "배경색", st["bg"])
+        fg_state = make_color_row(1, "글씨색", st["fg"])
+
+        size_var = tk.StringVar(value="기본" if st["size"] is None else str(st["size"]))
+        ttk.Label(box_font, text="글씨 크기").grid(row=0, column=0, sticky="w", **pad)
+        svalues = ["기본"] + [str(n) for n in range(C.TITLE_SIZE_MIN, C.TITLE_SIZE_MAX + 1)]
+        cb_size = ttk.Combobox(box_font, textvariable=size_var, values=svalues, state="normal", width=10)
+        cb_size.grid(row=0, column=1, sticky="w", **pad)
+        cb_size.bind("<<ComboboxSelected>>", update_preview)
+        cb_size.bind("<KeyRelease>", update_preview)
+        ttk.Label(box_font, text="('기본' = 기본 글꼴 + 1)").grid(row=0, column=2, sticky="w")
+        bold_var = tk.BooleanVar(value=bool(st["bold"]))
+        ttk.Checkbutton(box_font, text="굵게", variable=bold_var, command=update_preview).grid(
+            row=1, column=0, columnspan=2, sticky="w", **pad)
+        update_preview()
+
+        # (탭 3 계속) 통합 출력 창 크기: 이 창(통합 출력 창)의 가로·세로
+        cur_w, cur_h = (list(getattr(self, "win_size", None) or self.WIN_SIZE_DEFAULT) + list(self.WIN_SIZE_DEFAULT))[:2]
+        win_w_var = tk.StringVar(value=str(cur_w))
+        win_h_var = tk.StringVar(value=str(cur_h))
+        ttk.Label(box_size, text="가로").grid(row=0, column=0, sticky="w", **pad)
+        ttk.Combobox(box_size, textvariable=win_w_var, values=[str(n) for n in self.WIN_W_CHOICES], state="normal", width=8
+                     ).grid(row=0, column=1, sticky="w", **pad)
+        ttk.Label(box_size, text="세로").grid(row=0, column=2, sticky="w", **pad)
+        ttk.Combobox(box_size, textvariable=win_h_var, values=[str(n) for n in self.WIN_H_CHOICES], state="normal", width=8
+                     ).grid(row=0, column=3, sticky="w", **pad)
+        ttk.Label(box_size, text=f"기본 {self.WIN_SIZE_DEFAULT[0]} x {self.WIN_SIZE_DEFAULT[1]}.  "
+                                 f"가로 {self.WIN_MIN[0]}~{self.WIN_MAX}, 세로 {self.WIN_MIN[1]}~{self.WIN_MAX}.  "
+                                 "화면보다 크면 화면에 맞춰 줄어듭니다. (확인을 누르면 열려 있는 창에도 바로 적용)",
+                  foreground="#444444", wraplength=430, justify="left").grid(row=1, column=0, columnspan=4, sticky="w", **pad)
+
+        # (탭 3 계속) 연도 선택 목록의 범위: ③ 날짜 구간 · ④ 읽기 시작의 연도 콤보박스에 보이는 연도들
+        yvalues = [str(n) for n in range(C.YEAR_MIN, C.YEAR_MAX + 1)]
+        yfrom_var = tk.StringVar(value=str(self.year_range[0]))
+        yto_var = tk.StringVar(value=str(self.year_range[1]))
+        ttk.Label(box_years, text="첫 연도").grid(row=0, column=0, sticky="w", **pad)
+        ttk.Combobox(box_years, textvariable=yfrom_var, values=yvalues, state="normal", width=8).grid(row=0, column=1, sticky="w", **pad)
+        ttk.Label(box_years, text="마지막 연도").grid(row=0, column=2, sticky="w", **pad)
+        ttk.Combobox(box_years, textvariable=yto_var, values=yvalues, state="normal", width=8).grid(row=0, column=3, sticky="w", **pad)
+        ttk.Label(box_years, text=f"선택 목록에 없는 연도도 직접 입력할 수 있습니다. ({C.YEAR_MIN}~{C.YEAR_MAX}, 확인을 누르면 바로 적용)",
+                  foreground="#444444").grid(row=1, column=0, columnspan=4, sticky="w", **pad)
+
+        # ===== 하단 버튼 =====
+        tab_names = {0: "열 너비", 1: "엑셀 결과 항목", 2: "구역 제목 스타일"}
+
+        def restore():
+            idx = nb.index(nb.select())
+            if idx == 0:
+                for h, v in width_vars.items():
+                    v.set(str(C.DEFAULT_FIXED_WIDTH_COLS[h]))
+            elif idx == 1:
+                for v in excel_vars.values():
+                    v.set(True)
+                mark_var.set(True)
+                mark_set_hex(C.COLOR_PRESETS[0][1])
+            else:
+                d = C.DEFAULT_TITLE_STYLE
+                bg_state["set"](d["bg"])
+                fg_state["set"](d["fg"])
+                size_var.set("기본" if d["size"] is None else str(d["size"]))
+                bold_var.set(bool(d["bold"]))
+                win_w_var.set(str(self.WIN_SIZE_DEFAULT[0]))
+                win_h_var.set(str(self.WIN_SIZE_DEFAULT[1]))
+                yfrom_var.set(str(settings.REPORT_YEAR_FROM))
+                yto_var.set(str(settings.REPORT_YEAR_TO))
+                update_preview()
+
+        def apply():
+            new_w = {}
+            for h, v in width_vars.items():
+                t = v.get().strip()
+                if not t.isdigit() or not (C.COL_WIDTH_MIN <= int(t) <= C.COL_WIDTH_MAX):
+                    nb.select(tab1._outer)
+                    messagebox.showerror(
+                        "설정 (열 너비)", f"'{h}' 너비는 {C.COL_WIDTH_MIN}~{C.COL_WIDTH_MAX} 사이 숫자로 입력하세요.",
+                        parent=win)
+                    return
+                new_w[h] = int(t)
+            t = size_var.get().strip()
+            if t in ("", "기본"):
+                new_size = None
+            elif t.isdigit() and C.TITLE_SIZE_MIN <= int(t) <= C.TITLE_SIZE_MAX:
+                new_size = int(t)
+            else:
+                nb.select(tab2._outer)
+                messagebox.showerror(
+                    "설정 (구역 제목 스타일)",
+                    f"글씨 크기는 '기본' 또는 {C.TITLE_SIZE_MIN}~{C.TITLE_SIZE_MAX} 사이 숫자로 입력하세요.",
+                    parent=win)
+                return
+            ww_t, wh_t = win_w_var.get().strip(), win_h_var.get().strip()
+            if not (ww_t.isdigit() and wh_t.isdigit() and self.WIN_MIN[0] <= int(ww_t) <= self.WIN_MAX
+                    and self.WIN_MIN[1] <= int(wh_t) <= self.WIN_MAX):
+                nb.select(tab2._outer)
+                messagebox.showerror(
+                    "설정 (통합 출력 창 크기)",
+                    f"창 크기는 가로 {self.WIN_MIN[0]}~{self.WIN_MAX}, 세로 {self.WIN_MIN[1]}~{self.WIN_MAX} 사이 숫자로 입력하세요.",
+                    parent=win)
+                return
+            new_ww, new_wh = int(ww_t), int(wh_t)
+            ya, yb = yfrom_var.get().strip(), yto_var.get().strip()
+            if not (ya.isdigit() and yb.isdigit() and C.YEAR_MIN <= int(ya) <= int(yb) <= C.YEAR_MAX):
+                nb.select(tab2._outer)
+                messagebox.showerror(
+                    "설정 (연도 선택 목록)", f"연도 목록은 {C.YEAR_MIN}~{C.YEAR_MAX} 사이에서 '첫 연도 ≤ 마지막 연도'로 입력하세요.",
+                    parent=win)
+                return
+            try:                                                              # 화면 값에 적용 (여기서 오류가 나면 창을 닫지 않고 알린다)
+                self.col_widths = new_w
+                self.apply_year_range(ya, yb)
+                self.excel_opts = {name: bool(v.get()) for name, v in excel_vars.items()}
+                self.v_mark.set(bool(mark_var.get()))
+                self.set_mark_color(mark_state["hex"])
+                self.title_style = {"bg": bg_state["hex"], "fg": fg_state["hex"],
+                                    "size": new_size, "bold": bool(bold_var.get())}
+                self.apply_title_style()
+                self.apply_win_size(new_ww, new_wh)
+            except Exception:
+                tb = traceback.format_exc()
+                self._settings_error_log(tb)
+                messagebox.showerror("설정", "설정을 적용하는 중 오류가 났습니다. 설정 창은 닫지 않습니다.\n\n"
+                                     + tb.strip().splitlines()[-1], parent=win)
+                return
+            problem = ""
+            try:                                                              # 설정 파일에 저장하고, 실제로 저장됐는지 다시 읽어 확인
+                self.on_save(silent=True)
+                problem = self._report_saved_problem()
+            except Exception:
+                tb = traceback.format_exc()
+                self._settings_error_log(tb)
+                problem = "설정을 파일에 저장하는 중 오류가 났습니다: " + tb.strip().splitlines()[-1]
+            win.destroy()
+            if problem:
+                self._settings_error_log("저장 확인 실패: " + problem)
+                self.lbl_status.config(text="설정은 화면에 적용했지만 파일 저장을 확인하지 못했습니다. " + problem.splitlines()[0])
+                messagebox.showwarning(
+                    "설정 저장 확인",
+                    "설정은 지금 화면에 적용했지만, 설정 파일에 저장된 것을 확인하지 못했습니다.\n"
+                    "(프로그램을 다시 실행하면 이전 설정으로 돌아갈 수 있습니다)\n\n" + problem
+                    + f"\n\n설정 파일: {settings.PATH_CONFIG_FILE}", parent=self.root)
+                return
+            self.lbl_status.config(text="설정을 저장했습니다. (열 너비·엑셀 결과 항목·일지 부족 구간 색: 다음 실행부터 / 구역 제목 스타일·창 크기·연도 목록: 즉시 적용)")
+            messagebox.showinfo(
+                "설정 저장",
+                "설정을 저장했습니다.\n\n"
+                "· 구역 제목 스타일, 통합 출력 창 크기, 연도 선택 목록: 지금 바로 적용했습니다.\n"
+                "· 열 너비, 엑셀 결과 항목, 일지 부족 구간 색: 다음에 [▶ 실행]할 때부터 결과 엑셀에 적용됩니다.", parent=self.root)
+
+        btn_restore = ttk.Button(bf, text="기본값 복원 (열 너비)", command=restore)
+        btn_restore.pack(side="left", padx=4)
+        ttk.Button(bf, text="취소", command=win.destroy).pack(side="right", padx=4)
+        ttk.Button(bf, text="확인", command=apply).pack(side="right", padx=4)
+
+        def on_tab_changed(event=None):
+            btn_restore.config(text=f"기본값 복원 ({tab_names.get(nb.index(nb.select()), '')})")
+        nb.bind("<<NotebookTabChanged>>", on_tab_changed)
+
+        self._fit_settings_pages(win, bf, pages)       # 탭 높이를 내용/화면에 맞춘 뒤
+        _center_on_parent(win, self.root)              # 크기가 정해진 상태에서 부모 창 가운데에 한 번에 놓고 (제목줄 스타일 포함)
+        _schedule_fade_in(win)                         # 서서히 보이게
+        win.grab_set()
+        win.bind("<Destroy>", lambda e: self.root.after(60, self._regrab) if e.widget is win else None)
+

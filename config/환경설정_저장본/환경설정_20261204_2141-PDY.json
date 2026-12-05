@@ -1,0 +1,132 @@
+{
+    "format": "ddl-env-1",
+    "name": "환경설정_20261204_2141-PDY",
+    "saved": "2026-12-05 06:22:13",
+    "config": {
+        "_report": {
+            "target": "D:\\00-차량운행일지\\운행일지\\2026년",
+            "output": "D:\\00-차량운행일지\\출력\\차량운행일지.xlsx",
+            "mode": "새로 쓰기 (매번 새 파일)",
+            "start_year": "2026",
+            "start_month": "10",
+            "start_day": "",
+            "year_range": [
+                2025,
+                2040
+            ],
+            "datecell": "A7",
+            "sep": "슬래시 ( / )",
+            "selected": [
+                "5555"
+            ],
+            "from": [
+                "",
+                "",
+                ""
+            ],
+            "to": [
+                "",
+                "",
+                ""
+            ],
+            "bools": {
+                "KEEP_DUPLICATES": true,
+                "MERGE_SAME_DAY": true,
+                "INCLUDE_CONTINUATION_SHEETS": true,
+                "INHERIT_FROM_GROUP": true,
+                "FALLBACK_FROM_FILENAME": true,
+                "INCLUDE_NO_DATE": true,
+                "INCLUDE_HIDDEN_SHEETS": true,
+                "PREFILTER_BY_PATH": true,
+                "PREFILTER_VEHICLE_BY_PATH": true
+            },
+            "mark_incomplete": true,
+            "mark_last_row": true,
+            "last_row_hex": "DDEBF7",
+            "color": "사용자 지정 (#FFDA95)",
+            "custom_hex": "FFDA95",
+            "excel_opts": {
+                "USE_PERIOD_BORDER": true,
+                "USE_PERIOD_DIST": true,
+                "USE_PERIOD_DAYS": true,
+                "USE_DEST_COUNT": true
+            },
+            "options_locked": true,
+            "col_widths": {
+                "연번": 8,
+                "차량번호": 11,
+                "소비량(L)": 10,
+                "잔량(L)": 10,
+                "구간거리(km)": 8,
+                "운행일수": 8,
+                "목적지": 75
+            },
+            "title_style": {
+                "bg": "1F3A93",
+                "fg": "FFFFFF",
+                "size": null,
+                "bold": true
+            },
+            "log_style": {
+                "bg": "D9D9D9",
+                "fg": "000000"
+            },
+            "border_colors": {
+                "path": "C0C0C0",
+                "vehicle": "93C9FF",
+                "dates": "93C9FF",
+                "start": "93C9FF",
+                "mode": "C0C0C0",
+                "options": "C0C0C0"
+            },
+            "border_widths": {
+                "vehicle": 2,
+                "dates": 2,
+                "start": 2
+            },
+            "win_size": [
+                900,
+                931
+            ],
+            "settings_win_size": [
+                641,
+                915
+            ],
+            "settings_border": {
+                "color": "C0C0C0",
+                "width": 1
+            }
+        },
+        "_ui": {
+            "MAIN_WINDOW_WIDTH": "800",
+            "MAIN_WINDOW_HEIGHT": "900",
+            "MAIN_ALWAYS_ON_TOP": "False",
+            "BTN_BG:계산 실행": "#E1E1FF",
+            "BTN_BG:구간 조회로 입력": "#E1E1FF",
+            "BTN_BG:주유 기록": "#FFD5BF",
+            "BTN_BG:일지 작성": "#FFD5BF",
+            "BTN_BG:통합 출력": "#93C9FF",
+            "BTN_BG:차량 선택 ▼": "#E1E1FF",
+            "PBTN_BG:실행": "#E1E1FF",
+            "QBTN_BG:마지막 처리 조회": "#E1E1FF",
+            "QBTN_BG:입력한 값 적용": "#E1E1FF",
+            "RBTN_BG:▶ 실행": "#93C9FF",
+            "RBTN_BG:결과 파일 열기": "#93C9FF"
+        },
+        "_journal_ui": {
+            "width": 934,
+            "height": 981
+        },
+        "_settings": {
+            "ONLY_CARS": "1799"
+        },
+        "_report_win_size": [
+            900,
+            920
+        ],
+        "mileage_file": "D:\\00-차량운행일지\\운행거리(2026-10-14)-자동.xlsx",
+        "distance_table": "D:\\00-차량운행일지\\목적지_거리표.xlsx",
+        "log_file": "D:\\00-차량운행일지\\차량운행일지_log.json",
+        "TARGET_BASE_DIR": "D:\\00-차량운행일지\\운행일지"
+    }
+}
