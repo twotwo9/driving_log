@@ -2,3 +2,18 @@ __pycache__/
 *.py[cod]
 build/
 dist/
+# 압축 파일 제외
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tbz2
+*.tar.xz
+*.txz
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+journal_datekeep.log

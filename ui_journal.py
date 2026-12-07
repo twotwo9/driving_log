@@ -85,7 +85,8 @@ class _OwnExcelHolder(fillup_io.ExcelHolder):
 
 def ask_journal(parent=None):
     import tkinter as tk
-    from tkinter import ttk, messagebox
+    from tkinter import ttk
+    import journal_dialog as messagebox                               # 안내·경고·확인 창: 운영체제 기본 상자 대신 다른 창과 같은 제목줄 색을 쓰는 창 (함수 이름·사용법은 messagebox 와 같다)
     n = int(journal_io.cfg('JOURNAL_ROWS'))
     align = {'car': 'center', 'rider': 'center', 'driver': 'center', 'purpose': 'center', 'dest': 'left'}
     try:
@@ -791,6 +792,7 @@ def ask_journal(parent=None):
         """지금 상태를 '저장했거나 불러온 그대로'로 기록하고, 이 내용이 속한 (차량, 날짜)(shown)도 기억한다.
         차량번호가 아직 비어 있어도(직접 입력할 예정) 날짜는 기억한다. (기준 일지를 못 찾아 state['key'] 가 비어 있어도 '어느 날짜의 내용인지' 알 수 있게)"""
         try:
+            state['ack'] = False                                      # 저장하거나 불러온 그대로가 됐으니, 날짜 변경 확인을 다시 처음부터 한다
             state['clean'] = snap()
             sd = cur_date()
             if sd is not None: state['shown'] = (cb_car.get().strip(), sd)
@@ -816,7 +818,12 @@ def ask_journal(parent=None):
             unsaved = has_unsaved()
             _dk_log(f"처리 car={car!r} date={d} key={state['key']} shown={state.get('shown')} base={base} unsaved={unsaved} rows_empty={rows_empty()}")
             keep = False
-            if unsaved and base != (car, d):
+            if not unsaved:
+                state['ack'] = False                                  # 입력이 없어졌으면(지웠거나 저장했으면) 다음 입력부터 다시 묻는다
+            if unsaved and base != (car, d) and state.get('ack'):
+                keep = True                                           # 이 입력은 이미 [예] 로 확인했다: 같은 건은 다시 묻지 않고 그대로 두고 날짜만 바꾼다
+                _dk_log(f"이미 확인한 입력: 묻지 않고 그대로 둠 car={car!r} date={d}")
+            elif unsaved and base != (car, d):
                 old_car, old_d = base if base is not None else ('', d)
                 old_txt, new_txt = old_d.strftime('%Y-%m-%d'), d.strftime('%Y-%m-%d')
                 what = (f"날짜를 {old_txt} -> {new_txt} 로 바꾸려고 합니다." if car == old_car
@@ -837,6 +844,8 @@ def ask_journal(parent=None):
                     status_var.set(f"날짜 변경을 취소하고 {old_txt} 로 되돌렸습니다.")
                     return
                 keep = bool(ans)
+                if keep:
+                    state['ack'] = True                               # 저장하거나 지우거나 불러올 때까지 이 입력에 대해서는 다시 묻지 않는다
             if keep:
                 hdr = (tget(t_car), tget(t_rider), tget(t_driver)) if (base is None or car == base[0] or not base[0]) else None
                 state['shown'] = (car, d)
