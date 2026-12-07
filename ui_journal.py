@@ -33,6 +33,7 @@ from winutil import _center_on_parent, _hide_until_ready, _schedule_fade_in
 
 NOTICE_LINES = 3          # 표 위 안내 영역에 항상 확보해 둘 줄 수 (기준 일지 줄 1 + 알림 문구 최대 2). 알림이 더 늘면 이 값을 키운다
 PREVIEW_LINES = 3         # 표 아래 '저장 위치·저장 파일(+같은 이름 파일 알림)' 영역에 항상 확보해 둘 줄 수 (2~3줄)
+NOTICE_AREA_LINES = 6        # 표 아래 알림 영역(저장 위치·저장 파일·알림 + 상태 문구)에 항상 확보해 둘 전체 줄 수. 알림은 이 안에서만 늘고 줄어 아래 버튼은 움직이지 않는다. 알림이 이보다 길어지면 그때만 영역이 커진다
 STATUS_LINES = 1          # 표 아래 상태 문구(입력 제한·진행 상황 등) 영역에 항상 확보해 둘 줄 수
 
 
@@ -561,32 +562,30 @@ def ask_journal(parent=None):
                   f"목적지가 {n}줄을 넘으면 [다음 장 ▶]으로 계속 입력하세요. 새로 만들 때는 1장 '2026-10-30(4474)', 2장 '2026-10-30(4474)-1' 순서로 저장됩니다. 기존 일지를 불러와 고치면 그 파일 이름 그대로 덮어씁니다.")
     # 표 아래 안내 영역도 같은 방식으로 자리를 고정한다: 저장 위치·저장 파일(+덮어쓰기 알림) 2~3줄은 PREVIEW_LINES 줄, 상태 문구 1줄은 STATUS_LINES 줄.
     # 알림이 2개였다 3개였다 해도 아래 버튼들이 위아래로 움직이지 않는다.
-    lbl_preview = tk.Label(center_box, textvariable=preview_var, justify='left', anchor='nw', fg='#1F2F5C', wraplength=700, height=PREVIEW_LINES)
-    lbl_preview.grid(row=3, column=0, pady=(2, 0), sticky='ew')
-    lbl_status = tk.Label(center_box, textvariable=status_var, justify='left', anchor='nw', fg='#1F6FEB', font=('', 9, 'bold'), wraplength=700, height=STATUS_LINES)
-    lbl_status.grid(row=4, column=0, pady=(2, 0), sticky='ew')
-
+    notice_box = tk.Frame(center_box)                                      # 크기가 고정된 알림 자리: 안의 글이 늘고 줄어도 이 틀의 높이는 그대로라 아래 버튼이 움직이지 않는다
+    notice_box.grid(row=3, column=0, rowspan=2, pady=(2, 0), sticky='ew')
+    notice_box.pack_propagate(False)
+    lbl_preview = tk.Label(notice_box, textvariable=preview_var, justify='left', anchor='nw', fg='#1F2F5C', wraplength=700)
+    lbl_preview.pack(side='top', fill='x', anchor='nw')
+    lbl_status = tk.Label(notice_box, textvariable=status_var, justify='left', anchor='nw', fg='#1F6FEB', font=('', 9, 'bold'), wraplength=700)
+    lbl_status.pack(side='top', fill='x', anchor='nw', pady=(2, 0))
     fit_job = {'id': None}
 
-    def fit_lines(lbl, min_lines):
-        """안내 문구가 줄바꿈 때문에 min_lines 줄보다 길어지면 그만큼 칸을 늘려 마지막 줄이 잘리지 않게 한다. 짧을 때는 min_lines 줄 자리를 그대로 두어 아래 버튼이 움직이지 않는다."""
-        try:
-            lbl.config(height=0)                                            # 글 길이에 맞춘 높이를 먼저 잰다
-            lbl.update_idletasks()
-            lh = max(1, _TkFont(root=dlg, font=lbl.cget('font')).metrics('linespace'))
-            inner = lbl.winfo_reqheight() - 2 * (int(str(lbl.cget('bd'))) + int(str(lbl.cget('pady'))) + int(str(lbl.cget('highlightthickness'))))
-            lbl.config(height=max(min_lines, int(round(inner / lh))))
-        except tk.TclError:
-            pass
-
     def refit_all(*_a):
-        """미리보기·상태 줄의 높이를 글에 맞춘다. 바꿀 때마다 바로 하지 않고 한 번에 모아서 한다."""
+        """알림 틀의 높이를 정한다: 평소에는 NOTICE_AREA_LINES 줄 높이로 고정, 글이 그보다 길 때만 필요한 만큼 키운다 (마지막 줄이 잘리지 않게)."""
         fit_job['id'] = None
-        fit_lines(lbl_preview, PREVIEW_LINES)
-        fit_lines(lbl_status, STATUS_LINES)
         try:
-            dlg.after_idle(fit_table)                                       # 줄이 늘면 그만큼 표 높이를 줄여 아래 버튼이 가려지지 않게
-        except NameError:
+            lbl_preview.update_idletasks()
+            lh = max(1, _TkFont(root=dlg, font=lbl_preview.cget('font')).metrics('linespace'))
+            need = lbl_preview.winfo_reqheight() + lbl_status.winfo_reqheight() + 2
+            want = max(NOTICE_AREA_LINES * lh + 6, need)
+            if int(notice_box.cget('height')) != want:
+                notice_box.config(height=want)
+                try:
+                    dlg.after_idle(fit_table)                               # 틀이 커지면 표 높이를 줄여 아래 버튼이 가려지지 않게
+                except NameError:
+                    pass
+        except tk.TclError:
             pass
 
     def schedule_refit(*_a):
@@ -597,6 +596,7 @@ def ask_journal(parent=None):
                 pass
     preview_var.trace_add('write', schedule_refit)
     status_var.trace_add('write', schedule_refit)
+    refit_all()
     bar = tk.Frame(dlg)
     bar.grid(row=9, column=0, columnspan=4, padx=14, pady=6, sticky='ew')
     btn_save = tk.Button(bar, text="저장", width=10); btn_save.pack(side='left')

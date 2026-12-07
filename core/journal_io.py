@@ -38,6 +38,7 @@ import os
 import re
 import shutil
 import stat
+import time as _time
 import unicodedata
 from datetime import date, datetime, time as dtime
 import settings
@@ -818,8 +819,14 @@ def verify_file(path, plan, f):
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     try:
         ws = wb.worksheets[0]
+        cache = {}                                                      # 시트를 한 번만 읽어 둔다. 읽기 전용 시트는 칸을 하나씩 꺼낼 때마다 처음부터 훑어 느리다
+        for row_ in ws.iter_rows():
+            for c_ in row_:
+                v_ = getattr(c_, 'value', None)
+                if v_ is not None:
+                    cache[c_.coordinate.upper()] = v_
         def get(addr):
-            return _to_text(ws[addr].value)
+            return _to_text(cache.get(addr.upper()))
         if get(cfg('JOURNAL_DATE_CELL')) != plan['date_text']:
             return f"{cfg('JOURNAL_DATE_CELL')} 칸이 '{get(cfg('JOURNAL_DATE_CELL'))}' 입니다. (기록하려던 값 '{plan['date_text']}')"
         if get(cfg('JOURNAL_CAR_CELL')) != plan['car_cell']:
@@ -837,7 +844,7 @@ def verify_file(path, plan, f):
         time_cells = set()
         for addr, hhmm, kind in f['time_cells']:
             time_cells.add(addr.upper())
-            got = _cell_minutes(ws[addr].value)
+            got = _cell_minutes(cache.get(addr.upper()))
             if got != _minutes(hhmm):
                 return f"{addr} 칸({'출발' if kind == 'dep' else '도착'} 시간)이 '{_fmt_minutes(got) or get(addr)}' 입니다. (기록하려던 값 '{hhmm}')"
         written = {cfg('JOURNAL_DATE_CELL').upper(), cfg('JOURNAL_CAR_CELL').upper(), cfg('JOURNAL_RIDER_CELL').upper(), cfg('JOURNAL_DRIVER_CELL').upper()} | time_cells
@@ -915,10 +922,28 @@ def create_journal(plan, holder=None):
             os.chmod(tmp, stat.S_IREAD | stat.S_IWRITE)                 # 기준 일지가 읽기 전용이어도 복사본은 쓸 수 있게
 
             def work(wb, ws, f=f):
-                fill_sheet(ComJournalSheet(ws.ws), plan, f)
-                wb.Save()
+                app, old = None, {}
+                try:                                                    # 쓰는 동안만 화면 갱신·계산·이벤트를 끈다 (칸을 하나씩 쓸 때마다 엑셀이 다시 계산·그리는 시간을 줄인다)
+                    app = wb.Application
+                    for name, val in (('ScreenUpdating', False), ('EnableEvents', False), ('Calculation', -4135)):
+                        try:
+                            old[name] = getattr(app, name)
+                            setattr(app, name, val)
+                        except Exception:
+                            old.pop(name, None)
+                    fill_sheet(ComJournalSheet(ws.ws), plan, f)
+                    wb.Save()
+                finally:
+                    for name, val in old.items():                       # 재사용하는 엑셀이므로 반드시 원래대로 돌려 놓는다
+                        try:
+                            setattr(app, name, val)
+                        except Exception:
+                            pass
+            t_x = _time.monotonic()
             fillup_io._run_in_excel(tmp, False, work, holder)
+            t_v = _time.monotonic()
             bad = verify_file(tmp, plan, f)
+            print(f"[안내] 일지 저장 시간: {f['filename']} 엑셀 쓰기·저장 {t_v - t_x:.1f}초 / 저장 후 확인 {_time.monotonic() - t_v:.1f}초")
             if bad:
                 raise JournalError(f"저장 후 확인에 실패했습니다 ({f['filename']}): {bad}")
         backups = [backup_existing(f['target_path']) for _t, f in tmps if os.path.exists(f['target_path'])]     # 덮어쓰기 전 백업은 이름을 바꾸기 전에 모두 끝낸다
