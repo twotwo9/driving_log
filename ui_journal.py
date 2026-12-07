@@ -565,6 +565,38 @@ def ask_journal(parent=None):
     lbl_preview.grid(row=3, column=0, pady=(2, 0), sticky='ew')
     lbl_status = tk.Label(center_box, textvariable=status_var, justify='left', anchor='nw', fg='#1F6FEB', font=('', 9, 'bold'), wraplength=700, height=STATUS_LINES)
     lbl_status.grid(row=4, column=0, pady=(2, 0), sticky='ew')
+
+    fit_job = {'id': None}
+
+    def fit_lines(lbl, min_lines):
+        """안내 문구가 줄바꿈 때문에 min_lines 줄보다 길어지면 그만큼 칸을 늘려 마지막 줄이 잘리지 않게 한다. 짧을 때는 min_lines 줄 자리를 그대로 두어 아래 버튼이 움직이지 않는다."""
+        try:
+            lbl.config(height=0)                                            # 글 길이에 맞춘 높이를 먼저 잰다
+            lbl.update_idletasks()
+            lh = max(1, _TkFont(root=dlg, font=lbl.cget('font')).metrics('linespace'))
+            inner = lbl.winfo_reqheight() - 2 * (int(str(lbl.cget('bd'))) + int(str(lbl.cget('pady'))) + int(str(lbl.cget('highlightthickness'))))
+            lbl.config(height=max(min_lines, int(round(inner / lh))))
+        except tk.TclError:
+            pass
+
+    def refit_all(*_a):
+        """미리보기·상태 줄의 높이를 글에 맞춘다. 바꿀 때마다 바로 하지 않고 한 번에 모아서 한다."""
+        fit_job['id'] = None
+        fit_lines(lbl_preview, PREVIEW_LINES)
+        fit_lines(lbl_status, STATUS_LINES)
+        try:
+            dlg.after_idle(fit_table)                                       # 줄이 늘면 그만큼 표 높이를 줄여 아래 버튼이 가려지지 않게
+        except NameError:
+            pass
+
+    def schedule_refit(*_a):
+        if fit_job['id'] is None:
+            try:
+                fit_job['id'] = dlg.after_idle(refit_all)
+            except tk.TclError:
+                pass
+    preview_var.trace_add('write', schedule_refit)
+    status_var.trace_add('write', schedule_refit)
     bar = tk.Frame(dlg)
     bar.grid(row=9, column=0, columnspan=4, padx=14, pady=6, sticky='ew')
     btn_save = tk.Button(bar, text="저장", width=10); btn_save.pack(side='left')
@@ -987,6 +1019,7 @@ def ask_journal(parent=None):
                 wrap_state['w'] = w
                 for lb_ in (lbl_source, lbl_preview, lbl_status):
                     lb_.config(wraplength=w)
+                schedule_refit()                                            # 줄바꿈 폭이 바뀌면 줄 수도 달라진다
         except tk.TclError:
             pass
     def layout_chrome():
