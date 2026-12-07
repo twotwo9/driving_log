@@ -9,7 +9,7 @@
        - fit_loaded / fit_loaded_rows : 불러온 글자 중 칸의 한 줄 폭보다 긴 줄(엑셀에서 자동 줄 바꿈으로 여러 줄처럼 보이던 글자)을 칸 폭에 맞춰 공백 자리(없으면 글자 단위)에서 나눠 보여 준다.
                             직접 넣은 줄바꿈은 그대로 두고, 폭 안에 드는 줄은 건드리지 않는다.
        - field_problem / fits_* : 칸마다 한 줄 글자 수(칸의 넓이)와 줄 수(칸의 높이) 제한 검사. 줄은 입력한 사람이 Enter 로 원하는 곳에서 바꾼다.
-                            한글 1자 = 1, 영문·숫자·공백·기호 = 0.5. 기본: 차량번호 한글 8자 x 4줄 / 승차자 4자 x 3줄 / 용무 5자 x 3줄 / 목적지 한글 17자(영문·숫자 34자) x 3줄
+                            한글 1자 = 1, 영문·숫자·공백·기호 = 0.5. 기본: 차량번호 한글 8자 x 4줄 / 승차자 4자 x 3줄 / 용무 5자 x 3줄 / 목적지 한글 16자(영문·숫자 32자) x 3줄
        - parse_time / normalize_time : 출발·도착 시간 글자('6:00', '0600', '18' 등)를 'HH:MM' 으로 바꾼다. 형식이 틀리면 None.
        - file_name / page_names : 새로 만드는 일지의 파일 이름 '2026-01-03(4474).xlsx' (작성 날짜 + 괄호 안에 차량번호만). 12줄이 넘으면 둘째 장 '2026-01-03(4474)-1.xlsx', 셋째 장 '-2' ...
                             기존 일지를 불러와 고친 경우(names)는 불러온 파일 이름을 그대로 쓰고(같은 이름으로 덮어쓰기), 모자란 장만 다음 번호로 이어 만든다.
@@ -58,7 +58,8 @@ _DEFAULTS = {
     'JOURNAL_DRIVER_CELL': 'B12',                            # 운전원 (A12:A14 '운 전 원' 라벨, B12:C14 병합 -> 맨 왼쪽 B12)
     'JOURNAL_DRIVER_W': 16, 'JOURNAL_DRIVER_LINES': 4,       # 운전원: 한글 8자 x 4줄
     'JOURNAL_PURPOSE_W': 10, 'JOURNAL_PURPOSE_LINES': 3,     # 용무: 한글 5자 x 3줄
-    'JOURNAL_DEST_W': 34, 'JOURNAL_DEST_LINES': 3,           # 목적지: 한글 17자(영문·숫자 34자) x 3줄
+    'JOURNAL_DEST_W': 32, 'JOURNAL_DEST_LINES': 3,           # 목적지: 한글 16자(영문·숫자 32자) x 3줄. 양식의 목적지 칸(C:G 병합)은 들여쓰기를 0으로 해도 엑셀이 한 줄에 한글 약 16.9자(영문·숫자 33.9자)까지만 담는다. 34 로 두면 17자 줄에서 엑셀이 마지막 낱말을 한 줄 더 내려 보낸다
+    'JOURNAL_DEST_INDENT': 0,                                # 목적지 칸 왼쪽 들여쓰기(칸 수). 저장할 때 목적지 줄 전체(글자가 없는 줄 포함)를 이 값으로 맞춘다. 새 일지는 기준 일지(바로 전 일지)를 복사해 만들므로 기준 일지에 들여쓰기 1이 걸려 있으면 그대로 이어지는데, 들여쓰기가 있으면 엑셀이 한 줄에 더 적게 담는다. 0 = 들여쓰기 없음(프로그램 입력 칸과 같은 위치). None = 양식 그대로 두기(이때는 JOURNAL_DEST_W 를 30 으로 줄이세요)
     # 칸마다 가로 맞춤 (세로는 항상 가운데). 차량번호·승차자·용무 = 좌우·위아래 가운데, 목적지 = 위아래만 가운데(좌우는 왼쪽). 프로그램 입력 칸도 같은 모양으로 보여 준다.
     'JOURNAL_ALIGN': {'car': 'center', 'rider': 'center', 'driver': 'center', 'purpose': 'center', 'dest': 'left', 'time': 'center'},
     # 시간: 줄마다 출발은 JOURNAL_DEP_COL 칸, 도착은 JOURNAL_ARR_COL 칸(I:J 병합 -> 맨 왼쪽 I). 따로 지정하지 않으면 출발은 첫 줄, 도착은 마지막 목적지 줄
@@ -320,15 +321,7 @@ def find_sources(car_no, d):
     before = [i for i in items if i['date'] < ds]
     after = [i for i in items if i['date'] > ds]
     source = max(before, key=lambda x: (x['date'], x['path'])) if before else (min(after, key=lambda x: (x['date'], x['path'])) if after else None)
-    same = {}
-    for i in items:
-        if i['date'] != ds:
-            continue
-        depth = len(os.path.relpath(os.path.dirname(i['path']), folder).split(os.sep))
-        k = i['filename'].lower()
-        if k not in same or depth < same[k][0]:                          # 같은 이름이 월 폴더에도 있으면 얕은 쪽 파일을 쓴다
-            same[k] = (depth, i)
-    return {'folder': folder, 'source': source, 'same': [v[1] for v in same.values()], 'count': len(items)}
+    return {'folder': folder, 'source': source, 'same': [i for i in items if i['date'] == ds], 'count': len(items)}
 
 
 def new_car_folder_path(car_no):
@@ -484,25 +477,10 @@ def _has_journals(folder):
         return False
 
 
-_MONTH_DIR = re.compile(r'^\s*0?\d{1,2}\s*월\s*$')     # '11월', '12월' 처럼 월 이름만 있는 폴더
-
-
-def _flat_dir(car_folder, folder):
-    """folder 가 월 폴더('11월' 등)면 그 바로 위 폴더를 돌려준다 (월별 폴더를 쓰지 않고 그 앞 폴더에 바로 저장).
-    예: 5555(CCTV)\\2026년도-5555\\11월 -> 5555(CCTV)\\2026년도-5555.  차량 폴더 위로는 올라가지 않는다."""
-    cur, root = os.path.normpath(folder), os.path.normpath(car_folder)
-    while cur != root and _MONTH_DIR.match(os.path.basename(cur)):
-        parent = os.path.dirname(cur)
-        if os.path.relpath(parent, root).startswith('..'):
-            break
-        cur = parent
-    return cur if cur != os.path.normpath(folder) else folder
-
-
 def pick_target_dir(car_folder, car_no, source, d):
     """저장 폴더를 정한다 -> (폴더, 주의 문구 또는 None).
-    기본은 기준 일지가 있는 폴더. 단, 그 폴더가 '11월' 같은 월 폴더면 월 폴더를 쓰지 않고 그 앞 폴더(예: 2026년도-5555)에 바로 저장한다. 그 폴더 경로의 연도(예: '2026년-4474')가 작성 날짜의 연도와 다르면 차량 폴더 아래에서 작성 연도의 폴더를 찾아 쓴다."""
-    src_dir = _flat_dir(car_folder, os.path.dirname(source['path']))
+    기본은 기준 일지가 있는 폴더. 그 폴더 경로의 연도(예: '2026년-4474')가 작성 날짜의 연도와 다르면 차량 폴더 아래에서 작성 연도의 폴더를 찾아 쓴다."""
+    src_dir = os.path.dirname(source['path'])
     y = engine.get_year_from_path(os.path.relpath(src_dir, car_folder), None, car_no)
     if y is None or str(y) == str(d.year):
         return src_dir, None
@@ -643,16 +621,11 @@ def build_plan(car_no, d, car_cell, rider, rows, sources=None, dep=None, arr=Non
         prior_dir = same_folder_for_new(plan['car_no'], d)
         if prior_dir:
             tdir = prior_dir
-    tdir = _flat_dir(sources['folder'], tdir)                           # 월 폴더에 같은 날짜 일지가 있어도 저장은 월 폴더가 아닌 그 앞 폴더에 한다
     plan['target_dir'] = tdir
     first = int(cfg('JOURNAL_FIRST_ROW'))
     for k, chunk in enumerate(chunks):
         fn = fnames[k]
-        ep = existing_paths.get(fn)
-        if ep and _flat_dir(sources['folder'], os.path.dirname(ep)) != os.path.dirname(ep):
-            plan['warnings'].append(f"'{fn}' 는 월 폴더({os.path.dirname(ep)})에 있던 파일입니다. 그 파일은 그대로 두고 {tdir} 에 저장합니다.")
-            ep = None
-        path = ep or os.path.join(tdir, fn)
+        path = existing_paths.get(fn) or os.path.join(tdir, fn)
         cells = []
         for i in range(n):                                              # 이 파일 줄마다 쓸 시간 칸 (출발 H열, 도착 I열)
             dv, av = tl[k * n + i]
@@ -749,8 +722,12 @@ def fill_sheet(ws, plan, f):
     for i, (p, t) in enumerate(f['rows']):
         if p:
             ws.set_text(f"{cfg('JOURNAL_PURPOSE_COL')}{first + i}", p, align=align['purpose'])
+        daddr = f"{cfg('JOURNAL_DEST_COL')}{first + i}"
+        ind = cfg('JOURNAL_DEST_INDENT')
         if t:
-            ws.set_text(f"{cfg('JOURNAL_DEST_COL')}{first + i}", t, align=align['dest'])
+            ws.set_text(daddr, t, align=align['dest'], **({} if ind is None else {'indent': ind}))   # 목적지만 들여쓰기를 맞춘다
+        elif ind is not None and hasattr(ws, 'set_indent'):
+            ws.set_indent(daddr, ind, align['dest'])                    # 글자가 없는 줄도 같은 들여쓰기로 맞춘다 (다음 일지가 이 파일을 기준으로 삼아도 들여쓰기가 이어지지 않게)
     for addr, hhmm, _kind in f['time_cells']:
         ws.set_time(addr, hhmm, align=align.get('time', 'center'))
 
@@ -786,7 +763,23 @@ class ComJournalSheet:
                 raise JournalError(f"{addr} 칸은 병합된 칸({area.Address(False, False)})의 일부라 따로 쓸 수 없습니다. 병합 범위의 맨 왼쪽 위 칸에만 쓸 수 있습니다.")
         return rg
 
-    def set_text(self, addr, text, align=None):
+    def set_indent(self, addr, indent, align='left'):
+        """칸의 왼쪽 들여쓰기를 indent 로 맞춘다 (왼쪽 맞춤일 때만 지정할 수 있다). 지정한 값으로 바뀌지 않았으면 한 번 더 지정한다."""
+        try:
+            rg = self._range(addr)
+            if align != 'left':
+                return
+            rg.HorizontalAlignment = _XL_ALIGN['left']
+            for _ in range(2):
+                rg.IndentLevel = int(indent)
+                if int(rg.IndentLevel) == int(indent):
+                    break
+        except JournalError:
+            raise
+        except Exception as e:
+            raise JournalError(f"{addr} 칸의 들여쓰기를 맞추지 못했습니다: {e}")
+
+    def set_text(self, addr, text, align=None, indent=None):
         try:
             rg = self._range(addr)
             rg.NumberFormat = '@'                                       # 글자 서식 먼저: 그래야 날짜·숫자처럼 보이는 글자가 값으로 바뀌지 않는다
@@ -794,6 +787,11 @@ class ComJournalSheet:
                 rg.WrapText = True                                      # 입력한 줄바꿈이 보이도록 자동 줄 바꿈
                 rg.HorizontalAlignment = _XL_ALIGN[align]               # 프로그램 입력 칸과 같은 가로 맞춤
                 rg.VerticalAlignment = _XL_VCENTER                      # 세로는 가운데
+                if indent is not None and align == 'left':
+                    for _ in range(2):                                  # 왼쪽 들여쓰기: 칸에 걸려 있으면 그만큼 덜 들어가 줄이 한 번 더 바뀐다. 지정한 값으로 안 바뀌면 한 번 더 지정
+                        rg.IndentLevel = int(indent)
+                        if int(rg.IndentLevel) == int(indent):
+                            break
             rg.Value2 = text
         except JournalError:
             raise
@@ -854,6 +852,21 @@ def verify_file(path, plan, f):
         return None
     finally:
         wb.close()
+
+
+def saved_dest_indent(path):
+    """저장한 일지 파일의 첫 목적지 칸(예: C17)의 왼쪽 들여쓰기 칸 수. 읽지 못하면 None.
+    저장 직후 안내 창에 보여 줘서, 엑셀이 실제로 어떤 값으로 저장했는지 바로 확인할 수 있게 한다."""
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(path)
+        try:
+            c = wb.worksheets[0][f"{cfg('JOURNAL_DEST_COL')}{int(cfg('JOURNAL_FIRST_ROW'))}"]
+            return int(c.alignment.indent or 0)
+        finally:
+            wb.close()
+    except Exception:
+        return None
 
 
 def _inside(path, base):
