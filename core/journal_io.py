@@ -706,13 +706,25 @@ def fill_sheet(ws, plan, f):
     차량번호·승차자·용무·목적지는 입력한 줄바꿈 그대로 쓰고, 칸마다 정한 가로 맞춤 + 세로 가운데 + 자동 줄 바꿈을 지정한다.
     출발·도착은 줄마다 진짜 시간 값(hh:mm 서식)으로 쓴다."""
     align = cfg('JOURNAL_ALIGN')
+    first_ = int(cfg('JOURNAL_FIRST_ROW'))
+    will_write = {cfg('JOURNAL_DATE_CELL').upper(), cfg('JOURNAL_CAR_CELL').upper()}      # 어차피 새 값으로 덮어쓸 칸은 먼저 비우지 않는다 (병합된 칸을 비우는 데 칸마다 0.2초 넘게 걸린다)
+    if plan['rider']:
+        will_write.add(cfg('JOURNAL_RIDER_CELL').upper())
+    if plan.get('driver'):
+        will_write.add(cfg('JOURNAL_DRIVER_CELL').upper())
+    for i_, (p_, t_) in enumerate(f['rows']):
+        if p_:
+            will_write.add(f"{cfg('JOURNAL_PURPOSE_COL')}{first_ + i_}".upper())
+        if t_:
+            will_write.add(f"{cfg('JOURNAL_DEST_COL')}{first_ + i_}".upper())
+    will_write.update(a_.upper() for a_, _h, _k in f['time_cells'])
+    to_clear = [a_ for a_ in clear_addresses() if a_.upper() not in will_write]
     if hasattr(ws, 'clear_many'):
-        ws.clear_many(list(clear_addresses()))                          # 칸마다 따로 비우면 엑셀을 수백 번 부르게 되어 느리다: 한꺼번에 비운다
+        ws.clear_many(to_clear)                                         # 칸마다 따로 비우면 엑셀을 수백 번 부르게 되어 느리다: 덩어리로 비운다
     else:
-        for addr in clear_addresses():
+        for addr in to_clear:
             ws.clear(addr)
     if hasattr(ws, 'format_many'):                                      # 같은 서식을 쓸 칸들은 한 번에 지정한다 (값은 아래에서 칸마다 넣는다)
-        first_ = int(cfg('JOURNAL_FIRST_ROW'))
         ind_ = cfg('JOURNAL_DEST_INDENT')
         pur = [f"{cfg('JOURNAL_PURPOSE_COL')}{first_ + i}" for i, (p, t) in enumerate(f['rows']) if p]
         dst = [f"{cfg('JOURNAL_DEST_COL')}{first_ + i}" for i, (p, t) in enumerate(f['rows']) if t]
@@ -759,6 +771,8 @@ class ComJournalSheet:
     - 어떤 칸에서 오류가 나든 그 칸 주소를 문구에 넣는다.
     - 단계마다 걸린 시간을 LAST_TIMING('· ...' 항목)에 모아 어느 동작이 느린지 볼 수 있게 한다."""
 
+    area_cache = None                                                   # 한 번 저장하는 동안 같은 기준 일지에서 복사한 파일들은 병합 모양이 같으므로, 한 번 알아낸 병합 범위를 다시 묻지 않는다
+
     def __init__(self, ws):
         self.ws = ws
         self.done = set()                                               # format_many 로 서식을 이미 지정한 칸
@@ -776,17 +790,79 @@ class ComJournalSheet:
         if cur:
             yield cur
 
+    def _areas(self, addrs):
+        """각 칸을 '병합 범위 전체' 주소로 바꾼다 (중복 제거). 범위의 위치·크기로 주소를 직접 만든다."""
+        from openpyxl.utils import get_column_letter
+        t = _time.monotonic()
+        cache = ComJournalSheet.area_cache
+        out, seen = [], set()
+        for a in addrs:
+            ad = cache.get(a) if cache is not None else None
+            if ad is None:
+                try:
+                    rg = self.ws.Range(a)
+                    if rg.MergeCells:
+                        ar = rg.MergeArea
+                        r1, c1 = int(ar.Row), int(ar.Column)
+                        r2, c2 = r1 + int(ar.Rows.Count) - 1, c1 + int(ar.Columns.Count) - 1
+                        ad = f"{get_column_letter(c1)}{r1}" + ('' if (r1, c1) == (r2, c2) else f":{get_column_letter(c2)}{r2}")
+                    else:
+                        ad = a
+                except Exception as e:
+                    ad = a
+                    k = '· 병합 범위 확인 실패(' + re.sub(r'\s+', ' ', str(e))[-40:] + ')'
+                    LAST_TIMING[k] = LAST_TIMING.get(k, 0.0)
+                if cache is not None:
+                    cache[a] = ad
+            if ad not in seen:
+                seen.add(ad)
+                out.append(ad)
+        _tick('· 칸 찾기', t)
+        return out
+
+    @staticmethod
+    def _blocks(areas):
+        """병합 범위 주소들을 '같은 열 범위가 위아래로 이어진 덩어리'로 합친다 -> [(덩어리 주소, [들어 있는 범위 주소...]), ...]."""
+        from openpyxl.utils import get_column_letter, range_boundaries
+        rects, plain = [], []
+        for a in areas:
+            try:
+                c1, r1, c2, r2 = range_boundaries(a)
+                rects.append((c1, r1, c2, r2, [a]))
+            except Exception:
+                plain.append(a)
+        merged = []
+        for c1, r1, c2, r2, mem in sorted(rects, key=lambda r: (r[0], r[2], r[1])):
+            if merged and merged[-1][0] == c1 and merged[-1][2] == c2 and r1 == merged[-1][3] + 1:
+                merged[-1][3] = r2
+                merged[-1][4] = merged[-1][4] + mem
+            else:
+                merged.append([c1, r1, c2, r2, mem])
+        out = []
+        for c1, r1, c2, r2, mem in merged:
+            a1, a2 = f"{get_column_letter(c1)}{r1}", f"{get_column_letter(c2)}{r2}"
+            out.append((a1 if a1 == a2 else f"{a1}:{a2}", mem))
+        for a in plain:
+            out.append((a, [a]))
+        return out
+
     def clear_many(self, addrs):
-        for chunk in self._chunks(addrs):
+        """병합 범위 단위로 알아낸 뒤, 위아래로 이어진 덩어리마다 한 번에 비운다. 안 되는 덩어리만 예전처럼 칸마다 비우고, 어느 덩어리가 왜 안 됐는지 시간 줄에 남긴다."""
+        if not addrs:
+            return
+        for block, members in self._blocks(self._areas(addrs)):
             t = _time.monotonic()
             try:
-                self.ws.Range(','.join(chunk)).ClearContents()
-            except Exception:
-                for a in chunk:                                         # 한꺼번에 안 되면(병합 칸 등) 예전처럼 칸마다 비운다
-                    self.clear(a)
-            _tick('· 칸 비우기', t)
+                self.ws.Range(block).ClearContents()
+                _tick('· 칸 비우기', t)
+            except Exception as e:
+                why = re.sub(r'\s+', ' ', str(e))[-40:]
+                k = f'· 덩어리 {block} 비우기 실패({why})'
+                LAST_TIMING[k] = LAST_TIMING.get(k, 0.0) + (_time.monotonic() - t)
+                for a in members:
+                    self.clear(a, key='· 칸 비우기(칸마다)')
 
-    def clear(self, addr):
+    def clear(self, addr, key='· 칸 비우기'):
         t = _time.monotonic()
         try:
             rg = self.ws.Range(addr)
@@ -797,7 +873,7 @@ class ComJournalSheet:
         except Exception as e:
             raise JournalError(f"{addr} 칸을 비우지 못했습니다: {e}")
         finally:
-            _tick('· 칸 비우기', t)
+            _tick(key, t)
 
     def format_many(self, addrs, number_format=None, align=None, indent=None, wrap=True, vcenter=True):
         """addrs 칸들에 같은 서식(글자/시간 서식·자동 줄 바꿈·가로 맞춤·세로 가운데·들여쓰기)을 한 번에 지정한다. 안 되면 그 칸들은 예전처럼 칸마다 지정한다."""
@@ -1007,6 +1083,7 @@ def create_journal(plan, holder=None):
     if not os.path.isdir(plan['target_dir']):
         raise JournalError(f"저장 폴더가 없습니다: {plan['target_dir']}")
     LAST_TIMING.clear()
+    ComJournalSheet.area_cache = {}                                     # 이번 저장에서 같은 기준 일지를 복사한 파일들끼리만 병합 범위를 공유한다
     own = holder is None
     if own:
         holder = fillup_io.ExcelHolder()                                # 파일이 여러 개여도 엑셀은 한 번만 띄운다
@@ -1073,5 +1150,6 @@ def create_journal(plan, holder=None):
                 pass
         raise
     finally:
+        ComJournalSheet.area_cache = None
         if own:
             holder.close()
