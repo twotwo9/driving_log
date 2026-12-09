@@ -526,6 +526,29 @@ def ask_journal(parent=None):
             w.icursor('end' if how == 'end' else 0)
         ensure_visible(r)
         return True
+    tab_chain = {'anchor': None, 'pos': None, 'pending': False, 'n': 0}   # 엑셀처럼: 처음 글을 쓴 칸에서 Tab 으로 옆 칸들을 지나 왔을 때, 아래로 가면 '처음 칸'의 아래로 간다
+    pos_of = {}                                                        # 칸(위젯) -> (줄, 열)
+    def chain_clear():
+        tab_chain['anchor'] = tab_chain['pos'] = None
+        tab_chain['pending'] = False
+    def on_tab_press(ev):
+        """표의 칸에서 Tab 을 누른 순간: Tab 으로 이어 온 칸이면 처음 칸을 그대로 두고, 아니면 지금 칸을 처음 칸으로 삼는다."""
+        p = pos_of.get(ev.widget)
+        if p is None:
+            return None
+        if not (tab_chain['anchor'] is not None and tab_chain['pos'] == p):
+            tab_chain['anchor'] = p
+        tab_chain['pos'] = p
+        tab_chain['pending'] = True
+        tab_chain['n'] += 1
+        n_ = tab_chain['n']
+        dlg.after(120, lambda: tab_chain.update(pending=False) if tab_chain['n'] == n_ else None)   # Tab 이 표 밖으로 갔다면 '탭으로 도착' 표시를 거둔다
+        return None
+    def on_shift_tab(_ev):
+        chain_clear(); return None
+    dlg.bind_class('JournalCell', '<Tab>', on_tab_press)
+    dlg.bind_class('JournalCell', '<Shift-Tab>', on_shift_tab)
+    dlg.bind_class('JournalCell', '<ISO_Left_Tab>', on_shift_tab)
     def bind_nav(w, r, c):
         """방향키: 칸 안에서는 글자·줄 이동, 칸의 끝에서는 이웃 칸(위·아래·좌·우)으로 이동."""
         is_text = isinstance(w, tk.Text)
@@ -540,6 +563,9 @@ def ask_journal(parent=None):
             goto(r - 1, c, 'up'); return 'break'
         def down(_ev):
             if is_text and int(w.index('insert').split('.')[0]) < int(w.index('end-1c').split('.')[0]): return None
+            a = tab_chain['anchor']
+            if a is not None and tab_chain['pos'] == (r, c) and a[0] == r and a[1] != c:   # Tab 으로 옮겨 온 뒤 아래로: 처음 글을 쓴 칸의 바로 아래 칸으로
+                chain_clear(); goto(r + 1, a[1], 'down'); return 'break'
             goto(r + 1, c, 'down'); return 'break'
         def left(_ev):
             if not at_start(): return None
@@ -553,6 +579,14 @@ def ask_journal(parent=None):
             return 'break'
         w.bind('<Up>', up); w.bind('<Down>', down); w.bind('<Left>', left); w.bind('<Right>', right)
         w.bind('<FocusIn>', lambda ev: ensure_visible(r), add='+')   # 마우스로 눌러도, 탭으로 옮겨도 그 칸이 보이게 스크롤
+        def arrived(_ev):
+            if tab_chain['pending'] and tab_chain['anchor'] is not None and tab_chain['anchor'][0] == r:
+                tab_chain['pending'] = False; tab_chain['pos'] = (r, c)       # Tab 으로 같은 줄의 이 칸에 도착
+            else:
+                chain_clear()                                                 # 마우스·방향키 등 다른 방법으로 옮기면 처음 칸 기억을 버린다
+        w.bind('<FocusIn>', arrived, add='+')
+        pos_of[w] = (r, c)
+        w.bindtags(('JournalCell',) + tuple(w.bindtags()))
     for r_, row_ in enumerate(cells):
         for c_, w_ in enumerate(row_):
             bind_nav(w_, r_, c_)
