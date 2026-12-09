@@ -706,8 +706,22 @@ def fill_sheet(ws, plan, f):
     차량번호·승차자·용무·목적지는 입력한 줄바꿈 그대로 쓰고, 칸마다 정한 가로 맞춤 + 세로 가운데 + 자동 줄 바꿈을 지정한다.
     출발·도착은 줄마다 진짜 시간 값(hh:mm 서식)으로 쓴다."""
     align = cfg('JOURNAL_ALIGN')
-    for addr in clear_addresses():
-        ws.clear(addr)
+    if hasattr(ws, 'clear_many'):
+        ws.clear_many(list(clear_addresses()))                          # 칸마다 따로 비우면 엑셀을 수백 번 부르게 되어 느리다: 한꺼번에 비운다
+    else:
+        for addr in clear_addresses():
+            ws.clear(addr)
+    if hasattr(ws, 'format_many'):                                      # 같은 서식을 쓸 칸들은 한 번에 지정한다 (값은 아래에서 칸마다 넣는다)
+        first_ = int(cfg('JOURNAL_FIRST_ROW'))
+        ind_ = cfg('JOURNAL_DEST_INDENT')
+        pur = [f"{cfg('JOURNAL_PURPOSE_COL')}{first_ + i}" for i, (p, t) in enumerate(f['rows']) if p]
+        dst = [f"{cfg('JOURNAL_DEST_COL')}{first_ + i}" for i, (p, t) in enumerate(f['rows']) if t]
+        emp = [f"{cfg('JOURNAL_DEST_COL')}{first_ + i}" for i, (p, t) in enumerate(f['rows']) if not t]
+        ws.format_many(pur, number_format='@', align=align['purpose'])
+        ws.format_many(dst, number_format='@', align=align['dest'], indent=ind_)
+        if ind_ is not None and align['dest'] == 'left':
+            ws.format_many(emp, align='left', indent=ind_, wrap=False, vcenter=False)
+        ws.format_many([a_ for a_, _h, _k in f['time_cells']], number_format=cfg('JOURNAL_TIME_FORMAT'), align=align.get('time', 'center'), wrap=False)
     ws.set_text(cfg('JOURNAL_DATE_CELL'), plan['date_text'])
     ws.set_text(cfg('JOURNAL_CAR_CELL'), plan['car_cell'], align=align['car'])
     if plan['rider']:
@@ -739,14 +753,41 @@ _XL_VCENTER = -4108
 
 class ComJournalSheet:
     """엑셀(COM) 시트를 fill_sheet 가 쓰는 모양으로 감싼다. 병합된 칸을 알아서 다룬다.
-    - clear: 병합된 칸이면 병합 범위 전체를 비운다 (병합 범위의 일부만 비우면 엑셀이 '병합된 셀의 일부를 변경할 수 없습니다' 라며 멈춘다)
+    - clear / clear_many: 병합된 칸이면 병합 범위 전체를 비운다 (병합 범위의 일부만 비우면 엑셀이 '병합된 셀의 일부를 변경할 수 없습니다' 라며 멈춘다)
+    - format_many: 같은 서식을 쓸 칸들에 서식을 한 번에 지정한다. 지정한 칸은 set_text / set_time 이 서식 없이 값만 넣는다.
     - set_text / set_time: 병합 범위의 맨 왼쪽 위 칸에만 쓴다. 병합 범위의 다른 칸에 쓰라고 하면 다른 줄 값을 덮어쓰지 않도록 어느 칸인지 알려 주고 멈춘다.
-    - 어떤 칸에서 오류가 나든 그 칸 주소를 문구에 넣는다."""
+    - 어떤 칸에서 오류가 나든 그 칸 주소를 문구에 넣는다.
+    - 단계마다 걸린 시간을 LAST_TIMING('· ...' 항목)에 모아 어느 동작이 느린지 볼 수 있게 한다."""
 
     def __init__(self, ws):
         self.ws = ws
+        self.done = set()                                               # format_many 로 서식을 이미 지정한 칸
+
+    @staticmethod
+    def _chunks(addrs, limit=200):
+        """여러 칸 주소를 쉼표로 이어 한 번에 부를 수 있게 묶는다 (엑셀은 주소 글자 수가 255자를 넘으면 안 된다)."""
+        cur, size = [], 0
+        for a in addrs:
+            if cur and size + len(a) + 1 > limit:
+                yield cur
+                cur, size = [], 0
+            cur.append(a)
+            size += len(a) + 1
+        if cur:
+            yield cur
+
+    def clear_many(self, addrs):
+        for chunk in self._chunks(addrs):
+            t = _time.monotonic()
+            try:
+                self.ws.Range(','.join(chunk)).ClearContents()
+            except Exception:
+                for a in chunk:                                         # 한꺼번에 안 되면(병합 칸 등) 예전처럼 칸마다 비운다
+                    self.clear(a)
+            _tick('· 칸 비우기', t)
 
     def clear(self, addr):
+        t = _time.monotonic()
         try:
             rg = self.ws.Range(addr)
             if rg.MergeCells:
@@ -755,26 +796,58 @@ class ComJournalSheet:
                 rg.ClearContents()
         except Exception as e:
             raise JournalError(f"{addr} 칸을 비우지 못했습니다: {e}")
+        finally:
+            _tick('· 칸 비우기', t)
+
+    def format_many(self, addrs, number_format=None, align=None, indent=None, wrap=True, vcenter=True):
+        """addrs 칸들에 같은 서식(글자/시간 서식·자동 줄 바꿈·가로 맞춤·세로 가운데·들여쓰기)을 한 번에 지정한다. 안 되면 그 칸들은 예전처럼 칸마다 지정한다."""
+        for chunk in self._chunks([a for a in addrs if a]):
+            t = _time.monotonic()
+            try:
+                rg = self.ws.Range(','.join(chunk))
+                if number_format:
+                    rg.NumberFormat = number_format
+                if align:
+                    if wrap:
+                        rg.WrapText = True
+                    rg.HorizontalAlignment = _XL_ALIGN[align]
+                    if vcenter:
+                        rg.VerticalAlignment = _XL_VCENTER
+                    if indent is not None and align == 'left':
+                        for _ in range(2):
+                            rg.IndentLevel = int(indent)
+                            if int(self.ws.Range(chunk[0]).IndentLevel) == int(indent):
+                                break
+                self.done.update(chunk)
+            except Exception:
+                pass
+            _tick('· 서식 묶음', t)
 
     def _range(self, addr):
+        t = _time.monotonic()
         rg = self.ws.Range(addr)
         if rg.MergeCells:
             area = rg.MergeArea
             if (area.Row, area.Column) != (rg.Row, rg.Column):
                 raise JournalError(f"{addr} 칸은 병합된 칸({area.Address(False, False)})의 일부라 따로 쓸 수 없습니다. 병합 범위의 맨 왼쪽 위 칸에만 쓸 수 있습니다.")
+        _tick('· 칸 찾기', t)
         return rg
 
     def set_indent(self, addr, indent, align='left'):
         """칸의 왼쪽 들여쓰기를 indent 로 맞춘다 (왼쪽 맞춤일 때만 지정할 수 있다). 지정한 값으로 바뀌지 않았으면 한 번 더 지정한다."""
+        if addr in self.done:
+            return
         try:
             rg = self._range(addr)
             if align != 'left':
                 return
+            t = _time.monotonic()
             rg.HorizontalAlignment = _XL_ALIGN['left']
             for _ in range(2):
                 rg.IndentLevel = int(indent)
                 if int(rg.IndentLevel) == int(indent):
                     break
+            _tick('· 들여쓰기', t)
         except JournalError:
             raise
         except Exception as e:
@@ -782,18 +855,28 @@ class ComJournalSheet:
 
     def set_text(self, addr, text, align=None, indent=None):
         try:
+            if addr in self.done:                                       # 서식은 이미 지정했으니 값만 넣는다
+                t = _time.monotonic()
+                self.ws.Range(addr).Value2 = text
+                _tick('· 값 넣기', t)
+                return
             rg = self._range(addr)
+            t = _time.monotonic()
             rg.NumberFormat = '@'                                       # 글자 서식 먼저: 그래야 날짜·숫자처럼 보이는 글자가 값으로 바뀌지 않는다
+            t = _tick('· 글자 서식', t)
             if align:
                 rg.WrapText = True                                      # 입력한 줄바꿈이 보이도록 자동 줄 바꿈
                 rg.HorizontalAlignment = _XL_ALIGN[align]               # 프로그램 입력 칸과 같은 가로 맞춤
                 rg.VerticalAlignment = _XL_VCENTER                      # 세로는 가운데
+                t = _tick('· 줄바꿈·맞춤', t)
                 if indent is not None and align == 'left':
                     for _ in range(2):                                  # 왼쪽 들여쓰기: 칸에 걸려 있으면 그만큼 덜 들어가 줄이 한 번 더 바뀐다. 지정한 값으로 안 바뀌면 한 번 더 지정
                         rg.IndentLevel = int(indent)
                         if int(rg.IndentLevel) == int(indent):
                             break
+                    t = _tick('· 들여쓰기', t)
             rg.Value2 = text
+            _tick('· 값 넣기', t)
         except JournalError:
             raise
         except Exception as e:
@@ -802,11 +885,18 @@ class ComJournalSheet:
     def set_time(self, addr, hhmm, align='center'):
         """시간 칸: 시간 서식(hh:mm)을 먼저 지정하고 '하루 중 비율'(06:00 = 0.25)로 써서 진짜 시간 값이 되게 한다."""
         try:
+            if addr in self.done:
+                t = _time.monotonic()
+                self.ws.Range(addr).Value2 = _minutes(hhmm) / 1440.0
+                _tick('· 시간 칸', t)
+                return
             rg = self._range(addr)
+            t = _time.monotonic()
             rg.NumberFormat = cfg('JOURNAL_TIME_FORMAT')
             rg.HorizontalAlignment = _XL_ALIGN[align]
             rg.VerticalAlignment = _XL_VCENTER
             rg.Value2 = _minutes(hhmm) / 1440.0
+            _tick('· 시간 칸', t)
         except JournalError:
             raise
         except Exception as e:
@@ -898,6 +988,14 @@ def backup_existing(target):
     return dst
 
 
+LAST_TIMING = {}                                                    # 마지막 저장의 단계별 걸린 시간(초). 안내 창에 보여 줘서 어느 단계가 느린지 알 수 있게 한다
+
+
+def _tick(key, t0):
+    LAST_TIMING[key] = LAST_TIMING.get(key, 0.0) + (_time.monotonic() - t0)
+    return _time.monotonic()
+
+
 def create_journal(plan, holder=None):
     """새 일지 파일(들)을 만든다 -> (저장한 경로 목록, 덮어쓰기 전 백업 경로 목록). holder(fillup_io.ExcelHolder)를 주면 그 엑셀을 재사용해 더 빠르다.
     파일마다 임시 파일(~작성중_...)에서 완성·확인하고, 모두 성공한 뒤에야 최종 이름으로 바꾼다. 하나라도 실패하면 임시 파일을 모두 지우고 아무것도 바꾸지 않는다."""
@@ -908,11 +1006,16 @@ def create_journal(plan, holder=None):
         raise JournalError(f"기준 일지를 찾을 수 없습니다: {src}")
     if not os.path.isdir(plan['target_dir']):
         raise JournalError(f"저장 폴더가 없습니다: {plan['target_dir']}")
+    LAST_TIMING.clear()
     own = holder is None
     if own:
         holder = fillup_io.ExcelHolder()                                # 파일이 여러 개여도 엑셀은 한 번만 띄운다
     tmps = []
     try:
+        t = _time.monotonic()
+        was_alive = holder.alive
+        holder.app                                                      # 엑셀을 (아직 안 띄웠다면) 여기서 띄운다: 걸린 시간을 따로 잰다
+        t = _tick('엑셀 띄우기' if not was_alive else '엑셀 확인', t)
         for f in plan['files']:
             tmp = os.path.join(os.path.dirname(f['target_path']), '~작성중_' + f['filename'])
             if os.path.exists(tmp):
@@ -920,10 +1023,11 @@ def create_journal(plan, holder=None):
             shutil.copy2(src, tmp)
             tmps.append((tmp, f))
             os.chmod(tmp, stat.S_IREAD | stat.S_IWRITE)                 # 기준 일지가 읽기 전용이어도 복사본은 쓸 수 있게
+            t = _tick('임시 파일 복사', t)
 
             def work(wb, ws, f=f):
                 app, old = None, {}
-                try:                                                    # 쓰는 동안만 화면 갱신·계산·이벤트를 끈다 (칸을 하나씩 쓸 때마다 엑셀이 다시 계산·그리는 시간을 줄인다)
+                try:                                                    # 쓰는 동안만 화면 갱신·계산·이벤트를 끈다 (칸을 바꿀 때마다 엑셀이 다시 계산·그리는 시간을 줄인다)
                     app = wb.Application
                     for name, val in (('ScreenUpdating', False), ('EnableEvents', False), ('Calculation', -4135)):
                         try:
@@ -931,24 +1035,34 @@ def create_journal(plan, holder=None):
                             setattr(app, name, val)
                         except Exception:
                             old.pop(name, None)
+                    t1 = _time.monotonic()
                     fill_sheet(ComJournalSheet(ws.ws), plan, f)
+                    t1 = _tick('칸 쓰기', t1)
                     wb.Save()
+                    _tick('엑셀 저장', t1)
                 finally:
                     for name, val in old.items():                       # 재사용하는 엑셀이므로 반드시 원래대로 돌려 놓는다
                         try:
                             setattr(app, name, val)
                         except Exception:
                             pass
-            t_x = _time.monotonic()
+            before = sum(LAST_TIMING.get(k, 0.0) for k in ('칸 쓰기', '엑셀 저장'))
+            t_run = _time.monotonic()
             fillup_io._run_in_excel(tmp, False, work, holder)
-            t_v = _time.monotonic()
+            spent = _time.monotonic() - t_run
+            inner = sum(LAST_TIMING.get(k, 0.0) for k in ('칸 쓰기', '엑셀 저장')) - before
+            LAST_TIMING['파일 열기·닫기'] = LAST_TIMING.get('파일 열기·닫기', 0.0) + max(0.0, spent - inner)
+            t = _time.monotonic()
             bad = verify_file(tmp, plan, f)
-            print(f"[안내] 일지 저장 시간: {f['filename']} 엑셀 쓰기·저장 {t_v - t_x:.1f}초 / 저장 후 확인 {_time.monotonic() - t_v:.1f}초")
+            t = _tick('저장 후 확인', t)
             if bad:
                 raise JournalError(f"저장 후 확인에 실패했습니다 ({f['filename']}): {bad}")
+        t = _time.monotonic()
         backups = [backup_existing(f['target_path']) for _t, f in tmps if os.path.exists(f['target_path'])]     # 덮어쓰기 전 백업은 이름을 바꾸기 전에 모두 끝낸다
+        t = _tick('옛 파일 백업', t)
         for tmp, f in tmps:
             os.replace(tmp, f['target_path'])
+        _tick('이름 바꾸기', t)
         return [f['target_path'] for _t, f in tmps], backups
     except BaseException:
         for tmp, _f in tmps:
