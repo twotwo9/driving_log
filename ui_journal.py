@@ -1022,7 +1022,7 @@ def ask_journal(parent=None):
         mark_clean()                                                               # 저장한 그대로 기록: 이후 손대지 않으면 날짜를 바꿀 때 묻지 않는다
         t_done = time.monotonic()
         idle()
-        steps = [f"저장 전 점검 {t_pre:.1f}초"] + [f"{k} {s_:.1f}초" for k, s_ in journal_io.LAST_TIMING.items()] + [f"저장 뒤 화면 갱신 {t_done - t_made:.1f}초"]
+        steps = [f"저장 전 점검 {t_pre:.1f}초"] + [f"{k} {s_:.1f}초" for k, s_ in getattr(journal_io, 'LAST_TIMING', {}).items()] + [f"저장 뒤 화면 갱신 {t_done - t_made:.1f}초"]
         timing_text = f"걸린 시간 {t_done - t0:.1f}초 (확인 창을 기다린 시간 제외)\n" + " / ".join(steps)
         print(f"[안내] 일지작성: {car} {d} -> {len(paths)}개 저장 " + ' / '.join(paths) + f" / {timing_text}")
         messagebox.showinfo("일지작성", f"저장했습니다. ({len(paths)}개)\n\n" + "\n".join(paths) + (f"\n\n옛 파일 백업:\n" + "\n".join(backups) if backups else '') + "\n\n" + timing_text, parent=dlg)
@@ -1046,7 +1046,39 @@ def ask_journal(parent=None):
         except tk.TclError:
             pass
     e_date.bind('<FocusOut>', on_date_focus_out)
-    dlg.bind('<Escape>', lambda ev: dlg.destroy())
+    def request_close(_ev=None):
+        """닫기 버튼·Esc·창 오른쪽 위 X: 저장하지 않은 입력이 있으면 저장할지 묻고 닫는다.
+        [예] 저장하고 닫기 (저장이 안 되면 닫지 않는다)  [아니오] 저장하지 않고 닫기  [취소] 닫지 않고 계속 작성. 입력이 없거나 저장한 그대로면 바로 닫는다."""
+        if asking['on']:
+            return 'break'
+        try:
+            dirty = has_unsaved()
+        except tk.TclError:
+            dirty = False
+        if dirty:
+            asking['on'] = True
+            try:
+                ans = messagebox.askyesnocancel("일지작성 - 닫기",
+                    "저장하지 않은 입력이 있습니다.\n\n[예]  저장하고 닫습니다.\n[아니오]  저장하지 않고 닫습니다.\n[취소]  닫지 않고 계속 작성합니다.", icon='warning', parent=dlg)
+            finally:
+                asking['on'] = False
+            if ans is None:
+                return 'break'
+            if ans:
+                on_save()
+                try:
+                    if has_unsaved():                                      # 저장하지 않았거나(확인에서 아니오) 저장에 실패했으면 닫지 않는다
+                        return 'break'
+                except tk.TclError:
+                    return 'break'
+        try:
+            dlg.destroy()
+        except tk.TclError:
+            pass
+        return 'break'
+    dlg.bind('<Escape>', request_close)
+    dlg.protocol('WM_DELETE_WINDOW', request_close)                       # 창 오른쪽 위 X
+    btn_close.config(command=request_close)
     page_var.set("1 / 1 장"); refresh_time_cells()
     dlg.update_idletasks()
     scroll_on = {'v': True}

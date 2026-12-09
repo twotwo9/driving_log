@@ -1024,3 +1024,9 @@
 2026-12-09 19:35:22 확인창 답=True
 2026-12-09 19:35:31 처리 car='5555' date=2026-12-02 key=('5555', datetime.date(2026, 11, 25)) shown=('5555', datetime.date(2026, 11, 25)) base=('5555', datetime.date(2026, 11, 25)) unsaved=True rows_empty=False
 2026-12-09 19:35:31 이미 확인한 입력: 묻지 않고 그대로 둠 car='5555' date=2026-12-02
+2026-12-09 21:00:41 처리 car='5555' date=2026-12-03 key=None shown=('', datetime.date(2026, 12, 9)) base=('', datetime.date(2026, 12, 9)) unsaved=False rows_empty=True
+2026-12-09 21:00:42 처리 car='5555' date=2026-12-02 key=('5555', datetime.date(2026, 12, 3)) shown=('5555', datetime.date(2026, 12, 3)) base=('5555', datetime.date(2026, 12, 3)) unsaved=False rows_empty=True
+2026-12-09 21:15:59 처리 car='5555' date=2026-12-03 key=None shown=('', datetime.date(2026, 12, 9)) base=('', datetime.date(2026, 12, 9)) unsaved=False rows_empty=True
+2026-12-09 21:16:00 처리 car='5555' date=2026-12-02 key=('5555', datetime.date(2026, 12, 3)) shown=('5555', datetime.date(2026, 12, 3)) base=('5555', datetime.date(2026, 12, 3)) unsaved=False rows_empty=True
+2026-12-09 21:22:11 처리 car='5555' date=2026-12-03 key=None shown=('', datetime.date(2026, 12, 9)) base=('', datetime.date(2026, 12, 9)) unsaved=False rows_empty=True
+2026-12-09 21:22:13 처리 car='5555' date=2026-12-02 key=('5555', datetime.date(2026, 12, 3)) shown=('5555', datetime.date(2026, 12, 3)) base=('5555', datetime.date(2026, 12, 3)) unsaved=False rows_empty=True
