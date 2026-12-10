@@ -1113,7 +1113,8 @@ def run(xl, mileage, processed, pinned=None):
     """엑셀 세션(xl)을 받아 모든 차량/구간을 순차 처리.
     구간 헤더에 총거리(km)와 포함된 일지 수(일수)를 표시하며,
     6일 미만인 경우 [경고: 일지수 부족]을 눈에 띄게 표시한다."""
-    pinned = pinned or {}
+    pinned = {c: v for c, v in (pinned or {}).items() if v}
+    pin_mode = bool(pinned)        # 고정값을 입력했으면: 입력한 차량의 '고정 날짜가 속한 구간'만 계산한다. (로그에 기록이 없는 다른 구간·다른 차량은 건드리지 않는다)
     done_cnt = skipped = 0
     refreshed = _RUN_REPORT['refreshed'] = []        # 다시 계산한 구간의 결과 (아래에서 구간마다 추가)
     force_on = bool(settings.FORCE_PERIOD_DATE) and bool(settings.ONLY_CARS) and len(settings.ONLY_CARS) == 1     # 강제 실행 날짜는 차량 1대 선택 시에만 사용
@@ -1122,9 +1123,16 @@ def run(xl, mileage, processed, pinned=None):
 
     target_cars = {
         c: d for c, d in mileage.items()
-        if settings.ONLY_CARS is None or c in settings.ONLY_CARS
+        if (settings.ONLY_CARS is None or c in settings.ONLY_CARS) and (not pin_mode or c in pinned)
     }
-    total_periods = sum(max(0, len(d['records']) - 1) for d in target_cars.values())
+
+    def _pin_hits(c, recs_):                         # 차량 c 의 고정 날짜가 속한 구간 번호들 (주유일 포함 ~ 다음 주유일 제외)
+        return {j for j in range(1, len(recs_)) for d in pinned.get(c, {}) if recs_[j - 1]['date'] <= d < recs_[j]['date']}
+    if pin_mode:
+        total_periods = sum(len(_pin_hits(c, d['records'])) for c, d in target_cars.items())
+        print("  [고정값 계산] 고정값을 입력한 구간만 계산합니다. 로그에 기록이 없는 다른 구간·차량은 계산하지 않습니다.")
+    else:
+        total_periods = sum(max(0, len(d['records']) - 1) for d in target_cars.values())
     current_period_idx = 0
 
     print(f"\n{'='*75}")
@@ -1160,7 +1168,7 @@ def run(xl, mileage, processed, pinned=None):
         #  - 마지막 주유 구간에 일지가 없으면(시작일/종료일 일지 또는 구간 안의 일지가 없음) 바로 전 구간,
         #    그 구간도 일지가 없으면 그 전 구간 ... 순서로 일지가 있는 가장 가까운 앞 구간
         reproc_i = None
-        if settings.REPROCESS_LAST_PERIOD:
+        if settings.REPROCESS_LAST_PERIOD and not pin_mode:      # 고정값 계산 때는 '마지막 구간 재갱신'을 쓰지 않는다
             def _has_logs(j):                                   # update_existing_logs 와 같은 기준으로 일지 유무 확인
                 sd, ed = recs[j - 1]['date'], recs[j]['date']
                 if settings.REQUIRE_START_LOG and sd not in car_log_dates:
@@ -1184,16 +1192,22 @@ def run(xl, mileage, processed, pinned=None):
         # 고정 날짜가 어느 구간에도 속하지 않으면 미리 알림
         for d in sorted(pinned.get(car_no, {})):
             in_period = any(recs[j - 1]['date'] <= d < recs[j]['date'] for j in range(1, len(recs)))
-            if not in_period:
-                print(f"  - [경고] 고정 날짜 {d} 는 {car_no} 의 어떤 주유 구간에도 속하지 않습니다(마지막 주유일 이후/첫 기록 이전, 또는 주유일 당일은 다음 구간).")
+            if not in_period and d >= recs[-1]['date']:
+                print(f"  - [경고] 고정 날짜 {d} 는 {car_no} 의 마지막 주유일({recs[-1]['date']}) 이후라 아직 닫히지 않은 구간입니다. "
+                      f"이 날짜는 아직 닫히지 않은 구간이라 계산할 수 없습니다. 다음 ODO를 기록한 뒤 다시 하세요.")
+            elif not in_period:
+                print(f"  - [경고] 고정 날짜 {d} 는 {car_no} 의 첫 주유 기록({recs[0]['date']}) 이전이라 속한 구간이 없습니다.")
             elif d not in car_log_dates:
                 print(f"  - [경고] 고정 날짜 {d} 의 일지 파일이 없습니다.")
 
         for i in range(1, len(recs)):
+            prev, curr = recs[i - 1], recs[i]
+            period_pinned = {d: v for d, v in pinned.get(car_no, {}).items()
+                             if prev['date'] <= d < curr['date']}
+            if pin_mode and not period_pinned:       # 고정값 계산: 고정 날짜가 없는 구간은 로그 기록이 있든 없든 건드리지 않는다
+                continue
             current_period_idx += 1
             progress_pct = (current_period_idx / total_periods * 100) if total_periods > 0 else 100.0
-
-            prev, curr = recs[i - 1], recs[i]
             key = f"{prev['date']}_to_{curr['date']}"
             period_dist = int(round(curr['odo'] - prev['odo']))
 
@@ -1213,8 +1227,6 @@ def run(xl, mileage, processed, pinned=None):
             print(f"       -> 거리={period_dist}km, {period_log_count}일{warn_tag} (성공 누적: {done_cnt}건 | 스킵: {skipped}건)")
             print(f"{'-'*75}")
 
-            period_pinned = {d: v for d, v in pinned.get(car_no, {}).items()
-                             if prev['date'] <= d < curr['date']}
             refresh_reason = None                    # 이미 처리된 구간을 다시 계산하는 경우에만 이유가 들어간다
             if key in processed[car_no]:
                 if period_pinned:
@@ -1237,10 +1249,14 @@ def run(xl, mileage, processed, pinned=None):
             if is_initial:
                 if i + settings.MIN_FILLUPS_AFTER_INITIAL >= len(recs):
                     print(f"  => {key} '운행시작' 감지, 이후 주유가 {max(0, len(recs) - i - 1)}번뿐이라 보류")
+                    if pin_mode:
+                        continue
                     break
                 fuel = data['info']['fuel_cap']
                 if fuel <= 0:
                     print("  => [오류] 연료량이 0 이하라 초기 연비를 계산할 수 없습니다.")
+                    if pin_mode:
+                        continue
                     break
                 effs = [(recs[j + 1]['odo'] - recs[j]['odo']) / fuel
                         for j in range(i, i + settings.MIN_FILLUPS_AFTER_INITIAL)]
@@ -1265,6 +1281,9 @@ def run(xl, mileage, processed, pinned=None):
                 print(f"  => [건너뜀] {key}: 일지 없음/부족 -> 로그에 기록하지 않고 다음 구간 계속")
                 continue
             else:
+                if pin_mode:                         # 고정값 계산: 이 구간이 실패해도 같은 차량의 다른 고정값 구간은 계속 계산한다
+                    print(f"  => [실패] {key} 상태={status}: 이 구간은 계산하지 못했습니다. 위의 [오류]/[알림]을 확인하세요. (로그에 기록하지 않음)")
+                    continue
                 print(f"  => [중단] {key} 상태={status}: {car_no} 차량의 이후 구간은 다음 실행으로 넘깁니다.")
                 if settings.REPROCESS_LAST_PERIOD and reproc_i is not None and not reproc_seen:
                     print(f"  - [재갱신] 앞 구간에서 중단되어 재갱신 대상 구간({recs[reproc_i - 1]['date']}_to_{recs[reproc_i]['date']})까지 가지 못했습니다. 위의 [오류]/[알림]을 먼저 해결하세요.")
