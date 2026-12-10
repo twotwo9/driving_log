@@ -983,7 +983,6 @@ def ask_journal(parent=None):
             set_entry(e_date, picked.strftime('%Y-%m-%d')); apply_date_change()
 
     def on_save(_ev=None):
-        t_start = time.monotonic()
         car, d = cb_car.get().strip(), normalize_date()
         declined.discard(car)                                      # 저장하려는 것이니 차량 폴더가 없으면 만들지 다시 묻는다
         if not car:
@@ -1002,7 +1001,6 @@ def ask_journal(parent=None):
         blocked = [(p, why) for p, why in blocked if why]
         if blocked:
             messagebox.showwarning("일지작성 - 저장할 수 없습니다", _blocked_text(blocked), parent=dlg); return
-        t_pre = time.monotonic() - t_start                         # 저장 전 점검(같은 날짜 일지 찾기·계획·열려 있는지 확인)에 걸린 시간
         msg = journal_io.plan_text(plan)
         if plan['warnings']: msg += "\n\n[주의]\n" + "\n".join("· " + w for w in plan['warnings'])
         msg += "\n\n이대로 저장할까요?"
@@ -1022,8 +1020,7 @@ def ask_journal(parent=None):
         mark_clean()                                                               # 저장한 그대로 기록: 이후 손대지 않으면 날짜를 바꿀 때 묻지 않는다
         t_done = time.monotonic()
         idle()
-        steps = [f"저장 전 점검 {t_pre:.1f}초"] + [f"{k} {s_:.1f}초" for k, s_ in getattr(journal_io, 'LAST_TIMING', {}).items()] + [f"저장 뒤 화면 갱신 {t_done - t_made:.1f}초"]
-        timing_text = f"걸린 시간 {t_done - t0:.1f}초 (확인 창을 기다린 시간 제외)\n" + " / ".join(steps)
+        timing_text = f"걸린 시간 {t_done - t0:.1f}초 (확인 창을 기다린 시간 제외)"
         print(f"[안내] 일지작성: {car} {d} -> {len(paths)}개 저장 " + ' / '.join(paths) + f" / {timing_text}")
         messagebox.showinfo("일지작성", f"저장했습니다. ({len(paths)}개)\n\n" + "\n".join(paths) + (f"\n\n옛 파일 백업:\n" + "\n".join(backups) if backups else '') + "\n\n" + timing_text, parent=dlg)
 
