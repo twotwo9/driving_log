@@ -623,7 +623,10 @@ def ask_journal(parent=None):
         chain_clear(); return None
     dlg.bind_class('JournalCell', '<Tab>', on_tab_press)
     dlg.bind_class('JournalCell', '<Shift-Tab>', on_shift_tab)
-    dlg.bind_class('JournalCell', '<ISO_Left_Tab>', on_shift_tab)
+    try:
+        dlg.bind_class('JournalCell', '<ISO_Left_Tab>', on_shift_tab)   # 리눅스용 Shift+Tab 이름: 윈도우 Tk 에는 없어 건너뜀
+    except tk.TclError:
+        pass
     def bind_nav(w, r, c):
         """방향키: 칸 안에서는 글자·줄 이동, 칸의 끝에서는 이웃 칸(위·아래·좌·우)으로 이동."""
         is_text = isinstance(w, tk.Text)
