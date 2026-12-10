@@ -43,7 +43,7 @@ def period_log_dates(car_no, start, end, collect=None, find_folder=None):
         raise LookupError(f"'{settings.TARGET_BASE_DIR}' 아래에서 {car_no} 차량 일지 폴더를 찾지 못했습니다.")
     found = {}
     for it in collect(folder, car_no, start[:4]):
-        if start <= it['date'] < end:
+        if start <= it['date'] < end and it.get('page', 0) == 0:       # 같은 날짜 일지가 여러 장이면 거리·연비가 기록되는 첫 장만
             found.setdefault(it['date'], it['path'])
     return dict(sorted(found.items()))
 

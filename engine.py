@@ -442,7 +442,39 @@ def collect_log_files(car_folder, car_no, default_year):
     if use_cell:
         _disk_save()                                                     # 새로 읽은 날짜가 있으면 다음 실행을 위해 파일 캐시에 저장
     items.sort(key=lambda x: (x['date'], x['path']))
+    _mark_pages(items)                                                   # 같은 날짜 일지가 여러 장이면 첫 장(page 0)과 추가 장(page 1, 2 ...)을 구분해 둔다
     return items
+
+
+def _page_numbers(filenames):
+    """같은 날짜 일지들의 장 번호 -> {파일 이름: 0(첫 장), 1, 2 ...}. (journal_io 와 같은 규칙)
+    가장 짧은 이름을 첫 장(0)으로 보고, 그 이름 뒤에 '-숫자' 가 붙은 이름은 그 숫자를 장 번호로 쓴다. 그렇지 않으면 이름 끝의 '-숫자', 그것도 없으면 0."""
+    stems = {n: re.sub(r'\.xlsx$', '', n, flags=re.I) for n in filenames}
+    if not stems:
+        return {}
+    base = min(stems.values(), key=len)
+    nums = {}
+    for n, st in stems.items():
+        m = re.fullmatch(r'-(\d+)', st[len(base):]) if st.startswith(base) and st != base else None
+        if st == base:
+            nums[n] = 0
+        elif m:
+            nums[n] = int(m.group(1))
+        else:
+            m2 = re.search(r'-(\d+)$', st)
+            nums[n] = int(m2.group(1)) if m2 else 0
+    return nums
+
+
+def _mark_pages(items):
+    """items 의 각 항목에 'page' (0 = 첫 장) 를 넣는다. 같은 폴더·같은 날짜 안에서만 장을 구분한다."""
+    groups = {}
+    for it in items:
+        groups.setdefault((os.path.dirname(it['path']), it['date']), []).append(it)
+    for grp in groups.values():
+        nums = _page_numbers([os.path.basename(g['path']) for g in grp])
+        for g in grp:
+            g['page'] = nums.get(os.path.basename(g['path']), 0)
 
 
 # =====================================================================
@@ -934,6 +966,32 @@ def period_rng(car_no, start_date, end_date):
     return random.Random(zlib.crc32(f"{settings.BASE_SEED}|{car_no}|{start_date}|{end_date}".encode('utf-8')))
 
 
+_DAY_KEYS = ('standard_unit_count', 'longest_standard_dist', 'priority_dist', 'bitjikimi_dist', 'is_flex', 'flex_hint',
+             'is_priority', 'is_bitjikimi', 'crew_count', 'destinations_count', 'strict_fixed', 'hard_fixed', 'base_dist')
+
+
+def _merge_day_parts(tf, parts):
+    """같은 날짜 여러 장의 분석 결과(parts: analyze_day 가 채운 dict 목록, 첫 장이 맨 앞)를 하루 하나로 합쳐 첫 장(tf)에 넣는다.
+    장마다 따로 계산한 기준거리를 더한다. 목적지가 하나도 없는 장은 합산에서 뺀다(없는 장이 기본거리를 더하지 않게). 한 장이면 그대로 복사."""
+    use = [p for p in parts if p.get('destinations_count', 0) > 0] or parts[:1]
+    out = {
+        'standard_unit_count': sum(p['standard_unit_count'] for p in use),
+        'longest_standard_dist': max(p['longest_standard_dist'] for p in use),
+        'priority_dist': sum(p['priority_dist'] for p in use),
+        'bitjikimi_dist': sum(p['bitjikimi_dist'] for p in use),
+        'is_flex': any(p['is_flex'] for p in use),
+        'flex_hint': sum(p['flex_hint'] for p in use),
+        'is_priority': any(p['is_priority'] for p in use),
+        'is_bitjikimi': any(p['is_bitjikimi'] for p in use),
+        'crew_count': max(p['crew_count'] for p in use),
+        'destinations_count': sum(p['destinations_count'] for p in use),
+        'strict_fixed': all(p['strict_fixed'] for p in use) and any(p['destinations_count'] > 0 for p in use),
+        'hard_fixed': any(p['hard_fixed'] for p in use),
+        'base_dist': sum(p['base_dist'] for p in use),
+    }
+    tf.update(out)
+
+
 def update_existing_logs(xl, car_no, start_date, end_date, start_odo, end_odo, refuel_amount,
                          is_initial=False, assumed_eff=None, period_info=None, pinned_dates=None):
     """한 주유 구간 처리.
@@ -959,7 +1017,13 @@ def update_existing_logs(xl, car_no, start_date, end_date, start_odo, end_odo, r
         return 'nodata'
 
     # 규칙: 시작일 포함 / 종료일(주유일) 제외
-    target_files = [dict(x) for x in all_logs if start_date <= x['date'] < end_date]
+    period_files = [dict(x) for x in all_logs if start_date <= x['date'] < end_date]
+    # 같은 날짜 일지가 여러 장이면 거리·연비는 '첫 장 하나'에만 기록한다. 추가 장(-1, -2 ...)은 목적지만 읽어 첫 장의 하루 거리에 더하고, 추가 장의 계산 칸은 비운다.
+    target_files = sorted((x for x in period_files if x.get('page', 0) == 0), key=lambda x: (x['date'], x['path']))
+    extras = [x for x in period_files if x.get('page', 0) != 0]
+    for tf in target_files:
+        tf['extra_sheets'] = sorted((x for x in extras if x['date'] == tf['date'] and os.path.dirname(x['path']) == os.path.dirname(tf['path'])),
+                                    key=lambda x: (x.get('page', 0), x['path']))
     if period_info is not None:
         period_info['log_count'] = len(target_files)
 
@@ -981,17 +1045,25 @@ def update_existing_logs(xl, car_no, start_date, end_date, start_odo, end_odo, r
 
     # (1) 목적지 읽기 + 하루 분석
     for tf in target_files:
-        try:
-            rows = xl.read_destinations(tf['path'], settings.CELL_MAPPING['목적지_열'])
-        except Exception as e:
-            print(f"    -> [오류] {tf['filename']} 목적지 읽기 실패: {e}")
-            return 'fail'
-        destinations = []
-        for row, text in rows:
-            infos = parse_destination_cell(text, car_no, row, rng)
-            destinations.extend(infos)
-            print(f"   [목적지] {tf['filename']} / 행 {row}: '{text}' -> {[i.get('distance') for i in infos]}km")
-        analyze_day(tf, destinations, car_no, rng)
+        sheets = [tf] + tf.get('extra_sheets', [])
+        parts = []
+        for sh in sheets:                                       # 장마다 목적지를 읽고 각각 계산한 뒤 아래에서 합산한다
+            try:
+                rows = xl.read_destinations(sh['path'], settings.CELL_MAPPING['목적지_열'])
+            except Exception as e:
+                print(f"    -> [오류] {sh['filename']} 목적지 읽기 실패: {e}")
+                return 'fail'
+            destinations = []
+            for row, text in rows:
+                infos = parse_destination_cell(text, car_no, row, rng)
+                destinations.extend(infos)
+                print(f"   [목적지] {sh['filename']} / 행 {row}: '{text}' -> {[i.get('distance') for i in infos]}km")
+            part = {'filename': sh['filename'], 'date': sh['date']}
+            analyze_day(part, destinations, car_no, rng)
+            parts.append(part)
+        _merge_day_parts(tf, parts)
+        if len(sheets) > 1:
+            print(f"   [장 합산] {tf['date']}: {len(sheets)}장 -> 거리·연비는 첫 장({tf['filename']})에만 기록 (장별 기준거리 합 {tf['base_dist']:.1f}km)")
 
     # (1-2) 고정일 점검: 이 구간 일지에 없는 날짜는 경고
     pinned_dates = dict(pinned_dates or {})
@@ -1021,7 +1093,7 @@ def update_existing_logs(xl, car_no, start_date, end_date, start_odo, end_odo, r
         start_fuel = round(sum(tf['소비량'] for tf in target_files), 1)
     else:
         prev = None
-        prev_logs = [x for x in all_logs if x['date'] < start_date]     # 가장 최근 이전 일지
+        prev_logs = [x for x in all_logs if x['date'] < start_date and x.get('page', 0) == 0]     # 가장 최근 이전 일지 (같은 날짜 여러 장이면 계산값이 있는 첫 장)
         if prev_logs:
             try:
                 prev = xl.read_cell(prev_logs[-1]['path'], settings.CELL_MAPPING['잔량'])
@@ -1059,6 +1131,14 @@ def update_existing_logs(xl, car_no, start_date, end_date, start_odo, end_odo, r
         except Exception as e:
             all_saved = False
             print(f"      - [오류] {tf['filename']} 저장 실패: {e}")
+            continue
+        for ex in tf.get('extra_sheets', []):                    # 추가 장: 계산 칸을 비운다 (예전에 들어간 값 포함)
+            try:
+                cleared = xl.clear_log(ex)
+                print(f"      - {ex['filename']} 추가 장: " + ("계산 칸을 비움" if cleared else "계산 칸이 이미 비어 있음"))
+            except Exception as e:
+                all_saved = False
+                print(f"      - [오류] {ex['filename']} 계산 칸 비우기 실패: {e}")
     return 'ok' if all_saved else 'fail'
 
 

@@ -139,6 +139,31 @@ class ExcelSession:
                 pass
             raise
 
+    def clear_log(self, tf):
+        """같은 날짜 추가 장: 거리·연료 계산 칸을 비운다. 이미 모두 비어 있으면 파일을 저장하지 않는다. 비웠으면 True."""
+        wb = self.app.Workbooks.Open(tf['path'])
+        try:
+            ws = wb.ActiveSheet
+            c = settings.CELL_MAPPING
+            addrs = [c[k] for k in ('전일누계', '금일누계', '운행계', '전일잔량', '급유량', '소비량', '잔량')] + [settings.TODAY_KM_COPY_CELL]
+            changed = False
+            for a in addrs:
+                v = ws.Range(a).Value
+                if v is not None and str(v).strip() != '':
+                    ws.Range(a).MergeArea.ClearContents()          # 병합된 칸은 한 칸만 ClearContents 하면 오류가 나므로 병합 범위 전체를 비운다
+                    changed = True
+            if changed:
+                wb.Save()
+            wb.Close(SaveChanges=changed)
+            return changed
+        except Exception:
+            try:
+                wb.Close(SaveChanges=False)
+            except Exception:
+                pass
+            raise
+
+
 
 def _run_quiet(cmd, timeout=8):
     """콘솔 창이 깜박이지 않게 외부 명령을 실행하고 출력 문자열을 반환한다. 실패하면 None."""
