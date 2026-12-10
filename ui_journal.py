@@ -172,6 +172,30 @@ def ask_journal(parent=None):
         _as = {}
     typo_var = tk.BooleanVar(value=bool(_as.get('typo', True)))
     suggest_var = tk.BooleanVar(value=bool(_as.get('suggest', True)))
+    try:
+        _raw = storage._read_config().get('_journal_open_all', True)        # [파일 열기]에서 날짜의 모든 장을 열지(켜짐, 기본) 지금 보는 장만 열지(꺼짐)
+        _oa = _raw.get('all', True) if isinstance(_raw, dict) else bool(_raw)
+        if isinstance(_raw, bool):                                         # 예전 방식(true/false 값)으로 저장돼 있으면 고쳐 쓴다: 이 파일은 계산 쪽도 읽는데 bool 값이 있으면 거기서 멈춘다
+            _cfg = storage._read_config()
+            if _raw:
+                _cfg.pop('_journal_open_all', None)
+            else:
+                _cfg['_journal_open_all'] = {'all': False}
+            storage._write_config(_cfg)
+    except Exception:
+        _oa = True
+    open_all_var = tk.BooleanVar(value=bool(_oa))
+    def on_open_all():
+        """'모든 파일열기' 체크 상태를 저장한다. 켜짐(기본값)이면 저장분을 지운다. 값은 dict 로 저장한다. 저장 실패는 이번 실행에만 적용하고 넘어간다."""
+        try:
+            cfg = storage._read_config()
+            if open_all_var.get():
+                cfg.pop('_journal_open_all', None)
+            else:
+                cfg['_journal_open_all'] = {'all': False}
+            storage._write_config(cfg)
+        except Exception:
+            pass
     def save_assist():
         """두 체크의 지금 상태를 저장한다. 둘 다 켜짐(기본값)이면 저장분을 지운다. 저장 실패는 이번 실행에만 적용하고 넘어간다."""
         try:
@@ -322,11 +346,60 @@ def ask_journal(parent=None):
             align_text(t)
             if on_change:
                 on_change()
+        def push_split():
+            """Enter 를 줄 가운데에서 눌렀고 아래에 다음 줄이 있으면 줄을 새로 끼우지 않는다:
+            커서 뒤의 글을 다음 줄 맨 앞으로 내리고, 원래 있던 다음 줄의 글은 빈칸 하나를 사이에 두고 그 오른쪽으로 민다.
+            그래서 줄 수는 늘지 않는다. 밀려서 한 줄 폭을 넘는 글은 빈칸에서(없으면 폭이 차는 글자에서) 끊어 같은 방식으로 그 아래 줄로 내린다.
+            줄 끝·줄 맨 앞에서 누르거나, 마지막 줄이거나, 밀다 보니 최대 줄 수를 넘으면 False (예전처럼 줄을 나눈다)."""
+            row, col = (int(x) for x in t.index('insert').split('.'))
+            total = nlines()
+            if row >= total:
+                return False
+            ln = line_text(row)
+            head, tail = ln[:col].rstrip(), ln[col:].lstrip()
+            if not head or not tail:
+                return False
+            lines = [line_text(i) for i in range(1, total + 1)]
+            lines[row - 1] = head
+            nxt = lines[row]
+            lines[row] = tail + (' ' + nxt.lstrip() if nxt.strip() else '')
+            k = row
+            while k < len(lines):
+                s = lines[k]
+                if journal_io.text_width(s) <= cap + 1e-9:
+                    break
+                cur, pos = '', len(s)
+                for idx, ch in enumerate(s):
+                    if cur and journal_io.text_width(cur + ch) > cap + 1e-9:
+                        pos = idx
+                        break
+                    cur += ch
+                cut = s.rfind(' ', 1, pos + 1)
+                if cut > 0:
+                    keep, rest = s[:cut].rstrip(), s[cut + 1:].lstrip()
+                else:
+                    keep, rest = s[:pos], s[pos:]
+                lines[k] = keep
+                if k + 1 < len(lines):
+                    nx = lines[k + 1]
+                    lines[k + 1] = rest + (' ' + nx.lstrip() if nx.strip() else '')
+                else:
+                    lines.append(rest)
+                k += 1
+            if len(lines) > max_lines:
+                return False
+            t.delete('1.0', 'end')
+            t.insert('1.0', '\n'.join(lines))
+            t.mark_set('insert', f'{row + 1}.0')
+            return True
         def on_return(_ev=None):
             """Enter: 줄이 가득 차 있어도 글이 들어갈 자리가 있으면 줄을 나눈다.
             자리 = 빈 줄, 또는 합쳐도 한 줄 폭 안에 드는 이웃한 짧은 두 줄. 자리가 전혀 없을 때만 막는다."""
             if t.tag_ranges('sel'):
                 t.delete('sel.first', 'sel.last')
+            if push_split():
+                t.see('insert'); check()
+                return 'break'
             before, cur_idx = t.get('1.0', 'end-1c'), t.index('insert')
             t.insert('insert', '\n')
             if nlines() > max_lines:
@@ -371,8 +444,10 @@ def ask_journal(parent=None):
     tk.Label(side, text="운전원", anchor='w').pack(anchor='w')
     t_driver = make_text(side, 'driver', 16)
     t_driver.pack(anchor='w')
+    chk_open_all = tk.Checkbutton(side, text='모든 파일열기', variable=open_all_var, command=on_open_all)
+    chk_open_all.pack(anchor='w', pady=(8, 0))                           # '오타 검사' 바로 위
     chk_typo = tk.Checkbutton(side, text='오타 검사', variable=typo_var, command=on_typo)
-    chk_typo.pack(anchor='w', pady=(8, 0))
+    chk_typo.pack(anchor='w', pady=(2, 0))
     chk_suggest = tk.Checkbutton(side, text='문장 자동생성', variable=suggest_var, command=on_suggest)
     chk_suggest.pack(anchor='w', pady=(2, 0))
     sym_state = {'win': None}
@@ -640,7 +715,7 @@ def ask_journal(parent=None):
     btn_folder.pack(side="left", padx=(10, 4))
     btn_open = tk.Button(bar, text="파일 열기", command=lambda: open_save_files())
     btn_open.pack(side="left", padx=(0, 8))
-    buttons = (btn_help, btn_settings, btn_folder, btn_open, btn_save, btn_clear, btn_cal, chk_exist, btn_day_prev, btn_day_next, btn_prev, btn_next, btn_times, btn_close)
+    buttons = (btn_help, btn_settings, btn_folder, btn_open, btn_save, btn_clear, btn_cal, chk_exist, chk_open_all, btn_day_prev, btn_day_next, btn_prev, btn_next, btn_times, btn_close)
 
     def busy(text):
         status_var.set(text)
@@ -1198,7 +1273,13 @@ def ask_journal(parent=None):
         d, src, files = r
         if not files:
             messagebox.showinfo("일지작성", f"{d.strftime('%Y-%m-%d')} 에 저장된 일지가 없습니다. 먼저 [일지 저장]을 눌러 저장하세요.", parent=dlg); return
-        if len(files) > 3 and not messagebox.askyesno("일지작성", f"일지가 {len(files)}장입니다. 모두 여시겠습니까?", parent=dlg): return
+        if open_all_var.get():
+            if len(files) > 3 and not messagebox.askyesno("일지작성", f"일지가 {len(files)}장입니다. 모두 여시겠습니까?", parent=dlg): return
+        else:                                                                       # '모든 파일열기' 꺼짐: 지금 화면에 보이는 장(예: 2 / 3 장)의 파일만 연다
+            pg = state['page']
+            if pg >= len(files):
+                messagebox.showinfo("일지작성", f"{pg + 1}장은 아직 저장되지 않았습니다. (저장된 일지: {len(files)}장) 먼저 [일지 저장]을 눌러 저장하세요.", parent=dlg); return
+            files = [files[pg]]
         try:
             for p in files:
                 _open_path(p)
