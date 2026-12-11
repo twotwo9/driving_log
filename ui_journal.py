@@ -624,7 +624,7 @@ def ask_journal(parent=None):
     dlg.bind_class('JournalCell', '<Tab>', on_tab_press)
     dlg.bind_class('JournalCell', '<Shift-Tab>', on_shift_tab)
     try:
-        dlg.bind_class('JournalCell', '<ISO_Left_Tab>', on_shift_tab)   # 리눅스용 Shift+Tab 이름: 윈도우 Tk 에는 없어 건너뜀
+        dlg.bind_class('JournalCell', '<ISO_Left_Tab>', on_shift_tab)   # 리눅스용 Shift+Tab 이름: 윈도우 Tk 에는 없어서 건너뜀
     except tk.TclError:
         pass
     def bind_nav(w, r, c):
@@ -764,6 +764,8 @@ def ask_journal(parent=None):
     def on_time_edit(kind, i):
         cells = dep_cells if kind == 'dep' else arr_cells
         g, text = state['page'] * n + i, cells[i].get().strip()
+        if text == eff(kind).get(g, ''):     # Tab·방향키·Shift 처럼 글자가 바뀌지 않은 키는 수정으로 보지 않는다 (자동 배치가 수동으로 바뀌어 도착 시간이 멈추는 문제 방지)
+            return
         if tman[kind] is None:
             pos = auto_pos(kind, all_rows())
             if g == pos:

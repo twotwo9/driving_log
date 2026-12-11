@@ -65,7 +65,7 @@ _DEFAULTS = {
     'JOURNAL_ALIGN': {'car': 'center', 'rider': 'center', 'driver': 'center', 'purpose': 'center', 'dest': 'left', 'time': 'center'},
     # 시간: 줄마다 출발은 JOURNAL_DEP_COL 칸, 도착은 JOURNAL_ARR_COL 칸(I:J 병합 -> 맨 왼쪽 I). 따로 지정하지 않으면 출발은 첫 줄, 도착은 마지막 목적지 줄
     'JOURNAL_DEP_COL': 'H', 'JOURNAL_ARR_COL': 'I',
-    'JOURNAL_DEP_DEFAULT': '06:00', 'JOURNAL_ARR_DEFAULT': '18:00',     # 화면에 처음 채워 두는 시간 (수정 가능, 비우면 그 시간은 쓰지 않음)
+    'JOURNAL_DEP_DEFAULT': '09:00', 'JOURNAL_ARR_DEFAULT': '18:00',     # 화면에 처음 채워 두는 시간 (수정 가능, 비우면 그 시간은 쓰지 않음)
     'JOURNAL_TIME_FORMAT': 'hh:mm',                                      # 엑셀 시간 서식
     # 새 일지에서 비울 칸 (병합된 칸은 맨 왼쪽 위 칸 주소로 적는다). 이 값들은 처음 일지 처리(engine)가 다시 계산해 채운다.
     'JOURNAL_CLEAR_CELLS': ['F8', 'F10', 'F13', 'M9', 'M11', 'M13', 'M14'],        # 금일누계 / 전일누계 / 운행계 / 전일잔량 / 급유량 / 소비량 / 잔량
