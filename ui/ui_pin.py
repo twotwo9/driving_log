@@ -49,6 +49,7 @@ PIN_CANCEL = '__CANCEL__'      # 프로그램 종료를 뜻하는 값 (운행거
 
 
 _PIN_DRAFT = []                # (엑셀 경고로 되돌아올 때) 입력 중이던 줄 (차량, 날짜, km) 보관 -> 다시 들어오면 복원
+_PIN_AUTO = {'next': False}    # 구간 조회 창에서 [입력한 값 적용]을 눌러 값을 받았다는 표시. 다음에 열리는 고정값 입력 창이 [실행] 단계(최종 확인)를 바로 진행한다.
 
 
 def _pick_pinned_history(tk, ttk, messagebox, parent, entries, title, ok_text, intro):
@@ -1335,11 +1336,14 @@ def _ask_period_pins(tk, ttk, messagebox, parent, mileage, year_of, existing):
     _center_on_parent(dlg, parent)
     _schedule_fade_in(dlg)                                       # 정중앙에 놓은 뒤 서서히 보이게
     parent.wait_window(dlg)
+    _PIN_AUTO['next'] = bool(result['sel'])                 # [입력한 값 적용]으로 값을 받았으면 고정값 입력 창의 [실행] 단계를 바로 진행하게 표시한다 (취소·값 없음이면 끈다)
     return result['sel']
 
 
 def ask_pinned_values(mileage, ask_first=True, parent=None):
     """y/n 질문 -> y 이면 입력 창. 반환: {차량: {날짜: km}} (n/종료/오류면 {})."""
+    auto_run = bool(_PIN_AUTO['next']) and bool(_PIN_DRAFT)       # 구간 조회 창에서 값을 받아 곧바로 온 경우: [실행] 단계(최종 확인)를 바로 진행한다
+    _PIN_AUTO['next'] = False
     cars = sorted(mileage.keys())
     year_of = {c: (mileage[c]['records'][-1]['date'][:4] if mileage[c]['records']
                    else str(datetime.now().year)) for c in cars}
@@ -1356,6 +1360,43 @@ def ask_pinned_values(mileage, ask_first=True, parent=None):
     if not use:
         root.destroy()
         return {}
+
+    if auto_run and parent is not None:
+        # 메인 화면의 [구간 조회로 입력] 에서 [입력한 값 적용]으로 온 경우: 고정값 입력 창을 만들지 않고(보이지 않게) [실행]과 같은 입력 점검·최종 확인만 한다.
+        # 입력 오류 확인이나 최종 확인에서 [아니오]/[취소]이면 아래에서 고정값 입력 창을 열어 그대로 고칠 수 있게 한다. (입력 줄은 _PIN_DRAFT 에 그대로 남아 있다)
+        data_, errors_ = {}, []
+        for idx_, (c_, dt_, km_) in enumerate(_PIN_DRAFT, 1):
+            c_, dt_, km_ = str(c_).strip(), str(dt_).strip(), str(km_).strip()
+            if not (c_ or dt_ or km_):
+                continue
+            if c_ not in mileage:
+                errors_.append(f"{idx_}번째 줄: 차량번호 '{c_}' 가 운행거리 파일에 없습니다.")
+                continue
+            d_ = parse_pin_date(dt_, year_of[c_])
+            if not d_:
+                errors_.append(f"{idx_}번째 줄: 날짜 '{dt_}' 형식 오류")
+                continue
+            try:
+                v_ = int(float(km_))
+                if v_ < 0 or float(km_) != v_:
+                    raise ValueError
+            except ValueError:
+                errors_.append(f"{idx_}번째 줄: km '{km_}' 는 0 이상의 정수여야 합니다.")
+                continue
+            if d_ in data_.get(c_, {}):
+                errors_.append(f"{idx_}번째 줄: {c_} {d_} 가 중복입니다(마지막 값 사용).")
+            data_.setdefault(c_, {})[d_] = v_
+        go_ = True
+        if errors_ and not messagebox.askyesno("입력 확인", "\n".join(errors_) + "\n\n문제 없는 줄만으로 계속할까요?", parent=parent):
+            go_ = False
+        elif not data_:
+            messagebox.showwarning("안내", "유효한 입력이 없습니다.", parent=parent)
+            go_ = False
+        if go_:
+            summary_ = "\n".join(f"{c}  {d}  {v}km" for c, dd in sorted(data_.items()) for d, v in sorted(dd.items()))
+            if messagebox.askyesno("최종 확인", f"아래 값으로 고정합니다.\n\n{summary_}\n\n진행할까요?", parent=parent):
+                _PIN_DRAFT.clear()
+                return data_
 
     result = {'data': None, 'ret': PIN_CANCEL}
     win = tk.Toplevel(parent if parent is not None else root)
@@ -1574,6 +1615,7 @@ def ask_pinned_values(mileage, ask_first=True, parent=None):
         if not rows:
             add_row()
         print(f"[안내] 구간 조회로 고정값 {added}건을 넣었습니다." + (f" (같은 차량·날짜 {updated}건은 값만 바꿈)" if updated else ""))
+        _PIN_AUTO['next'] = False                           # 이 창 안에서 받은 값은 예전처럼 입력 줄에 넣고, [실행]을 눌러야 진행한다
 
     def clear_all():
         """[입력값 전체 지우기]: 입력해 둔 줄을 모두 지우고 빈 줄 하나만 남긴다. 뒤로가기로 남겨 둔 입력 초안(_PIN_DRAFT)도 함께 비운다.
