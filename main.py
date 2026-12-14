@@ -246,7 +246,7 @@ def _main_impl(hub):
             try:                                             # 이번 실행에서 처리한 (차량, 구간)을 남겨 둔다 -> 고정값 창의 [마지막 처리 조회]
                 items_ = _new_period_items(before_keys, processed, list(_RUN_REPORT.get('refreshed') or []))
                 if items_:
-                    save_last_run(items_)
+                    save_last_run(items_, pins=pinned)               # 이번 실행에서 적용한 고정값도 함께 남긴다 -> [마지막 처리 조회]가 그 값만 보여 준다
                     print(f"[안내] 마지막 처리 기록 저장: 구간 {len(items_)}개 (차량 {len({i[0] for i in items_})}대)")
             except OSError as e_:
                 print(f"[경고] 마지막 처리 기록 저장 실패: {e_}")

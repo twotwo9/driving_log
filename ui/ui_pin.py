@@ -1272,6 +1272,16 @@ def _ask_period_pins(tk, ttk, messagebox, parent, mileage, year_of, existing):
         if not keys:
             messagebox.showwarning("안내", "마지막 처리 구간을 불러오지 못했습니다.\n\n" + "\n".join(errors), parent=dlg)
             return
+        applied_now = (last or {}).get('pins') or {}            # 마지막 실행에서 적용한 고정값만 '고정할 값' 칸에 채운다 (예전 실행의 값·고정값 내역은 쓰지 않는다)
+        filled = 0
+        for key in keys:
+            applied = applied_now.get(key[0]) or {}
+            for dd, var in periods[key]['vars'].items():
+                if dd in applied and not var.get().strip():
+                    var.set(str(applied[dd]))
+                    filled += 1
+        if filled:
+            head = f"{head}  /  마지막 실행에서 적용한 고정값 {filled}건을 '고정할 값'에 채워 두었습니다"
         show_many(keys, _LAST_LABEL, head)
         if errors:
             messagebox.showwarning("안내", "불러오지 못한 구간이 있습니다.\n\n" + "\n".join(errors), parent=dlg)

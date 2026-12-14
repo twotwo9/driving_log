@@ -487,8 +487,10 @@ def _delete_range_query_entries(entries):
         if car in hist and not hist[car]: del hist[car]
     save_log_atomic(_range_query_file(), hist); return n
 def _last_run_file(): return _side_file_path('last_run')
-def save_last_run(items, when=None):
-    data = {'when': when or datetime.now().strftime('%Y-%m-%d %H:%M'), 'items': [{'car': str(c), 'start': str(s), 'end': str(e)} for c, s, e in sorted(set(items))]}
+def save_last_run(items, when=None, pins=None):
+    """마지막 실행에서 처리한 (차량, 시작일, 끝일) 목록과, 그 실행에서 적용한 고정값 pins({차량: {날짜: km}})를 함께 저장한다. 고정값 없이 실행했으면 pins 는 비어 있다."""
+    data = {'when': when or datetime.now().strftime('%Y-%m-%d %H:%M'), 'items': [{'car': str(c), 'start': str(s), 'end': str(e)} for c, s, e in sorted(set(items))],
+            'pins': {str(c): {str(d): int(v) for d, v in dd.items()} for c, dd in (pins or {}).items() if dd}}
     save_log_atomic(_last_run_file(), data); return data
 def load_last_run():
     p = _last_run_file()
@@ -496,7 +498,15 @@ def load_last_run():
     try:
         with open(p, 'r', encoding='utf-8') as f: data = json.load(f)
         items = sorted({(str(i['car']), str(i['start']), str(i['end'])) for i in data.get('items', []) if isinstance(i, dict) and i.get('car') and i.get('start') and i.get('end')})
-        return {'when': str(data.get('when', '')), 'items': items} if items else None
+        pins = {}
+        for c, dd in (data.get('pins') or {}).items():
+            if isinstance(dd, dict):
+                for d, v in dd.items():
+                    try:
+                        pins.setdefault(str(c), {})[str(d)] = int(v)
+                    except (TypeError, ValueError):
+                        pass
+        return {'when': str(data.get('when', '')), 'items': items, 'pins': pins} if items else None
     except (json.JSONDecodeError, OSError, ValueError, TypeError, AttributeError): return None
 
 
