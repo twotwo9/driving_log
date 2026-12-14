@@ -81,7 +81,7 @@ BTN_DEFAULT_BG, BTN_DEFAULT_FG = '#F0F0F0', '#000000'
 #   '운행거리 고정' 묶음 : '운행거리 고정값 입력' 창(ui_pin.ask_pinned_values)   settings.PIN_BUTTON_COLORS    키 'PBTN_BG:'/'PBTN_FG:'  ('삭제'는 입력 줄마다 있는 단추라 모든 줄에 같은 색)
 #   '구간 조회로 입력' 묶음: '구간 조회로 고정값 입력' 창(ui_pin 의 구간 조회 창)  settings.PERIOD_BUTTON_COLORS 키 'QBTN_BG:'/'QBTN_FG:'
 #   '통합 출력' 묶음     : '차량운행일지 통합 출력' 창(ui_report.py)             settings.REPORT_BUTTON_COLORS 키 'RBTN_BG:'/'RBTN_FG:'  (단추 이름은 단추에 적힌 글자와 같아야 한다)
-PIN_BUTTONS = ['구간 조회로 입력', '행 추가', '입력값 전체 지우기', '이전 입력 불러오기', '이전 이력 지우기', '삭제', '뒤로가기', '실행', '프로그램 종료']
+PIN_BUTTONS = ['구간 조회로 입력', '행 추가', '입력값 전체 지우기', '이전 입력 불러오기', '이전 이력 지우기', '삭제', '실행']       # 창의 단추 순서와 같게 (실행이 맨 오른쪽)
 PERIOD_BUTTONS = ['조회', '조회 이력 관리', '설정', '운행거리 색 설정', '사용 설명', '기간 조회', '기간 조회 이력 관리', '마지막 처리 조회', '입력한 값 적용', '입력값 전체 지우기', '취소']
 REPORT_BUTTONS = ['찾아보기', '저장 위치', '기간 초기화', '날짜 초기화', '▶ 실행', '결과 폴더 열기', '결과 파일 열기', '설정', '💾 설정 저장', '닫기', '작업 취소']
 if not isinstance(getattr(settings, 'BUTTON_COLORS', None), dict):

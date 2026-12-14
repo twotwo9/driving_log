@@ -35,20 +35,20 @@ from datetime import datetime
 import settings
 import specs
 from pin_period import (check_pins, find_period, last_periods_from_log, period_distance, period_log_dates, read_day_info)
-from specs import UI_SPECS, _UI_DEFAULTS, _color_to_text, _text_to_color, _ui_get, _ui_set, _ui_values, parse_pin_date
+from specs import BTN_DEFAULT_BG, BTN_DEFAULT_FG, UI_SPECS, _UI_DEFAULTS, _color_to_text, _text_to_color, _ui_get, _ui_set, _ui_values, parse_pin_date
 from storage import (_delete_history_entries, _delete_period_query_entries, _delete_range_query_entries, _history_entries, _period_query_entries,
                      _range_query_entries, _save_ui, load_last_run, load_period_query_history, load_pinned_history, load_range_query_history,
                      remember_period_query, remember_range_query)
 from winutil import (_center_on_parent, _hide_until_ready, _make_anchor_root, _monitor_work_area, _outer_box, _place_on_primary, _schedule_fade_in)
 
 
-PIN_BACK = '__BACK__'          # 운행거리 고정 창에서 [뒤로가기]
+PIN_BACK = '__BACK__'          # 운행거리 고정 창에서 창 오른쪽 위 X (이전 화면으로)
 
 
-PIN_CANCEL = '__CANCEL__'      # 운행거리 고정 창에서 [종료]/창 닫기 -> 프로그램 종료
+PIN_CANCEL = '__CANCEL__'      # 프로그램 종료를 뜻하는 값 (운행거리 고정 창에는 이제 종료 단추가 없다. main.py·ui_main.py 가 이 값을 알아보므로 남겨 둔다)
 
 
-_PIN_DRAFT = []                # [뒤로가기] 때 입력 중이던 줄 (차량, 날짜, km) 보관 -> 다시 들어오면 복원
+_PIN_DRAFT = []                # (엑셀 경고로 되돌아올 때) 입력 중이던 줄 (차량, 날짜, km) 보관 -> 다시 들어오면 복원
 
 
 def _pick_pinned_history(tk, ttk, messagebox, parent, entries, title, ok_text, intro):
@@ -155,6 +155,46 @@ _RANGE_CONFIRM_OVER = 6        # [기간 조회]로 읽을 구간이 이 개수�
 _LAST_LABEL = "마지막 처리 (전체)"      # '조회한 구간' 목록에 들어가는 [마지막 처리 조회] 결과의 이름
 _SCREEN_TAB = "구간 조회 화면"          # [설정] 단추로 화면 설정 창을 열 때 처음 열려 있게 할 메뉴 이름 (specs.py UI_SPECS 의 탭 이름과 같아야 함). 다른 메뉴도 모두 보인다.
 _CLEAR_ALL_TEXT = "입력값 전체 지우기"   # 고정값 입력 창과 구간 조회 창에 똑같이 있는 단추 이름
+
+def _pin_shade(hexv, amount=0.12):
+    """단추를 누를 때·올릴 때 보이는 색: 바탕이 밝으면 조금 어둡게, 어두우면 조금 밝게. (메인 화면 단추와 같은 규칙)"""
+    h = hexv.lstrip('#')
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    k = -amount if lum > 128 else amount
+    f = (lambda c: max(0, min(255, int(round(c + (255 - c) * k if k > 0 else c * (1 + k))))))
+    return '#%02X%02X%02X' % (f(r), f(g), f(b))
+
+
+def _color_pin_button(btn, attr='PIN_BUTTON_COLORS'):
+    """창의 단추 하나에 화면 설정 > '단추 색상'에서 정한 색을 입힌다. attr: 묶음별 설정 이름
+    (PIN_BUTTON_COLORS = '운행거리 고정' 묶음, PERIOD_BUTTON_COLORS = '구간 조회로 입력' 묶음). 단추는 글자(이름)로 찾는다.
+    기본값(#F0F0F0 / #000000) 그대로면 건드리지 않아 예전 모양 그대로다."""
+    try:
+        c = (getattr(settings, attr, None) or {}).get(str(btn.cget('text')))
+        if not c:
+            return
+        bg, fg = c.get('bg', BTN_DEFAULT_BG), c.get('fg', BTN_DEFAULT_FG)
+        if (bg.upper(), fg.upper()) != (BTN_DEFAULT_BG.upper(), BTN_DEFAULT_FG.upper()):
+            btn.configure(bg=bg, fg=fg, activebackground=_pin_shade(bg), activeforeground=fg, disabledforeground=_pin_shade(fg, 0.45))
+    except Exception:
+        pass
+
+
+def _color_pin_buttons_in(widget, attr):
+    """widget 안의 모든 단추(tk.Button)에 _color_pin_button 을 적용한다. (안쪽 칸까지)"""
+    try:
+        kids = widget.winfo_children()
+    except Exception:
+        return
+    for ch in kids:
+        try:
+            if ch.winfo_class() == 'Button':
+                _color_pin_button(ch, attr)
+        except Exception:
+            pass
+        _color_pin_buttons_in(ch, attr)
+
 
 # [사용 설명] 창에 보이는 글: (제목, [줄, ...]). 대괄호 [ ] 안의 이름은 창에 실제로 있는 단추 이름과 같아야 한다 (단추 이름을 바꾸면 여기도 고칠 것).
 _HELP_TITLE = "구간 조회로 고정값 입력 - 사용 설명"
@@ -1291,6 +1331,7 @@ def _ask_period_pins(tk, ttk, messagebox, parent, mileage, year_of, existing):
     e_to.bind('<Return>', on_range)
     e_from.bind('<Return>', on_range)
     apply_size()                                                 # 저장된 창 크기가 있으면 처음부터 적용
+    _color_pin_buttons_in(dlg, 'PERIOD_BUTTON_COLORS')   # 화면 설정 > 단추 색상 > 구간 조회로 입력 에서 정한 색을 이 창의 모든 단추에 입힌다
     _center_on_parent(dlg, parent)
     _schedule_fade_in(dlg)                                       # 정중앙에 놓은 뒤 서서히 보이게
     parent.wait_window(dlg)
@@ -1436,6 +1477,7 @@ def ask_pinned_values(mileage, ask_first=True, parent=None):
         e_d.insert(0, date)
         e_k.insert(0, str(km))
         btn = tk.Button(body, text="삭제", width=5)
+        _color_pin_button(btn)                           # 화면 설정 > 단추 색상 > 운행거리 고정 의 '삭제' 색
         item = (cb, e_d, e_k, btn)
         btn.config(command=lambda it=item: del_row(it))
         rows.append(item)
@@ -1583,12 +1625,8 @@ def ask_pinned_values(mileage, ask_first=True, parent=None):
             win.destroy()
 
     def on_back():
-        _PIN_DRAFT.clear()                              # [뒤로가기]로 나가면 입력하던 값은 남기지 않는다 (다시 열면 빈 창)
+        _PIN_DRAFT.clear()                              # 창을 닫아 이전 화면으로 나가면 입력하던 값은 남기지 않는다 (다시 열면 빈 창)
         result['ret'] = PIN_BACK
-        win.destroy()
-
-    def on_cancel():
-        result['ret'] = PIN_CANCEL
         win.destroy()
 
     if _PIN_DRAFT:                                      # main.py 가 엑셀 경고 때문에 되돌려 보내며 보관해 둔 줄: 이번에 한 번만 복원한다
@@ -1604,10 +1642,10 @@ def ask_pinned_values(mileage, ask_first=True, parent=None):
     tk.Button(bar, text=_CLEAR_ALL_TEXT, command=clear_all).pack(side='left', padx=4)             # 입력해 둔 줄을 한 번에 모두 지움
     tk.Button(bar, text="이전 입력 불러오기", command=load_prev).pack(side='left', padx=4)
     tk.Button(bar, text="이전 이력 지우기", command=clear_hist).pack(side='left', padx=4)
-    tk.Button(bar, text="뒤로가기", command=on_back).pack(side='left', padx=(12, 4))
-    tk.Button(bar, text="실행", width=8, command=on_ok).pack(side='left', padx=4)
-    tk.Button(bar, text="프로그램 종료", width=12, command=on_cancel).pack(side='right')   # 오른쪽 끝: 프로그램 종료
-    win.protocol("WM_DELETE_WINDOW", on_back)            # 오른쪽 위 X = [뒤로가기] (프로그램은 종료되지 않음)
+    tk.Button(bar, text="실행", width=8, command=on_ok).pack(side='right', padx=4)      # 오른쪽 끝: 실행 ([뒤로가기]·[프로그램 종료] 단추는 없앴다. 이전 화면으로 가려면 창 오른쪽 위 X)
+    for _b in bar.winfo_children():                      # 화면 설정 > 단추 색상 > 운행거리 고정 에서 정한 색을 아래 단추들에 입힌다
+        _color_pin_button(_b)
+    win.protocol("WM_DELETE_WINDOW", on_back)            # 오른쪽 위 X = 이전 화면(설정 창)으로 돌아감 (프로그램은 종료되지 않음)
     fit()                                                # 줄이 많아도 창이 화면을 넘지 않게 높이를 정한 뒤에 위치를 잡는다
     if parent is not None:                              # 설정 창을 뒤에 둔 채 그 정중앙에 겹쳐서 표시
         _center_on_parent(win, parent)
