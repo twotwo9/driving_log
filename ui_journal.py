@@ -148,6 +148,88 @@ def ask_journal(parent=None):
                 imm.ImmReleaseContext(hwnd, himc)
         except Exception:
             pass
+    hangul_once = {'sent': False}                                          # 한/영 키 보내기는 창을 연 뒤 한 번만 (상태를 잘못 읽어도 켰다 껐다 하지 않게)
+    ime_mem = {'native': None}                                             # 사용자가 마지막으로 둔 한/영 상태 (True=한글, False=영문). 칸을 옮겨도 이 상태를 유지한다
+    def _imm_ctx(w):
+        import ctypes
+        from ctypes import wintypes
+        imm = ctypes.windll.imm32
+        imm.ImmGetContext.argtypes = [wintypes.HWND]; imm.ImmGetContext.restype = wintypes.HANDLE
+        imm.ImmReleaseContext.argtypes = [wintypes.HWND, wintypes.HANDLE]
+        imm.ImmGetConversionStatus.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD), ctypes.POINTER(wintypes.DWORD)]
+        imm.ImmSetConversionStatus.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.DWORD]
+        imm.ImmSetOpenStatus.argtypes = [wintypes.HANDLE, wintypes.BOOL]
+        hwnd = w.winfo_id()
+        return ctypes, wintypes, imm, hwnd, imm.ImmGetContext(hwnd)
+    def ime_get(w):
+        """입력기가 지금 한글이면 True, 영문이면 False, 알 수 없으면 None. (Windows 전용)"""
+        try:
+            if sys.platform != 'win32':
+                return None
+            ctypes, wintypes, imm, hwnd, himc = _imm_ctx(w)
+            if not himc:
+                return None
+            conv, sent = wintypes.DWORD(), wintypes.DWORD()
+            try:
+                if not imm.ImmGetConversionStatus(himc, ctypes.byref(conv), ctypes.byref(sent)):
+                    return None
+                return bool(conv.value & 1)                                  # IME_CMODE_NATIVE
+            finally:
+                imm.ImmReleaseContext(hwnd, himc)
+        except Exception:
+            return None
+    def ime_put(w, native, allow_key=False):
+        """입력기를 한글(True) 또는 영문(False)으로 맞춘다. 이미 그 상태면 아무것도 하지 않는다.
+        한글로 안 바뀌고 allow_key 이고 한국어 키보드이면 한/영 키를 창을 연 뒤 한 번만 보낸다. 실패해도 조용히 넘어간다."""
+        try:
+            if sys.platform != 'win32':
+                return
+            ctypes, wintypes, imm, hwnd, himc = _imm_ctx(w)
+            if not himc:
+                return
+            conv, sent = wintypes.DWORD(), wintypes.DWORD()
+            try:
+                if not imm.ImmGetConversionStatus(himc, ctypes.byref(conv), ctypes.byref(sent)) or bool(conv.value & 1) == native:
+                    return
+                if native:
+                    imm.ImmSetOpenStatus(himc, True)
+                    imm.ImmSetConversionStatus(himc, conv.value | 1, sent.value)
+                else:
+                    imm.ImmSetConversionStatus(himc, conv.value & ~1, sent.value)
+                ok = imm.ImmGetConversionStatus(himc, ctypes.byref(conv), ctypes.byref(sent)) and bool(conv.value & 1) == native
+            finally:
+                imm.ImmReleaseContext(hwnd, himc)
+            user32 = ctypes.windll.user32
+            if not ok and allow_key and not hangul_once['sent'] and (user32.GetKeyboardLayout(0) & 0xFFFF) == 0x0412:
+                hangul_once['sent'] = True
+                user32.keybd_event(0x15, 0, 0, 0)                           # VK_HANGUL 누름
+                user32.keybd_event(0x15, 0, 2, 0)                           # 뗌
+        except Exception:
+            pass
+    def cell_focus_in(w):
+        """[첫문장 한글] 켜짐: 글자 칸(승차자·차량번호·운전원·용무·목적지)이 비어 있으면 어느 칸이든 한글로 시작한다. (숫자만 쓰는 날짜·시간 칸은 해당 없음)
+        꺼짐: 1장 1번 줄 용무 칸만 비어 있을 때 한글로 시작하고, 나머지 칸은 사용자가 마지막으로 정한 한/영 상태를 그대로 유지한다. (포커스가 자리 잡은 뒤에 맞춘다)"""
+        def run():
+            try:
+                if dlg.focus_get() is not w:
+                    return
+                empty = not tget(w).strip()
+                first_purpose = w is row_entries[0][0] and state['page'] == 0
+                if empty and (first_var.get() or first_purpose):
+                    ime_put(w, True, allow_key=True)
+                elif ime_mem['native'] is not None:
+                    ime_put(w, ime_mem['native'])
+            except Exception:
+                pass
+        w.after(60, run)
+    def cell_focus_out(w):
+        """칸을 떠날 때의 한/영 상태를 기억해 두었다가 다음 칸에서 그대로 쓴다."""
+        try:
+            v = ime_get(w)
+            if v is not None:
+                ime_mem['native'] = v
+        except Exception:
+            pass
     dlg.title("일지 작성 - 새 차량운행일지")
     _hide_until_ready(dlg)
     dlg.attributes('-topmost', True)
@@ -185,6 +267,23 @@ def ask_journal(parent=None):
     except Exception:
         _oa = True
     open_all_var = tk.BooleanVar(value=bool(_oa))
+    try:
+        _fh = storage._read_config().get('_journal_first_hangul')           # '첫문장 한글' 상태 (기본 켜짐). 꺼 둔 경우만 {'on': False} 로 저장한다 (값이 true/false 만 있으면 계산 쪽이 멈추므로 dict 로)
+        _fh_on = bool(_fh.get('on', True)) if isinstance(_fh, dict) else True
+    except Exception:
+        _fh_on = True
+    first_var = tk.BooleanVar(value=_fh_on)
+    def on_first():
+        try:
+            cfg = storage._read_config()
+            if first_var.get():
+                cfg.pop('_journal_first_hangul', None)
+            else:
+                cfg['_journal_first_hangul'] = {'on': False}
+            storage._write_config(cfg)
+        except Exception:
+            pass
+        ime_mem['native'] = None
     def on_open_all():
         """'모든 파일열기' 체크 상태를 저장한다. 켜짐(기본값)이면 저장분을 지운다. 값은 dict 로 저장한다. 저장 실패는 이번 실행에만 적용하고 넘어간다."""
         try:
@@ -421,6 +520,8 @@ def ask_journal(parent=None):
         t.bind('<FocusIn>', lambda ev: last_focus.__setitem__('w', t), add='+')
         t.bind('<KeyPress>', lambda ev: t.after_idle(check), add='+')   # 글자가 들어간 직후에도 줄 넘김 검사 (한글 입력기 포함)
         t.bind('<FocusIn>', lambda ev: set_ime_font(t), add='+')       # 한글 조합 중 글자가 커 보이지 않게 입력기 글꼴을 칸 글꼴에 맞춘다
+        t.bind('<FocusIn>', lambda ev: cell_focus_in(t), add='+')       # [첫문장 한글]: 1번 용무가 비어 있으면 한글로 시작, 그 뒤로는 사용자가 정한 한/영 상태 유지
+        t.bind('<FocusOut>', lambda ev: cell_focus_out(t), add='+')
         t.bind('<KeyRelease>', check)
         if field in ('purpose', 'dest'):
             assist.attach_typo(t, field)
@@ -450,6 +551,8 @@ def ask_journal(parent=None):
     chk_typo.pack(anchor='w', pady=(2, 0))
     chk_suggest = tk.Checkbutton(side, text='문장 자동생성', variable=suggest_var, command=on_suggest)
     chk_suggest.pack(anchor='w', pady=(2, 0))
+    chk_first = tk.Checkbutton(side, text='한글 우선', variable=first_var, command=on_first)   # 문장 자동생성 바로 아래: 켜면 모든 글자 칸을 한글로 시작, 끄면 1번 용무만
+    chk_first.pack(anchor='w', pady=(2, 0))
     sym_state = {'win': None}
 
     def symbol_target():

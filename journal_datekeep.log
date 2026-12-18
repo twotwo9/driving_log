@@ -1166,3 +1166,5 @@
 2026-12-14 10:51:16 처리 car='5555' date=2026-12-03 key=None shown=('', datetime.date(2026, 12, 14)) base=('', datetime.date(2026, 12, 14)) unsaved=False rows_empty=True
 2026-12-14 10:51:50 처리 car='5555' date=2026-12-02 key=('5555', datetime.date(2026, 12, 3)) shown=('5555', datetime.date(2026, 12, 3)) base=('5555', datetime.date(2026, 12, 3)) unsaved=True rows_empty=False
 2026-12-14 10:51:51 확인창 답=False
+2026-12-18 09:48:10 처리 car='5555' date=2026-12-03 key=None shown=('', datetime.date(2026, 12, 18)) base=('', datetime.date(2026, 12, 18)) unsaved=False rows_empty=True
+2026-12-18 09:49:28 처리 car='4614' date=2026-11-13 key=None shown=('', datetime.date(2026, 12, 18)) base=('', datetime.date(2026, 12, 18)) unsaved=False rows_empty=True
