@@ -1213,7 +1213,21 @@ def ask_journal(parent=None):
     btn_prev.config(command=on_prev)
     btn_next.config(command=on_next)
     btn_times.config(command=on_times_default)
-    cb_car.bind('<<ComboboxSelected>>', lambda ev: (declined.clear(), set_next_date(), apply_date_change()))
+    def go_purpose():
+        """차량번호를 고른 뒤 1번 줄 용무 칸으로 커서를 옮겨 바로 글자를 칠 수 있게 대기한다. (확인 창이 떠 있거나 창이 닫혔으면 아무것도 하지 않는다)"""
+        try:
+            if asking['on']:
+                return
+            w = row_entries[0][0]
+            w.focus_set()
+            w.mark_set('insert', 'end-1c')
+            w.see('insert')
+        except Exception:
+            pass
+    def on_car_selected(_ev=None):
+        declined.clear(); set_next_date(); apply_date_change()
+        dlg.after(80, go_purpose)                                              # 목록이 닫히고 일지를 불러온 뒤에 옮긴다 (닫히는 목록이 포커스를 되가져가지 않게)
+    cb_car.bind('<<ComboboxSelected>>', on_car_selected)
     e_date.bind('<Return>', lambda ev: apply_date_change())
     e_date.bind('<KeyRelease>', on_date_typing, add='+')
     btn_day_prev.config(command=lambda: shift_day(-1))
