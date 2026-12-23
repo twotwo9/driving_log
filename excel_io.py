@@ -8,7 +8,9 @@
 [불러다 쓰는 파일] engine.py, main.py
 [이 파일이 부르는 파일] settings.py 만
 """
+import os
 import re
+import shutil
 import sys
 import time
 import settings
@@ -18,6 +20,44 @@ try:
     import win32com.client as win32      # 엑셀 COM (Windows + 엑셀 설치 필요)
 except ImportError:                      # 다른 환경에서 문법/로직만 점검할 때를 위해 허용
     win32 = None
+
+
+def _clean_gen_py(ex):
+    """win32com 의 gen_py 캐시가 깨졌을 때('... has no attribute CLSIDToClassMap') 그 캐시 폴더를 지우고 메모리의 모듈 기록도 지운다.
+    메시지에서 깨진 폴더 이름을 알 수 있으면 그것만, 모르면 gen_py 안의 폴더를 모두 지운다. 다시 부르면 win32com 이 새로 만든다."""
+    import win32com
+    gen = getattr(win32com, '__gen_path__', '') or ''
+    m = re.search(r'win32com\.gen_py\.([\w\-]+)', str(ex))
+    name = m.group(1) if m else None
+    for k in [k for k in list(sys.modules) if k.startswith('win32com.gen_py') and (name is None or k.startswith('win32com.gen_py.' + name))]:
+        sys.modules.pop(k, None)
+    if gen and os.path.isdir(gen):
+        targets = [os.path.join(gen, name)] if name else [os.path.join(gen, d) for d in os.listdir(gen) if os.path.isdir(os.path.join(gen, d)) and d != '__pycache__']
+        for d in targets:
+            shutil.rmtree(d, ignore_errors=True)
+    try:
+        win32.gencache.is_readonly = False
+    except Exception:
+        pass
+
+
+def _make_excel(separate):
+    """엑셀 COM 개체를 만든다. separate=True 이면 사용자가 열어 둔 엑셀에 붙지 않고 별도의 엑셀을 새로 띄운다.
+    gen_py 캐시가 깨져 AttributeError(CLSIDToClassMap)가 나면 캐시를 지우고 한 번 더 시도하고, 그래도 안 되면 캐시를 쓰지 않는 방식(late binding)으로 만든다."""
+    def build():
+        return win32.DispatchEx('Excel.Application') if separate else win32.gencache.EnsureDispatch('Excel.Application')
+    try:
+        return build()
+    except AttributeError as ex:
+        print(f"[경고] 엑셀 COM 캐시(gen_py)가 손상되어 지우고 다시 만듭니다: {ex}")
+        _clean_gen_py(ex)
+    try:
+        return build()
+    except Exception as ex2:
+        print(f"[경고] 캐시를 다시 만들어도 실패해 캐시 없이 엑셀을 연결합니다: {ex2}")
+    import pythoncom
+    import win32com.client.dynamic as dyn
+    return dyn.Dispatch(pythoncom.new('Excel.Application')) if separate else dyn.Dispatch('Excel.Application')
 
 
 _OWNED_EXCEL_PIDS = set()          # 이 프로그램이 띄운 엑셀의 PID. 나중에 남아 있으면 "우리 것"으로 확신하고 묻지 않고 정리한다.
@@ -36,9 +76,9 @@ class ExcelSession:
         self._before = _excel_pids()                                   # 시작 전 실행 중이던 엑셀 프로세스
         if settings.DRY_RUN:
             # 미리보기: 사용자가 열어 둔 엑셀에 붙지 않고 별도의 엑셀을 새로 띄워 읽기만 한다. (열려 있는 엑셀·파일은 건드리지 않음)
-            self.app = win32.DispatchEx('Excel.Application')
+            self.app = _make_excel(True)
         else:
-            self.app = win32.gencache.EnsureDispatch('Excel.Application')
+            self.app = _make_excel(False)
         self.app.Visible = False
         self.app.DisplayAlerts = False
         after = _excel_pids()
@@ -138,31 +178,6 @@ class ExcelSession:
             except Exception:
                 pass
             raise
-
-    def clear_log(self, tf):
-        """같은 날짜 추가 장: 거리·연료 계산 칸을 비운다. 이미 모두 비어 있으면 파일을 저장하지 않는다. 비웠으면 True."""
-        wb = self.app.Workbooks.Open(tf['path'])
-        try:
-            ws = wb.ActiveSheet
-            c = settings.CELL_MAPPING
-            addrs = [c[k] for k in ('전일누계', '금일누계', '운행계', '전일잔량', '급유량', '소비량', '잔량')] + [settings.TODAY_KM_COPY_CELL]
-            changed = False
-            for a in addrs:
-                v = ws.Range(a).Value
-                if v is not None and str(v).strip() != '':
-                    ws.Range(a).MergeArea.ClearContents()          # 병합된 칸은 한 칸만 ClearContents 하면 오류가 나므로 병합 범위 전체를 비운다
-                    changed = True
-            if changed:
-                wb.Save()
-            wb.Close(SaveChanges=changed)
-            return changed
-        except Exception:
-            try:
-                wb.Close(SaveChanges=False)
-            except Exception:
-                pass
-            raise
-
 
 
 def _run_quiet(cmd, timeout=8):
