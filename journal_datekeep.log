@@ -1234,3 +1234,6 @@
 2026-12-24 09:46:38 처리 car='4485' date=2026-11-27 key=None shown=('', datetime.date(2026, 12, 24)) base=('', datetime.date(2026, 12, 24)) unsaved=False rows_empty=True
 2026-12-24 09:46:39 처리 car='4485' date=2026-11-26 key=('4485', datetime.date(2026, 11, 27)) shown=('4485', datetime.date(2026, 11, 27)) base=('4485', datetime.date(2026, 11, 27)) unsaved=False rows_empty=True
 2026-12-24 10:43:32 처리 car='5555' date=2026-12-03 key=None shown=('', datetime.date(2026, 12, 24)) base=('', datetime.date(2026, 12, 24)) unsaved=False rows_empty=True
+2026-12-24 15:02:52 처리 car='4474' date=2026-12-24 key=None shown=('', datetime.date(2026, 12, 24)) base=('', datetime.date(2026, 12, 24)) unsaved=False rows_empty=True
+2026-12-24 16:03:50 처리 car='4474' date=2026-12-24 key=None shown=('', datetime.date(2026, 12, 24)) base=('', datetime.date(2026, 12, 24)) unsaved=False rows_empty=True
+2026-12-24 16:08:44 처리 car='4474' date=2026-12-24 key=None shown=('', datetime.date(2026, 12, 24)) base=('', datetime.date(2026, 12, 24)) unsaved=False rows_empty=True

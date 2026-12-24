@@ -7,6 +7,7 @@
 [불러다 쓰는 파일] ui_main.py
 [이 파일이 부르는 파일] settings.py, specs.py, storage.py, winutil.py, widgets.py, ui_env_tab.py
 """
+import os
 import re
 import settings
 from specs import BTN_DEFAULT_BG, BTN_DEFAULT_FG, MAIN_BUTTONS, PERIOD_BUTTONS, PIN_BUTTONS, REPORT_BUTTONS, UI_INLINE, UI_SEPARATORS, UI_SPECS, _UI_DEFAULTS, _color_to_text, _text_to_color, _ui_from_text, _ui_get, _ui_set, _ui_to_text, _ui_values
@@ -97,6 +98,14 @@ def ask_screen_options(parent):
             if after:
                 after()
 
+    def pick_image(key):
+        """[찾아보기] 단추: 그림 파일을 골라 그 줄의 칸에 넣는다. 취소하면 그대로."""
+        from tkinter import filedialog
+        p = filedialog.askopenfilename(parent=dlg, title="배너 그림 파일 선택",
+                                       filetypes=[("그림 파일", "*.png *.jpg *.jpeg *.gif *.bmp *.ico *.webp"), ("모든 파일", "*.*")])
+        if p:
+            boxes[key].set(p.replace('/', os.sep))
+
     for key, label, kind, tab in UI_SPECS:
         if key in UI_INLINE or key.startswith(('BTN_', 'PBTN_', 'QBTN_', 'RBTN_')):               # 다른 줄 오른쪽에 체크로 놓을 항목 / '단추 색상' 메뉴의 항목은 아래에서 따로 만든다
             continue
@@ -125,6 +134,9 @@ def ask_screen_options(parent):
                       ).grid(row=r, column=3, padx=(0, 8), pady=2)     # Windows 색 선택 창
             cb.bind('<<ComboboxSelected>>', lambda e, k=key, kd=kind: refresh_swatch(k, kd))
             cb.bind('<KeyRelease>', lambda e, k=key, kd=kind: refresh_swatch(k, kd))
+        elif kind[0] == 'path':                                      # 그림 파일 칸: 오른쪽에 [찾아보기] [기본 그림]
+            tk.Button(fr, text="찾아보기", command=lambda k=key: pick_image(k)).grid(row=r, column=2, padx=(0, 2), pady=2)
+            tk.Button(fr, text="기본 그림", command=lambda k=key: boxes[k].set('')).grid(row=r, column=3, padx=(0, 8), pady=2)
         boxes[key] = cb
 
     # ---- '다크모드' 메뉴 맨 위: 다크 모드 색 미리보기 (아래 다크 모드 색을 바꾸면 바로 바뀐다) ----

@@ -18,10 +18,11 @@ from winutil import _center_on_parent
 class _CheckValue:
     """v 표시(체크박스) 한 개를 콤보박스처럼 get()/set() 으로 다루는 값 칸. 값 형식: 'True'(v 표시) / 'False'."""
 
-    def __init__(self, tk, win, text="v 표시하면 사용"):
+    def __init__(self, tk, win, text="v 표시하면 사용", flush=False):
+        """flush=True: 칸 안쪽 여백(4px)을 없애 v 표시가 칸의 왼쪽 끝에 딱 붙게 한다. (표 밖 '실행 전 엑셀 창…' 체크를 아래 체크와 시작점을 맞출 때)"""
         self.var = tk.BooleanVar(value=False)
         self.frame = tk.Frame(win)
-        tk.Checkbutton(self.frame, variable=self.var, text=text, anchor='w').pack(side='left', padx=4)
+        tk.Checkbutton(self.frame, variable=self.var, text=text, anchor='w').pack(side='left', padx=0 if flush else 4)
 
     def grid(self, **kw):
         self.frame.grid(**kw)

@@ -81,7 +81,7 @@ BTN_DEFAULT_BG, BTN_DEFAULT_FG = '#F0F0F0', '#000000'
 #   '운행거리 고정' 묶음 : '운행거리 고정값 입력' 창(ui_pin.ask_pinned_values)   settings.PIN_BUTTON_COLORS    키 'PBTN_BG:'/'PBTN_FG:'  ('삭제'는 입력 줄마다 있는 단추라 모든 줄에 같은 색)
 #   '구간 조회로 입력' 묶음: '구간 조회로 고정값 입력' 창(ui_pin 의 구간 조회 창)  settings.PERIOD_BUTTON_COLORS 키 'QBTN_BG:'/'QBTN_FG:'
 #   '통합 출력' 묶음     : '차량운행일지 통합 출력' 창(ui_report.py)             settings.REPORT_BUTTON_COLORS 키 'RBTN_BG:'/'RBTN_FG:'  (단추 이름은 단추에 적힌 글자와 같아야 한다)
-PIN_BUTTONS = ['구간 조회로 입력', '행 추가', '입력값 전체 지우기', '이전 입력 불러오기', '이전 이력 지우기', '삭제', '실행']       # 창의 단추 순서와 같게 (실행이 맨 오른쪽)
+PIN_BUTTONS = ['구간 조회로 입력', '행 추가', '입력값 전체 지우기', '이전 입력 불러오기', '이전 이력 지우기', '삭제', '뒤로가기', '실행', '프로그램 종료']
 PERIOD_BUTTONS = ['조회', '조회 이력 관리', '설정', '운행거리 색 설정', '사용 설명', '기간 조회', '기간 조회 이력 관리', '마지막 처리 조회', '입력한 값 적용', '입력값 전체 지우기', '취소']
 REPORT_BUTTONS = ['찾아보기', '저장 위치', '기간 초기화', '날짜 초기화', '▶ 실행', '결과 폴더 열기', '결과 파일 열기', '설정', '💾 설정 저장', '닫기', '작업 취소']
 if not isinstance(getattr(settings, 'BUTTON_COLORS', None), dict):
@@ -103,6 +103,22 @@ for _attr, _names in (('PIN_BUTTON_COLORS', PIN_BUTTONS), ('PERIOD_BUTTON_COLORS
 if not isinstance(getattr(settings, 'MAIN_HEAD_BG', None), str):
     settings.MAIN_HEAD_BG = '#C1E3FF'
 
+# 메인 화면 맨 위 배너의 그림: 비어 있으면 기존 🚗. 화면 설정 창의 '메인 화면' 메뉴에서 파일을 고른다. (창 제목줄·작업 표시줄 아이콘 car.ico 는 별개)
+if not isinstance(getattr(settings, 'BANNER_IMAGE', None), str):
+    settings.BANNER_IMAGE = ''
+if not isinstance(getattr(settings, 'BANNER_IMAGE_SCALE', None), float):
+    settings.BANNER_IMAGE_SCALE = 1.0
+if not isinstance(getattr(settings, 'BANNER_TITLE', None), str):          # 배너 그림 오른쪽의 큰 글자 (창 제목줄 글자는 PROGRAM_NAME 그대로)
+    settings.BANNER_TITLE = getattr(settings, 'PROGRAM_NAME', 'Driving Log Application')
+if not isinstance(getattr(settings, 'BANNER_SUBTITLE', None), str):       # 그 아래 부제목 글자
+    settings.BANNER_SUBTITLE = '동대문구청 치수과 출장소'
+# 배너 제목·부제목 글자 모양 (크기·굵기·색·위치). 위치는 'w'(왼쪽) / 'center'(가운데) / 'e'(오른쪽)
+for _k, _v in (('BANNER_TITLE_SIZE', 21), ('BANNER_TITLE_BOLD', True), ('BANNER_TITLE_COLOR', '#151516'), ('BANNER_TITLE_ALIGN', 'center'),
+               ('BANNER_SUB_SIZE', 16), ('BANNER_SUB_BOLD', True), ('BANNER_SUB_COLOR', '#272ADF'), ('BANNER_SUB_ALIGN', 'center'),
+               ('BANNER_IMAGE_DX', 0), ('BANNER_IMAGE_DY', 0), ('BANNER_TITLE_FONT', '맑은 고딕'), ('BANNER_SUB_FONT', '맑은 고딕'), ('BANNER_TITLE_DX', 0), ('BANNER_TITLE_DY', 0), ('BANNER_SUB_DX', 0), ('BANNER_SUB_DY', 0)):         # DX/DY: 좌우·상하로 더 옮기는 거리(px)
+    if not isinstance(getattr(settings, _k, None), type(_v)) or isinstance(getattr(settings, _k, None), bool) != isinstance(_v, bool):
+        setattr(settings, _k, _v)
+
 # 화면 색(다크 모드 / 창 배경색): 화면 설정 창의 '다크모드' 메뉴에서 바꾼다. 적용은 winutil._apply_theme.
 # 밝은 색이 모두 기본값(시스템 기본색)이고 다크 모드가 꺼져 있으면 아무것도 바꾸지 않는다. settings.py 에 같은 이름으로 적어 두면 그 값이 기본값이 된다.
 _THEME_SETTING_DEFAULTS = [
@@ -122,6 +138,10 @@ for _k, _v in _THEME_SETTING_DEFAULTS:
 
 
 # (키, 화면에 보일 이름, 종류, 탭)  종류: ('px', 보기목록) / ('float', 보기목록, 최소, 최대) / ('map', [(이름, 값)...]) / ('color',) / ('fontsize', 보기목록)
+_BANNER_BOLD = [('굵게', True), ('보통', False)]
+_BANNER_ALIGN = [('가운데', 'center'), ('왼쪽', 'w'), ('오른쪽', 'e')]
+_BANNER_FONTS = ['맑은 고딕', '굴림', '돋움', '바탕', '궁서', '나눔고딕', '나눔명조', '나눔스퀘어', 'Malgun Gothic', 'Segoe UI', 'Arial', 'Times New Roman', 'Consolas']
+_BANNER_MOVE = [-100, -50, -20, -10, 0, 10, 20, 50, 100]
 UI_SPECS = [
     ('MAIN_WINDOW_WIDTH',         '가로 크기 (px, 0=자동)',            ('px', _PX_W), '메인 화면'),
     ('MAIN_WINDOW_HEIGHT',        '세로 크기 (px, 0=자동)',            ('px', _PX_H), '메인 화면'),
@@ -136,6 +156,26 @@ UI_SPECS = [
     ('WINDOW_MIN_LIMIT[1]',       '설정 가능한 최소 세로 (px)',         ('px', [300, 360, 420, 450, 480, 540, 600]), '메인 화면'),
     ('SMOOTH_WINDOW_OPEN',        '창을 부드럽게 나타내기',             ('map', _YES_NO), '메인 화면'),
     ('MAIN_HEAD_BG',              '컬럼명 줄 배경색 (항목·설정값·기본값)', ('color',), '메인 화면'),
+    ('BANNER_IMAGE',              '배너 그림 파일 (비우면 기본 🚗 그림)', ('path',), '메인 화면'),
+    ('BANNER_IMAGE_SCALE',        '배너 그림 크기 배율 (1.0 = 기본)',    ('float', [0.5, 0.8, 1.0, 1.2, 1.5, 2.0], 0.3, 3.0), '메인 화면'),
+    ('BANNER_IMAGE_DX',           '그림 좌우 이동 (px, 음수=왼쪽 / 양수=오른쪽)', ('sint', _BANNER_MOVE), '메인 화면'),
+    ('BANNER_IMAGE_DY',           '그림 상하 이동 (px, 음수=위 / 양수=아래)',     ('sint', _BANNER_MOVE), '메인 화면'),
+    ('BANNER_TITLE',              '제목 문구 (그림 오른쪽 큰 글자, 비우면 표시 안 함)', ('text',), '메인 화면'),
+    ('BANNER_TITLE_FONT',         '제목 글꼴',                         ('font', _BANNER_FONTS), '메인 화면'),
+    ('BANNER_TITLE_SIZE',         '제목 글자 크기',                    ('fontsize', [14, 16, 18, 21, 24, 28, 32, 36]), '메인 화면'),
+    ('BANNER_TITLE_BOLD',         '제목 글자 굵기',                    ('map', _BANNER_BOLD), '메인 화면'),
+    ('BANNER_TITLE_COLOR',        '제목 글자 색',                      ('color',), '메인 화면'),
+    ('BANNER_TITLE_ALIGN',        '제목 위치 (그림 포함)',              ('map', _BANNER_ALIGN), '메인 화면'),
+    ('BANNER_TITLE_DX',           '제목 좌우 이동 (px, 음수=왼쪽 / 양수=오른쪽)', ('sint', _BANNER_MOVE), '메인 화면'),
+    ('BANNER_TITLE_DY',           '제목 상하 이동 (px, 음수=위 / 양수=아래)',     ('sint', _BANNER_MOVE), '메인 화면'),
+    ('BANNER_SUBTITLE',           '부제목 문구 (제목 아래 글자, 비우면 표시 안 함)',   ('text',), '메인 화면'),
+    ('BANNER_SUB_FONT',           '부제목 글꼴',                        ('font', _BANNER_FONTS), '메인 화면'),
+    ('BANNER_SUB_SIZE',           '부제목 글자 크기',                   ('fontsize', [10, 12, 14, 16, 18, 21, 24, 28]), '메인 화면'),
+    ('BANNER_SUB_BOLD',           '부제목 글자 굵기',                   ('map', _BANNER_BOLD), '메인 화면'),
+    ('BANNER_SUB_COLOR',          '부제목 글자 색',                     ('color',), '메인 화면'),
+    ('BANNER_SUB_ALIGN',          '부제목 위치',                       ('map', _BANNER_ALIGN), '메인 화면'),
+    ('BANNER_SUB_DX',             '부제목 좌우 이동 (px, 음수=왼쪽 / 양수=오른쪽)', ('sint', _BANNER_MOVE), '메인 화면'),
+    ('BANNER_SUB_DY',             '부제목 상하 이동 (px, 음수=위 / 양수=아래)',     ('sint', _BANNER_MOVE), '메인 화면'),
     ('DARK_MODE'           , '다크 모드 (모든 창을 어두운 색으로)', ('map', _YES_NO), '다크모드'),
     ('DARK_BG'             , '창 배경색', ('color',), '다크모드'),
     ('DARK_FG'             , '창 글자색', ('color',), '다크모드'),
@@ -234,7 +274,7 @@ UI_INLINE = {'FONT_FOLLOW_WINDOW_SIZE': 'MAIN_WINDOW_RESIZABLE', 'MAIN_ALWAYS_ON
 
 # 같은 메뉴(탭) 안에서 항목 묶음을 가르는 구분선: {이 항목 바로 위에 선을 긋는다: 선 아래에 보일 작은 제목}
 #   '구간 조회 화면' 메뉴: 원래 있던 창 크기·색상 항목과 나중에 추가된 '현재 운행거리' 색 항목을 구분한다.
-UI_SEPARATORS = {'LOG_BG': "색상·글자  (처리 현황 창 로그의 바탕색·글자색)", 'DARK_MODE': "다크 모드  (켜면 모든 창에 적용 · 색을 따로 정한 단추·배너·로그 창은 그대로)", 'DARK_BG': "다크 모드 색  (다크 모드를 켰을 때 쓰는 기본 색)", 'DARK_SELECT_FG': "다크 모드 세부 색  (선택 글자·테두리·표 머리글·탭·스크롤바)", 'THEME_BG': "창 색  (다크 모드를 끄면 쓰는 색 · 기본값은 시스템 기본색이라 아무것도 바꾸지 않음)", 'PIN_KM_T1': "현재 운행거리(km) 칸 색  (기준값 이상이면 단계별 색, 글자색은 자동)"}
+UI_SEPARATORS = {'BANNER_IMAGE': "배너 그림  (메인 화면 맨 위 그림 · 창 제목줄 아이콘은 그대로)", 'BANNER_TITLE': "배너 제목  (그림 오른쪽 큰 글자)", 'BANNER_SUBTITLE': "배너 부제목  (제목 아래 글자)", 'LOG_BG': "색상·글자  (처리 현황 창 로그의 바탕색·글자색)", 'DARK_MODE': "다크 모드  (켜면 모든 창에 적용 · 색을 따로 정한 단추·배너·로그 창은 그대로)", 'DARK_BG': "다크 모드 색  (다크 모드를 켰을 때 쓰는 기본 색)", 'DARK_SELECT_FG': "다크 모드 세부 색  (선택 글자·테두리·표 머리글·탭·스크롤바)", 'THEME_BG': "창 색  (다크 모드를 끄면 쓰는 색 · 기본값은 시스템 기본색이라 아무것도 바꾸지 않음)", 'PIN_KM_T1': "현재 운행거리(km) 칸 색  (기준값 이상이면 단계별 색, 글자색은 자동)"}
 
 
 def _valid_date(y, m, d):
@@ -390,6 +430,8 @@ def _text_to_color(text):
 
 def _ui_values(kind):
     k = kind[0]
+    if k in ('path', 'text'):
+        return []
     if k == 'map':
         return [lab for lab, _v in kind[1]]
     if k == 'color':
@@ -408,6 +450,32 @@ def _ui_to_text(kind, val):
 
 def _ui_from_text(kind, text):
     k, t = kind[0], str(text).strip()
+    if k == 'sint':                                                  # 음수도 되는 정수 (옮기는 거리 px)
+        if not re.fullmatch(r'[+-]?[0-9]+', t):
+            raise ValueError("정수로 입력하세요. (예: -20, 0, 30)")
+        v = int(t)
+        if not -500 <= v <= 500:
+            raise ValueError("-500 ~ 500 사이로 입력하세요.")
+        return v
+    if k == 'font':                                                  # 글꼴 이름: 목록에서 고르거나 직접 입력. 비우면 맑은 고딕
+        if len(t) > 60 or '\n' in str(text):
+            raise ValueError("글꼴 이름은 한 줄, 60자 이내로 입력하세요.")
+        return t or '맑은 고딕'
+    if k == 'text':                                                  # 자유 글자 칸 (한 줄, 비워도 됨)
+        if '\n' in str(text) or '\r' in str(text):
+            raise ValueError("한 줄로 입력하세요.")
+        if len(t) > 60:
+            raise ValueError("60자 이내로 입력하세요.")
+        return t
+    if k == 'path':                                                  # 그림 파일 경로: 비우면 기본 그림
+        t = t.strip('"')
+        if t:
+            import os
+            if os.path.splitext(t)[1].lower() not in ('.png', '.jpg', '.jpeg', '.gif', '.bmp', '.ico', '.webp'):
+                raise ValueError("그림 파일(png, jpg, gif, bmp, ico, webp)을 고르세요.")
+            if not os.path.isfile(t) and not os.path.isfile(os.path.join(getattr(settings, '_app_dir', lambda: '')(), t)):
+                raise ValueError(f"파일을 찾을 수 없습니다: {t}")
+        return t
     if k == 'map':
         for lab, v in kind[1]:
             if lab == t:
@@ -439,6 +507,8 @@ def _ui_to_store(kind, val):
 
 
 def _ui_from_store(kind, text):
+    if kind[0] in ('path', 'text', 'font'):
+        return str(text)                                             # 저장된 경로는 파일이 지금 없어도 그대로 받는다 (배너를 만들 때 없으면 기본 그림)
     if kind[0] == 'map':
         for _lab, v in kind[1]:
             if str(v) == str(text):

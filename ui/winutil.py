@@ -8,7 +8,7 @@
        - 화면 색(_apply_theme/_refresh_theme): 다크 모드·창 배경색 (화면 설정 > 다크모드)
        - 창 아이콘(_set_app_icon): 제목줄 왼쪽과 작업 표시줄(최소화했을 때 포함)에 🚗 아이콘 표시
        - 창 제목 글자(_title_text): 제목줄에는 이모지 없이 프로그램 이름만 (TITLE_WITH_EMOJI 로 바꿀 수 있음)
-       - 제목 배너(🚗 프로그램 이름), 첫 화면 기억(_SETTINGS_UI), 마지막 창 위치(_LAST_WIN_POS)
+       - 제목 배너(🚗 프로그램 이름), 배너 그림·제목·부제목 꾸미기(_build_banner), 첫 화면 기억(_SETTINGS_UI), 마지막 창 위치(_LAST_WIN_POS)
 [이 파일을 고치는 경우] 창이 뜨는 위치·방식, 부드러운 전환, 글자 크기 맞춤, 제목줄 모양·글자, 창 아이콘을 바꿀 때.
 [불러다 쓰는 파일] widgets.py, 화면 파일들(ui_*.py), main.py
 [이 파일이 부르는 파일] settings.py 만
@@ -505,6 +505,168 @@ def _make_title_banner(tk, parent, font_size=35, fg="#151516"):   # 메인 타�
             pass                               # 이모지를 Tcl/Tk 가 못 받는 오래된 파이썬이면 이모지는 생략
     tk.Label(row, text=settings.PROGRAM_NAME, font=_sfont(row, '맑은 고딕', font_size, 'bold'), fg=fg, bg=bg).pack(side='left')  # 메인 타이틀 "운행거리 자동화 프로그램" 폰트, 굵기 지정
     return row
+
+
+#--------------------------------
+# 메인 화면 배너: 그림·제목·부제목 (화면 설정 > 메인 화면)
+#   - '배너 그림 파일'(없으면 기존 🚗), 제목/부제목의 문구·글꼴·크기·굵기·색·위치·좌우 상하 이동. 창 제목줄·작업 표시줄 아이콘(car.ico)은 별개.
+#   - 메인 화면(ui_main.py)은 _build_banner 를 부른다. 위의 _make_title_banner 는 예전 모양(그림 + 프로그램 이름)으로 그대로 둔다.
+#--------------------------------
+_FONT_WARNED = set()      # 이미 안내한 없는 글꼴 이름
+
+
+def _font_family(widget, name, default='맑은 고딕'):
+    """설정한 글꼴 이름이 이 컴퓨터에 설치되어 있으면 그대로, 없으면 기본 글꼴(맑은 고딕)을 돌려준다. (없는 글꼴 이름이라도 프로그램은 멈추지 않는다)"""
+    name = str(name or '').strip() or default
+    try:
+        from tkinter import font as tkfont
+        fams = {f.lower() for f in tkfont.families(widget)}
+        if name.lower() in fams or name.lstrip('@').lower() in fams:
+            return name
+        if name not in _FONT_WARNED:
+            _FONT_WARNED.add(name)
+            print(f"[안내] 글꼴 '{name}' 이(가) 이 컴퓨터에 없어 '{default}' 으로 표시합니다.")
+        return default
+    except Exception:
+        return name
+
+
+def _resolve_image_path(path):
+    """적은 경로를 실제 파일 경로로 바꾼다. 상대 경로면 프로그램 폴더 기준. 파일이 없으면 ''."""
+    p = str(path or '').strip().strip('"')
+    if not p:
+        return ''
+    if os.path.isfile(p):
+        return p
+    try:
+        q = os.path.join(settings._app_dir(), p)
+        return q if os.path.isfile(q) else ''
+    except Exception:
+        return ''
+
+
+def _banner_photo(widget, path, height):
+    """그림 파일을 높이 height(px)에 맞춰 tkinter 그림으로 만든다. 반환: (그림 또는 None, 실패 이유). 가로세로 비율은 유지한다."""
+    real = _resolve_image_path(path)
+    if not real:
+        return None, f"파일을 찾을 수 없습니다: {path}"
+    height = max(8, int(height))
+    try:
+        from PIL import Image, ImageTk
+        with Image.open(real) as im:
+            im = im.convert('RGBA')
+        w = max(1, int(im.width * height / im.height))
+        im = im.resize((min(w, height * 6), height), Image.LANCZOS)
+        return ImageTk.PhotoImage(im, master=widget), ''
+    except ImportError:
+        pass                                                           # Pillow 가 없으면 tkinter 기본 방식(png/gif)으로
+    except Exception as e:
+        return None, f"그림을 열지 못했습니다({e})"
+    try:
+        import tkinter as tk
+        img = tk.PhotoImage(file=real, master=widget)
+        ratio = img.height() / height
+        if ratio >= 1:
+            img = img.subsample(max(1, round(ratio)))
+        else:
+            img = img.zoom(max(1, round(1 / ratio)))
+        return img, ''
+    except Exception as e:
+        return None, f"그림을 열지 못했습니다({e}). Pillow 를 설치하면 jpg·ico 등도 쓸 수 있습니다"
+
+
+def _make_banner(tk, parent, font_size=35, fg="#151516"):
+    """[그림] + 배너 제목 한 줄. 그림은 화면 설정의 '배너 그림 파일'(없거나 못 읽으면 기존 🚗 그림), 제목은 '배너 제목 문구'.
+    제목 문구를 비우면 그림만 보인다. (창 제목줄 글자는 settings.PROGRAM_NAME 그대로)"""
+    try:
+        bg = parent.cget('bg')
+    except Exception:
+        bg = '#F0F0F0'
+    row = tk.Frame(parent, bg=bg)
+    height = font_size * 2.8
+    photo = None
+    path = str(getattr(settings, 'BANNER_IMAGE', '') or '').strip()
+    if path:
+        scale = float(getattr(settings, 'BANNER_IMAGE_SCALE', 1.0) or 1.0)
+        photo, why = _banner_photo(row, path, height * scale)
+        if photo is None:
+            print(f"[안내] 배너 그림을 쓰지 못해 기본 그림으로 표시합니다: {why}")
+    if photo is None and settings.USE_COLOR_EMOJI_IMAGE:
+        photo, why = _emoji_photo(row, int(height))                    # 기존 🚗 컬러 그림
+        if photo is None:
+            print(f"[안내] 타이틀 {settings.PROGRAM_EMOJI} 를 컬러 그림으로 만들지 못해 글자 이모지(단색)로 표시합니다: {why}.")
+    if photo is not None:
+        holder = tk.Frame(row, width=photo.width(), height=photo.height(), bg=bg)      # 그림 자리(크기만 차지): 그림을 옮겨도 제목 글자의 자리는 그대로
+        holder.pack(side='left', padx=(0, 8))
+        lbl = tk.Label(parent, image=photo, bg=bg, bd=0)               # 그림 칸은 배너 영역(parent)의 자식이라 자리 밖으로 옮겨도 잘리지 않는다
+        lbl.image = photo                                              # 그림이 사라지지 않도록 참조 유지
+        lbl.place(in_=holder, x=int(getattr(settings, 'BANNER_IMAGE_DX', 0)), y=int(getattr(settings, 'BANNER_IMAGE_DY', 0)), anchor='nw')
+        row.pic = (holder, lbl)                                        # _build_banner 가 위치를 다시 맞출 때 쓴다
+    else:
+        try:
+            tk.Label(row, text=settings.PROGRAM_EMOJI, font=('Segoe UI Emoji', font_size + 3), fg="#7529DA", bg=bg).pack(side='left', padx=(0, 8))
+        except Exception:
+            pass                                                       # 이모지를 Tcl/Tk 가 못 받는 오래된 파이썬이면 생략
+    title = str(getattr(settings, 'BANNER_TITLE', settings.PROGRAM_NAME))
+    if title.strip():
+        size = int(getattr(settings, 'BANNER_TITLE_SIZE', font_size))
+        weight = 'bold' if getattr(settings, 'BANNER_TITLE_BOLD', True) else 'normal'
+        color = getattr(settings, 'BANNER_TITLE_COLOR', fg)
+        tk.Label(row, text=title, font=_sfont(row, _font_family(row, getattr(settings, 'BANNER_TITLE_FONT', '맑은 고딕')), size, weight), fg=color, bg=bg).pack(side='left')
+    return row
+
+
+def _build_banner(tk, banner, font_size=21):
+    """메인 화면 맨 위의 배너(그림 + 제목, 그 아래 부제목)를 banner 안에 만든다.
+    제목·부제목은 각각 '위치'(왼쪽/가운데/오른쪽)에 좌우·상하로 더 옮기는 거리(px)를 더해 놓는다. (음수 = 왼쪽·위, 양수 = 오른쪽·아래)
+    놓는 방식이 place 라서 서로 겹치게 옮길 수도 있고, 창 글자 크기가 바뀌면(_fit_window_content) 높이를 다시 맞춘다."""
+    try:
+        bg = banner.cget('bg')
+    except Exception:
+        bg = '#F0F0F0'
+    stage = tk.Frame(banner, bg=bg)
+    stage.pack(fill='x')
+    title_row = _make_banner(tk, stage, font_size)
+    sub_text = str(getattr(settings, 'BANNER_SUBTITLE', '') or '')
+    sub = None
+    if sub_text.strip():
+        sub = tk.Label(stage, text=sub_text, bg=bg, fg=getattr(settings, 'BANNER_SUB_COLOR', '#272ADF'),
+                       font=_sfont(stage, _font_family(stage, getattr(settings, 'BANNER_SUB_FONT', '맑은 고딕')), int(getattr(settings, 'BANNER_SUB_SIZE', 16)),
+                                   'bold' if getattr(settings, 'BANNER_SUB_BOLD', True) else 'normal'))
+    anchors = {'center': (0.5, 'n'), 'w': (0.0, 'nw'), 'e': (1.0, 'ne')}
+
+    def put(w, align, dx, y):
+        relx, anc = anchors.get(align, anchors['center'])
+        w.place(relx=relx, x=int(dx), y=int(y), anchor=anc)
+
+    def relayout(_e=None):
+        try:
+            h1, w1 = title_row.winfo_reqheight(), title_row.winfo_reqwidth()
+            h2, w2 = (sub.winfo_reqheight(), sub.winfo_reqwidth()) if sub is not None else (0, 0)
+            top, bottom = 4, 6
+            ty = top + int(getattr(settings, 'BANNER_TITLE_DY', 0))
+            sy = top + h1 + int(getattr(settings, 'BANNER_SUB_DY', 0))
+            pic = getattr(title_row, 'pic', None)
+            ys = [ty] + ([sy] if sub is not None else [])
+            if pic is not None:
+                ys.append(ty + pic[0].winfo_y() + int(getattr(settings, 'BANNER_IMAGE_DY', 0)))
+            shift = max(0, -min(ys))                                   # 위쪽 밖으로 나가 잘리지 않게, 너무 올리면 배너 전체 윗 여백을 그만큼 늘린다
+            stage.configure(height=top + h1 + h2 + bottom + shift, width=max(w1, w2) + 20)    # place 는 크기를 계산해 주지 않아 직접 맞춘다
+            put(title_row, getattr(settings, 'BANNER_TITLE_ALIGN', 'center'), getattr(settings, 'BANNER_TITLE_DX', 0), ty + shift)
+            if sub is not None:
+                put(sub, getattr(settings, 'BANNER_SUB_ALIGN', 'center'), getattr(settings, 'BANNER_SUB_DX', 0), sy + shift)
+            if pic is not None:
+                pic[1].place(in_=pic[0], x=int(getattr(settings, 'BANNER_IMAGE_DX', 0)), y=int(getattr(settings, 'BANNER_IMAGE_DY', 0)), anchor='nw')
+                pic[1].lift()
+        except tk.TclError:
+            pass                                                       # 창이 닫히는 중
+    relayout()
+    stage.after(120, relayout)                                         # 창이 다 만들어지고 글자 크기가 맞춰진 뒤 한 번 더 (높이를 최종 글자 크기에 맞춘다)
+    stage.bind('<Map>', relayout, add='+')
+    title_row.bind('<Configure>', relayout, add='+')
+    if sub is not None:
+        sub.bind('<Configure>', relayout, add='+')
+    return stage
 
 
 def _close_settings_ui():

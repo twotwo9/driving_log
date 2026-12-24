@@ -113,7 +113,7 @@ class _FixedValue:
         pass
 
 
-from winutil import _FrozenRedraw, _SETTINGS_UI, _disable_widgets, _enable_dpi_awareness, _fade_out, _fit_window_content, _hide_until_ready, _make_title_banner, _place_on_primary, _primary_screen_size, _restore_widgets, _schedule_fade_in, _sfont, _title_text, _keep_original_ui
+from winutil import _FrozenRedraw, _SETTINGS_UI, _disable_widgets, _enable_dpi_awareness, _fade_out, _fit_window_content, _hide_until_ready, _make_title_banner, _place_on_primary, _primary_screen_size, _restore_widgets, _schedule_fade_in, _sfont, _title_text, _keep_original_ui, _build_banner     # _build_banner: 배너 그림·제목·부제목 (화면 설정 > 메인 화면)
 
 
 def ask_runtime_settings(valid_cars, notice='', loader=None):
@@ -143,8 +143,7 @@ def ask_runtime_settings(valid_cars, notice='', loader=None):
     # 창 제목줄은 운영체제가 그리므로 글꼴/색을 못 바꾼다 -> 창 안쪽 맨 위에 크고 진한 파란 제목 배너를 둔다
     banner = tk.Frame(win)
     banner.grid(row=0, column=0, columnspan=3, sticky='ew', padx=10, pady=(8, 0))
-    _make_title_banner(tk, banner, 21).pack(pady=(4, 0))          # 🚗 운행거리 자동화 프로그램
-    tk.Label(banner, text="동대문구청 치수과 출장소", font=_sfont(banner, '맑은 고딕', 16, 'bold'), fg="#272ADF").pack(pady=(0, 6)) # 폰트 및 폰트 크기 설정
+    _build_banner(tk, banner, 21)                                   # 배너 그림·제목·부제목: 화면 설정 > 메인 화면 (문구·크기·굵기·색·위치·좌우 상하 이동)
     tk.Frame(win, height=3, bg='#1F4FD8').grid(row=1, column=0, columnspan=3, sticky='ew', padx=10, pady=(0, 4))
     win.attributes('-topmost', bool(getattr(settings, 'MAIN_ALWAYS_ON_TOP', True)))      # 화면 설정 > 메인 화면 > '모든 창 항상 맨 위에 표시' 체크
     tk.Button(win, text="화면 설정", command=lambda: on_screen()                 # "기본값" 머리글 바로 위 (같은 칸 폭)
@@ -194,8 +193,13 @@ def ask_runtime_settings(valid_cars, notice='', loader=None):
     for r, (name, label, kind) in enumerate(SETTING_SPECS, start=4):
         if kind == 'footer_check':               # 표 밖: 마지막 줄 = "이 설정값을 다음에도 계속 사용" 체크 바로 위
             cb = _CheckValue(tk, win, text=label)
+            try:                                                      # 칸 안쪽 여백(4px)을 없애 아래 '이 설정값을 다음에도 계속 사용' 체크와 시작점을 맞춘다 (widgets.py 를 고치지 않아도 되는 방식)
+                for _w in cb.frame.winfo_children():
+                    _w.pack_configure(padx=0)
+            except Exception:
+                pass
             cb.set(_setting_to_text(current[name], kind))
-            cb.grid(row=r, column=0, columnspan=2, padx=(6, 10), pady=(8, 0), sticky='w')      # 왼쪽 6 = 10 - 4: _CheckValue 가 안쪽에서 체크를 4px 안쪽으로 놓으므로, 아래 '이 설정값을 다음에도 계속 사용' 체크(왼쪽 10)와 왼쪽 선이 맞는다
+            cb.grid(row=r, column=0, columnspan=2, padx=10, pady=(8, 0), sticky='w')
             tk.Checkbutton(win, text="설정 비활성화", variable=lock_var, command=lambda: apply_lock()          # 같은 줄 오른쪽 끝: v 표시가 있는 동안 난수 시드부터 아래 설정값은 바꿀 수 없다
                            ).grid(row=r, column=2, padx=(0, 10), pady=(8, 0), sticky='e')
             boxes[name] = cb
